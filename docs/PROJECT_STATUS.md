@@ -28,3 +28,10 @@ Review the diff, commit and push this scoped branch, then let its CI verify the 
 ## Historical records
 
 Earlier checkpoints are preserved in [PROJECT_HISTORY.md](archive/PROJECT_HISTORY.md). They are historical snapshots and do not override later release receipts.
+
+## Product-specific local copilot — 5 December 2026
+
+- Branch `codex/public-product-onboarding` includes explicit publication metadata and a local calculator copilot. The local copilot opens actual registered tools, runs the existing calculator/tokenizer forms, and reads actual rendered results. It does not replace the calculator engines, evaluate code, operate accounts or send local calculator commands/results to the online chat.
+- Supported examples: `calculate 12 / 3`, `convert 25 C to F`, `statistics 1, 2, 3`, `count tokens hello world`, `open token`, `read this result`. Structured calculations accept a real calculator key and its actual field names; unknown fields fail before changes are applied.
+- The optional existing Workers AI chat remains separate and consent-based. Online inference and production deployment of this increment remain pending.
+- Validation before the final committed browser regression: full Node suite 441 passed, 15 browser-dependent checks skipped, zero failed; production build passed. System Chromium and WebKit verified native calculation, tokenization, current-result reads, 390px layout and zero `/api/bot` requests for local tasks. Live cloud AI was not used for those checks.
