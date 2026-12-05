@@ -2,6 +2,10 @@ name: Publish verified TokenCalculator to Cloudflare
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [Build and test]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,25 +17,31 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-24.04
     environment: cloudflare-production
     timeout-minutes: 25
+    env:
+      RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ env.RELEASE_SHA }}
           persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Require successful main verification
+      - name: Require the current verified main revision
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&head_sha=$GITHUB_SHA&status=success" --jq '.total_count')
-          test "$result" -gt 0 || { echo "::error::Build and test must pass for this main revision."; exit 1; }
+        run: node scripts/verified-production-release.mjs
       - name: Install dependencies and build
         run: |
           npm ci --no-audit --no-fund
@@ -39,6 +49,10 @@ jobs:
           node --input-type=module -e 'import {chromium} from "playwright-core"; import {accessSync} from "node:fs"; accessSync(chromium.executablePath());'
           npm test
           VITE_PRODUCT_ACCOUNTS=optional npm run build
+      - name: Recheck the revision immediately before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/verified-production-release.mjs
       - name: Publish the verified product Worker and static assets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

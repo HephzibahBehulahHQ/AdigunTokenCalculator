@@ -1,24 +1,11 @@
-# GitHub Pages configuration
+# Production deployment
 
-## Required repository setting
+The product's public domain is served by the Cloudflare Worker. `.github/workflows/cloudflare-production.yml` is its production publisher. The former Pages workflow was retired because its separately built bundle was being checked against the Cloudflare-served domain, producing missing-asset errors.
 
-This application is built by Vite. The correct Pages deployment artifact is the generated `dist/` directory, published by `.github/workflows/pages.yml`.
+1. Merge a reviewed change after **Build and test** passes.
+2. The successful main verification triggers **Publish verified TokenCalculator to Cloudflare**. Manual publication from main is also available.
+3. The release guard selects the tested source revision, checks the repository and event, requires successful CI for that exact revision, and checks that main has not advanced. It repeats the revision check immediately before publication.
+4. The publisher builds with the existing optional-account configuration, deploys the Worker and assets together, then verifies every published artifact byte and the actual calculator/localisation/browser workflows against the custom domain. The production account endpoint is checked separately.
+5. The public-product notification workflow runs after successful Cloudflare publication. Instant catalogue dispatch needs HB_PUBLIC_CATALOG_TOKEN; scheduled catalogue discovery remains available.
 
-In GitHub repository settings, configure:
-1. Open **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Keep the custom workflow `.github/workflows/pages.yml` as the publisher.
-
-If Source remains set to **Deploy from a branch**, GitHub also runs its generated Jekyll/branch deployment. That deployment can publish the repository's unbuilt Vite source and overwrite the compiled `dist` site. The custom workflow now checks the Pages `build_type` and fails clearly unless it is `workflow`.
-
-## Verification
-
-After changing Source to GitHub Actions:
-- Push/merge a commit to `main` or run the **Deploy GitHub Pages** workflow manually.
-- Confirm the custom workflow's build and deploy jobs both pass.
-- Confirm the published site URL is `https://hephzibahbehulahhq.github.io/AdigunTokenCalculator/`.
-- Confirm no generated Jekyll/branch deployment is triggered for the same push.
-
-The `verify-live` job then downloads that run's published artifact and uses `scripts/verify-deployment.mjs` to compare every file's SHA-256 digest with the live site and exercise all 39 tools in Chromium. Its result is part of the release gate, alongside the exact-main test/build and deploy results. CI also runs this verifier against a local production preview before changes are merged.
-
-The current receipt is linked from [PROJECT_STATUS.md](PROJECT_STATUS.md). Do not change Pages settings merely because publication stalls after deployment creation; inspect the failed job and distinguish a service-side timeout from an actual source-setting or permission error.
+The grey lockfile job belongs to an older maintenance branch and is intentionally skipped on main. The main verification job still runs the locked dependency installation, full test suite, build and artifact verifier.
