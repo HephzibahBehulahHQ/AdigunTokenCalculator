@@ -6,7 +6,7 @@ Live application: https://hephzibahbehulahhq.github.io/AdigunTokenCalculator/
 
 A static, browser-side suite of 39 token, everyday, health-estimate and developer calculators. The interface is available in English, German, Yoruba and Nigerian Pidgin. The visual system uses the approved corporate logo, corporate colours and a system-font fallback pending official typography.
 
-The scoped `codex/token-calculator-adigun-bot` work adds the floating Adigun BOT and the compact company footer used by the approved AdigunSPs template. The copilot answers product-use questions and cannot inspect calculator values. It sends only chat the visitor explicitly consents to send; calculator entries remain local. See [privacy and data handling](PRIVACY.md). This branch is not yet deployed, and live Workers AI access has not been verified.
+Adigun BOT has two separate paths: local calculator commands use the actual tool forms and results in this browser; optional online chat answers product-use questions after explicit consent. Try `calculate 12 / 3`, `convert 25 C to F`, `count tokens hello world`, `open token` or `read this result`. Local calculator commands and their results are not uploaded to the online chat. See [privacy and data handling](PRIVACY.md) and [current validation status](docs/PROJECT_STATUS.md).
 
 ## Tool catalogue
 

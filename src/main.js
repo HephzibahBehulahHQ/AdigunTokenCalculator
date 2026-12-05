@@ -22,6 +22,7 @@ import {ACCESSIBILITY_COPY} from "./accessibility-i18n.js";
 import "./styles.css";
 import { mountProductAccount } from "./product-account.js";
 import { mountProductBot } from "./product-bot.js";
+import {calculatorTask} from "./calculator-copilot.js";
 import { mountCompanyFooter } from "./company-footer.js";
 
 const accountMode = import.meta.env.VITE_PRODUCT_ACCOUNTS;
@@ -323,4 +324,27 @@ window.addEventListener("hashchange",()=>{
  if(active>=0){if(!panel.querySelector("dialog[open]"))panel.querySelector("h2")?.focus();}
  else if(previousKey){const card=[...nav.querySelectorAll(".tool-card")].find(node=>node.dataset.toolKey===previousKey);(card||$("#search")).focus();}
 });
-active=routeIndex();setLang("en");mountCompanyFooter();mountProductBot();
+async function runCalculatorTask(text){
+ const tools=keys.map((key,index)=>({key,names:[I.en.names[index],I[lang].names[index]].filter(Boolean)}));
+ const task=calculatorTask(text,tools);if(!task)return null;
+ if(task.type==='error')return {ok:false,answer:task.message};
+ if(task.type==='read-result'){const result=panel.querySelector('.result');return {ok:Boolean(result),answer:result?.innerText||'Run the selected calculator first to produce a result.'};}
+ if(location.hash!=='#/'+task.tool){await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});location.hash='#/'+task.tool;});}
+ if(task.type==='open')return {ok:true,answer:'Opened '+(I[lang].names[keys.indexOf(task.tool)]||task.tool)+'.'};
+ const form=panel.querySelector('form');if(!form)return {ok:false,answer:'This tool needs its own interactive workspace. Use its visible controls.'};
+ for(const [name,value]of Object.entries(task.fields)){
+  const field=form.elements.namedItem(name);
+  if(!field||field.type==='file'||typeof value==='object')return {ok:false,answer:'This calculator does not accept field: '+name};
+ }
+ for(const [name,value]of Object.entries(task.fields)){const field=form.elements.namedItem(name);field.value=String(value);field.dispatchEvent(new Event('change',{bubbles:true}));field.dispatchEvent(new Event('input',{bubbles:true}));}
+ if(!form.reportValidity())return {ok:false,answer:'Check the highlighted calculator fields before running.'};
+ panel.querySelector('.result')?.remove();
+ const receipt=await new Promise(resolve=>{
+  const observer=new MutationObserver(()=>{const result=panel.querySelector('.result');if(result){observer.disconnect();clearTimeout(timer);resolve({ok:!result.classList.contains('result-error'),answer:result.innerText});}});
+  observer.observe(panel,{subtree:true,childList:true,characterData:true});
+  const timer=setTimeout(()=>{observer.disconnect();resolve({ok:false,answer:'The calculator has not produced a result yet. Check its visible status.'});},15000);
+  form.requestSubmit();
+ });
+ return receipt;
+}
+active=routeIndex();setLang("en");mountCompanyFooter();mountProductBot({runLocal:runCalculatorTask});
