@@ -35,3 +35,8 @@ Earlier checkpoints are preserved in [PROJECT_HISTORY.md](archive/PROJECT_HISTOR
 - Supported examples: `calculate 12 / 3`, `convert 25 C to F`, `statistics 1, 2, 3`, `count tokens hello world`, `open token`, `read this result`. Structured calculations accept a real calculator key and its actual field names; unknown fields fail before changes are applied.
 - The optional existing Workers AI chat remains separate and consent-based. Online inference and production deployment of this increment remain pending.
 - Validation before the final committed browser regression: full Node suite 441 passed, 15 browser-dependent checks skipped, zero failed; production build passed. System Chromium and WebKit verified native calculation, tokenization, current-result reads, 390px layout and zero `/api/bot` requests for local tasks. Live cloud AI was not used for those checks.
+
+
+## Single production publisher
+
+The Pages verifier was checking its bundle against a Cloudflare-served domain and failed on a missing hashed JavaScript file. The proposed release change retires that conflicting Pages publisher and automatically triggers the existing Cloudflare publisher after successful main CI. Exact source, current-main, fork/event and successful-CI guards run before building and again before publication. Four focused guard regressions pass. Full CI, merge and live verification for this workflow increment remain pending. The existing lockfile maintenance job is intentionally skipped on main.
