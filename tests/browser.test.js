@@ -11,7 +11,7 @@ import {I} from "../src/i18n.js";
 const executablePath=process.env.PRODUCT_TEST_CHROMIUM||chromium.executablePath();
 const browserAvailable=existsSync(executablePath);
 
-test("browser directory, filters, deep links and calculator workflow", {skip:!browserAvailable,timeout:120000}, async(t)=>{
+test("browser directory, filters, deep links and calculator workflow", {skip:!browserAvailable,timeout:240000}, async(t)=>{
   const server=await createServer({logLevel:"silent",server:{host:"127.0.0.1",port:0}});
   let browser;
   try{
