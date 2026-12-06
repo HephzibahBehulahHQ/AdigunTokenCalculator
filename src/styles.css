@@ -107,6 +107,7 @@ header .language select { background:#25243f; color:#fff; border-color:#625a85; 
 .primary:hover { background:#352461; }
 footer { background:#171831; color:#e1dbf4; }
 footer a { color:#d8c8ff; }
+footer .notice { color:inherit; }
 @media(max-width:600px){
   .intro { padding-block:2.8rem; }
   .workspace aside, #panel { border-radius:12px; }
