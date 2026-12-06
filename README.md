@@ -4,11 +4,13 @@
 
 Live application: https://hephzibahbehulahhq.github.io/AdigunTokenCalculator/
 
-A static, browser-side suite of 39 token, everyday, health-estimate and developer calculators. The interface is available in English, German, Yoruba and Nigerian Pidgin. The visual system uses the approved corporate logo, corporate colours and a system-font fallback pending official typography.
+A static, browser-side suite of 202 calculators across five searchable tracks, including token, engineering, hydraulic, everyday, health-estimate and developer tools. The interface is available in English, German, Yoruba and Nigerian Pidgin. The visual system uses the approved corporate logo, corporate colours and a system-font fallback pending official typography.
 
 Adigun BOT has two separate paths: local calculator commands use the actual tool forms and results in this browser; optional online chat answers product-use questions after explicit consent. Try `calculate 12 / 3`, `convert 25 C to F`, `count tokens hello world`, `open token` or `read this result`. Local calculator commands and their results are not uploaded to the online chat. See [privacy and data handling](PRIVACY.md) and [current validation status](docs/PROJECT_STATUS.md).
 
 ## Tool catalogue
+
+The in-app directory is the complete catalogue. The table below describes the original tools and hydraulic additions; the other focused forms are grouped in the five searchable tracks.
 
 | Tool | Category | Purpose and assumptions | Data source / formula |
 |---|---|---|---|
@@ -51,6 +53,9 @@ Adigun BOT has two separate paths: local calculator commands use the actual tool
 | Morse code translator | Text & Language | Bidirectional International Morse mapping. | ITU-R M.1677-1. |
 | Statistics calculator | Math & Engineering | Mean, median, mode, range, variance and standard deviation. | Standard descriptive statistics. |
 | Electrical Load Calculator | Math & Engineering | Building/community real/reactive/apparent power, surge current, PF correction, time-of-use tariffs, cable sizing and voltage drop, seasonal cost/CO₂, hourly/15-min profiles, and customer bill/estimate printout with validated contact fields, tax and grand total. | Typical appliance wattage/PF/inrush engineering estimates; user-editable; no live data. Presets are editable estimates, not manufacturer-specific. [Calculation assumptions](docs/ELECTRICAL_LOAD_CALCULATOR.md). |
+| Reynolds number | Engineering & Water | Dimensionless SI density/speed/diameter/dynamic-viscosity calculation; no automatic flow-regime boundary. | Standard Reynolds relationship; NASA Glenn reference. |
+| Darcy–Weisbach head loss | Engineering & Water | Steady incompressible pipe friction head with user-entered Darcy factor; excludes fittings/minor losses and design certification. | Standard Darcy–Weisbach relationship; EPA EPANET reference; g=9.80665 m/s². |
+
 
 ## Privacy and architecture
 

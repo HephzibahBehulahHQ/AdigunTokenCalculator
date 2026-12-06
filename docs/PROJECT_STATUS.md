@@ -4,8 +4,10 @@
 
 - Dedicated branch `codex/native-hydraulic-calculators`, based on main `53da2df09382137b5003654ae7329c202a403fbf`. Current native registry review found no Reynolds/Darcy model; related pump-energy utilities do not calculate these relationships.
 - Added two pure SI forms through the existing Pumps, water & irrigation group, preserving the approved interface and all legacy links. The directory now contains202 calculators. No Admin runtime, dataset, API, authentication dependency, AI service or new package is introduced.
-- Eight focused engine/native-adapter tests passed: independent physical scaling, reference values, zero limits, invalid/non-finite/negative/zero-denominator/overflow cases and four-locale labels/results. Full browser/build/CI acceptance is pending. No merge or deployment performed. Human translation review remains unverified.
+- Eight focused engine/native-adapter tests passed: independent physical scaling, reference values, zero limits, invalid/non-finite/negative/zero-denominator/overflow cases and four-locale labels/results. Native browser acceptance passed in EN/DE/YO/PCM at1440px and390px: correct head loss in metres and dimensionless Reynolds result, zero/invalid inputs, keyboard discovery, no page overflow/errors or external requests. Production build passed. Full suite/CI acceptance remains pending. No merge or deployment performed. Human translation review remains unverified.
 - Next: verify native desktop/mobile calculation/validation/navigation and privacy, then run normal product checks and submit a scoped PR for review.
+
+Earlier entries below are preserved historical checkpoints, not the current branch or acceptance state.
 
 ## Cross-site template work — 24 November 2026
 
