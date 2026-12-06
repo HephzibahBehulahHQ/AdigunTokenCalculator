@@ -2,7 +2,7 @@
 
 **Hephzibah Behulah · HB Artificial Intelligence**
 
-Live application: https://hephzibahbehulahhq.github.io/AdigunTokenCalculator/
+Live application: https://adiguntokencalculator.hephzibahbehulah.com/
 
 A static, browser-side suite of 204 calculators across five searchable tracks, including token, engineering, hydraulic, everyday, health-estimate and developer tools. The interface is available in English, German, Yoruba and Nigerian Pidgin. The visual system uses the approved corporate logo, corporate colours and a system-font fallback pending official typography.
 
