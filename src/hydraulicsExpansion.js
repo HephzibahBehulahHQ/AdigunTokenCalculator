@@ -1,5 +1,5 @@
 import {field} from "./calculator-fields.js";
-import {reynoldsNumber, darcyWeisbachHeadLoss} from "./hydraulics.js";
+import {reynoldsNumber, darcyWeisbachHeadLoss, hydrostaticPressure, circularPipeFlow} from "./hydraulics.js";
 const positive = (key, label) => field(key,label,Number.MIN_VALUE,1e12,false);
 const nonNegative = (key, label) => field(key,label,0,1e12,false);
 export const hydraulicsExpansion = {
@@ -29,4 +29,21 @@ export const hydraulicsExpansion = {
     outputs: ["Friction head loss (m)|Reibungsverlusthöhe (m)|Ìpadánù gíga ìjà (m)|Friction head loss (m)"],
     calculate: (frictionFactorDarcy,lengthM,diameterM,speedMS) => [darcyWeisbachHeadLoss({frictionFactorDarcy,lengthM,diameterM,speedMS})],
   },
+  "hydraulics-static-pressure": {
+    category: "Garden & Water",
+    title: "Hydrostatic gauge pressure|Hydrostatischer Überdruck|Títẹ̀ omi tó dúró|Hydrostatic gauge pressure",
+    description: "p = ρgh, g = 9.80665 m/s². Uniform-density fluid at rest; pressure above the surface pressure, not absolute pressure. Example: 1000 kg/m³ at 10 m gives 98066.5 Pa.|p = ρgh, g = 9,80665 m/s². Ruhendes Fluid mit konstanter Dichte; Druck über dem Oberflächendruck, kein Absolutdruck. Beispiel: 1000 kg/m³ bei 10 m ergeben 98066,5 Pa.|p = ρgh, g = 9.80665 m/s². Omi dúró, density kò yí padà; títẹ̀ ju ti ojú omi lọ, kì í ṣe absolute pressure. Àpẹẹrẹ: 1000 kg/m³ ní 10 m fún 98066.5 Pa.|p = ρgh, g = 9.80665 m/s². Fluid dey rest with constant density; pressure above surface pressure, no be absolute pressure. Example: 1000 kg/m³ at 10 m gives 98066.5 Pa.",
+    fields: [positive("staticDensityKgM3","Fluid density (kg/m³)|Fluiddichte (kg/m³)|Density omi (kg/m³)|Fluid density (kg/m³)"),nonNegative("staticDepthM","Depth below surface (m)|Tiefe unter der Oberfläche (m)|Ìjìnlẹ̀ lábẹ́ ojú omi (m)|Depth below surface (m)")],
+    outputs: ["Gauge pressure (Pa)|Überdruck (Pa)|Títẹ̀ ju ti ojú omi lọ (Pa)|Gauge pressure (Pa)"],
+    calculate: (densityKgM3,depthM) => [hydrostaticPressure({densityKgM3,depthM})],
+  },
+  "hydraulics-pipe-flow": {
+    category: "Garden & Water",
+    title: "Circular pipe mean velocity|Mittlere Geschwindigkeit im Rundrohr|Ìyára àárín ìṣàn paipu yíká|Circular pipe mean velocity",
+    description: "A = πD²/4; v = Q/A. Full circular pipe, internal diameter in metres, flow in m³/s. Mean velocity only; no pressure-loss or pipe-sizing approval. Example: Q = 0.01 and D = 0.1 gives 1.27324 m/s.|A = πD²/4; v = Q/A. Voll gefülltes Rundrohr, Innendurchmesser in m, Durchfluss in m³/s. Nur mittlere Geschwindigkeit; keine Druckverlustberechnung oder Auslegungsfreigabe. Beispiel: Q = 0,01 und D = 0,1 ergeben 1,27324 m/s.|A = πD²/4; v = Q/A. Paipu yíká tí ó kún, díámítà inú ní m, ìṣàn ní m³/s. Ìyára àárín nìkan; kò ṣírò ìpadánù títẹ̀ tàbí fọwọ́ sí paipu. Àpẹẹrẹ: Q = 0.01 àti D = 0.1 fún 1.27324 m/s.|A = πD²/4; v = Q/A. Full round pipe, inside diameter in m, flow in m³/s. Mean speed only; e no calculate pressure loss or approve pipe size. Example: Q = 0.01 and D = 0.1 gives 1.27324 m/s.",
+    fields: [nonNegative("pipeFlowM3S","Volumetric flow (m³/s)|Volumenstrom (m³/s)|Ìṣàn ìwọ̀n (m³/s)|Volumetric flow (m³/s)"),positive("flowPipeDiameterM","Internal diameter (m)|Innendurchmesser (m)|Díámítà inú (m)|Internal diameter (m)")],
+    outputs: ["Cross-sectional area (m²)|Querschnittsfläche (m²)|Agbègbè àgbélébùú (m²)|Cross-sectional area (m²)","Mean velocity (m/s)|Mittlere Geschwindigkeit (m/s)|Ìyára àárín (m/s)|Mean velocity (m/s)"],
+    calculate: (flowM3S,diameterM) => {const r=circularPipeFlow({flowM3S,diameterM});return [r.areaM2,r.speedMS]},
+  },
+
 };

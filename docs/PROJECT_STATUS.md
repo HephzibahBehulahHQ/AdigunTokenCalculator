@@ -1,5 +1,13 @@
 # Project status — AdigunTokenCalculator
 
+## Native hydraulic extraction — current, 6 December 2026
+
+- Branch `codex/native-engineering-extraction`, base main `379942c`. Two missing deterministic relationships: hydrostatic gauge pressure and full circular pipe mean velocity/area. Consolidated area and velocity in one form; no duplicate inverse-tool counts. Existing interface, accounts and saved projects unchanged. Total204 native entries.
+- Thirteen focused checks passed, including original/new SI reference/scaling/domain and four-locale native-browser flows at1440px/390px with no external requests/page errors/overflow. Full local suite:461 passed,17 skipped,0 failed (skips require managed Chromium or optional Supabase); changed browser checks ran explicitly using system Chromium. Production build passed. Built-artifact acceptance running; exact-head CI and live deployment pending. Public checkpoint `c0e7480f938cc2604524348d1453479dbeb40aa5` verified via GitHub connector. Final PR is the durable synchronization/release receipt. No Admin legacy source deleted; remaining HVAC/thermal/mechanics/conversion candidates require semantic review.
+- Next: complete browser and release gates, merge through normal CI and verify the sole Cloudflare publisher and metadata notifier. Human translation review NOT TESTED.
+
+Earlier entries are historical checkpoints.
+
 ## Hydraulic calculators — review candidate, 6 December 2026
 
 - Dedicated branch `codex/native-hydraulic-calculators`, based on main `53da2df09382137b5003654ae7329c202a403fbf`. Current native registry review found no Reynolds/Darcy model; related pump-energy utilities do not calculate these relationships.

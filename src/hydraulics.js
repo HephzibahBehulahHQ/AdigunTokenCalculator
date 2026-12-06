@@ -30,3 +30,16 @@ export const hydraulicModels = Object.freeze([
   Object.freeze({id: 'hydraulics-darcy-head-loss', name: 'Darcy–Weisbach head loss', equation: 'head loss = Darcy friction factor × (length / diameter) × speed² / (2g)', outputUnit: 'm',
     assumptions: 'Steady incompressible pipe-flow model with standard gravity 9.80665 m/s². Input is the Darcy friction factor, not the Fanning factor. Friction-factor selection, fittings/minor losses and pump/system design are outside this calculation.'})
 ]);
+
+export function hydrostaticPressure({densityKgM3, depthM}) {
+  const rho = number(densityKgM3, 'Density', {positive: true});
+  const depth = number(depthM, 'Depth');
+  return depth === 0 ? 0 : result(rho * standardGravityMS2 * depth);
+}
+export function circularPipeFlow({flowM3S, diameterM}) {
+  const flow = number(flowM3S, 'Volumetric flow');
+  const diameter = number(diameterM, 'Internal diameter', {positive: true});
+  const areaM2 = result(Math.PI * (diameter / 2) ** 2);
+  if (areaM2 === 0) throw new RangeError('Cross-sectional area is below the supported numeric range');
+  return {areaM2, speedMS: flow === 0 ? 0 : result(flow / areaM2)};
+}
