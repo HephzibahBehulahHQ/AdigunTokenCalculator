@@ -23,7 +23,7 @@ test("browser directory, filters, deep links and calculator workflow", {skip:!br
     page.on("request",request=>{try{if(new URL(request.url()).origin!==origin)externalRequests.push(request.url());}catch{externalRequests.push(request.url());}});
     page.on("request",request=>{if(/password-strength|zxcvbn/.test(request.url()))strengthRequests.push(request.url());});
     await page.addInitScript(()=>{window.__geoCalls=0;window.__geoRequests=[];Object.defineProperty(navigator,"geolocation",{configurable:true,value:{getCurrentPosition(success,error){window.__geoCalls++;window.__geoRequests.push({success,error});}}});});
-    await page.goto(url);
+    await page.goto(url+"#studio");
     await page.locator("#panel[data-tool-key=token] h1").waitFor();
     assert.equal(await page.locator('textarea[name="text"]').inputValue(),"Hello world!");
     await page.locator('#panel button[type="submit"]').click();

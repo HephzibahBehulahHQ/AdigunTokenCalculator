@@ -23,7 +23,7 @@ test("floating copilot requires consent, sends only typed chat, and follows the 
     });
     await page.goto(server.resolvedUrls.local[0]);
     const footerLinks=page.locator(".corporate-footer-links a");
-    assert.equal(await footerLinks.count(),6);
+    assert.equal(await footerLinks.count(),9);
     assert.equal(await footerLinks.first().getAttribute("href"),"https://hephzibahbehulah.com/");
     await page.getByRole("button",{name:"Help & docs"}).click();
     await page.getByRole("dialog").getByRole("heading",{name:"Using AdigunTokenCalculator"}).waitFor();

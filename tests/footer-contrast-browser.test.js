@@ -8,7 +8,7 @@ test('native footer offline guidance meets normal-text contrast in both themes a
  const server=await createServer({logLevel:'silent',server:{host:'127.0.0.1',port:0}});let browser;
  try {
   await server.listen();browser=await chromium.launch({executablePath,headless:true});const page=await browser.newPage();
-  await page.goto(server.resolvedUrls.local[0]);await page.locator('.tool-card').first().waitFor();
+  await page.goto(server.resolvedUrls.local[0]+"#studio");await page.locator('.tool-card').first().waitFor();
   // Dev intentionally disables offline registration; mount the real status component explicitly.
   await page.evaluate(async()=>{const {mountOfflineStatus}=await import('/src/offline.js');mountOfflineStatus(document.querySelector('footer'),{enabled:true})});
   for(const width of [320,1440])for(const theme of ['light','dark']){

@@ -305,7 +305,7 @@ test("production first load prepares untouched tools; offline tokenization, stre
     const context=await browser.newContext({locale:"en-US"}),page=await context.newPage(),errors=[];
     page.on("pageerror",error=>errors.push(error.message));
     const url="http://127.0.0.1:4194/";
-    await page.goto(url);
+    await page.goto(url+"#studio");
     await page.locator('.offline-status[data-offline-state="ready"]').waitFor({timeout:90000});
     assert.ok(await page.evaluate(()=>navigator.serviceWorker.controller?.scriptURL.endsWith("/offline-sw.js")),"readiness requires control on the first visit");
     assert.equal(await page.locator(".result").count(),0,"no tool is warmed before going offline");
@@ -344,7 +344,7 @@ test("production first load prepares untouched tools; offline tokenization, stre
       // Fail at the actual HTTP server because page routing does not reliably
       // intercept service-worker installation fetches.
       failedAsset=(await productionBuild()).output.find(asset=>asset.fileName.endsWith(".wasm")).fileName;
-      await retryPage.goto(url);
+      await retryPage.goto(url+"#studio");
       await retryPage.locator('.offline-status[data-offline-state="error"]').waitFor({timeout:30000});
       assert.equal(await retryPage.locator('.offline-status[data-offline-state="ready"]').count(),0);
       failedAsset="";
@@ -360,7 +360,7 @@ test("production first load prepares untouched tools; offline tokenization, stre
         const updatePage=updateContext.pages()[0];
         const revision=()=>updatePage.locator('meta[name="adigun-offline-build"]').getAttribute("content");
         const ready=()=>updatePage.locator('.offline-status[data-offline-state="ready"]').waitFor({timeout:90000});
-        await updatePage.goto(url);
+        await updatePage.goto(url+"#studio");
         await ready();
         const oldRevision=await revision();
         await build({root,logLevel:"silent",build:{outDir:buildDirectory,emptyOutDir:true},plugins:[{

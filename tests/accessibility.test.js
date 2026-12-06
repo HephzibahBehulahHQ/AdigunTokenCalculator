@@ -1,32 +1,27 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {existsSync} from "node:fs";
-import {spawn} from "node:child_process";
-import {setTimeout as delay} from "node:timers/promises";
+import {createServer} from "vite";
+
 import {chromium} from "playwright-core";
 import {ACCESSIBILITY_COPY} from "../src/accessibility-i18n.js";
 
-const origin="http://127.0.0.1:4187";
+let origin;
 const locales=["en","de","yo","pcm"];
 const executablePath=process.env.PRODUCT_TEST_CHROMIUM||chromium.executablePath();
 const browserAvailable=existsSync(executablePath);
 
 test("accessible navigation, memory, reflow and offline privacy",{skip:!browserAvailable,timeout:180000},async t=>{
-  const server=spawn(process.execPath,["node_modules/vite/bin/vite.js","--host","127.0.0.1","--port","4187","--strictPort"],{stdio:"ignore"});
+  const server=await createServer({logLevel:"silent",server:{host:"127.0.0.1",port:0}});
   let browser;
   try{
-    let ready=false;
-    for(let attempt=0;attempt<50;attempt++){
-      try{if((await fetch(origin)).ok){ready=true;break;}}catch{}
-      await delay(200);
-    }
-    assert.ok(ready,"the local app should start");
+    await server.listen();origin=new URL(server.resolvedUrls.local[0]).origin;
     browser=await chromium.launch({executablePath,headless:true});
     const context=await browser.newContext({viewport:{width:1280,height:900},locale:"en-US"});
     const page=await context.newPage(),pageErrors=[],externalRequests=[];
     page.on("pageerror",error=>pageErrors.push(error.message));
     page.on("request",request=>{if(new URL(request.url()).origin!==origin)externalRequests.push(request.url());});
-    await page.goto(origin);
+    await page.goto(origin+"#studio");
     await page.locator(".tool-card").first().waitFor();
     const toolKeys=await page.locator(".tool-card").evaluateAll(cards=>cards.map(card=>card.dataset.toolKey));
     assert.equal(toolKeys.length,204);
@@ -201,6 +196,6 @@ test("accessible navigation, memory, reflow and offline privacy",{skip:!browserA
     assert.deepEqual(externalRequests,[]);
   }finally{
     if(browser)await browser.close();
-    server.kill("SIGTERM");
+    await server.close();
   }
 });
