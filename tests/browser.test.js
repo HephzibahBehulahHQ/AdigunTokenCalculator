@@ -34,6 +34,10 @@ test("browser directory, filters, deep links and calculator workflow", {skip:!br
     await page.reload();
     assert.equal(await page.locator("#theme").getAttribute("aria-pressed"),"true");
     await page.locator("#theme").click();
+    await t.test("Landing and Open Studio preserve the live calculator draft and result",async()=>{
+      const text=page.locator('textarea[name="text"]');await text.fill("Keep this calculation in memory.");await page.locator('#panel button[type="submit"]').click();await page.locator('.segments').waitFor();const before=await page.locator('#panel .result').innerText();
+      await page.locator('#studio-commandbar a[href="#landing"]').click();await page.locator('#landing-title').waitFor();await page.locator('header .open-studio').click();assert.equal(await text.inputValue(),"Keep this calculation in memory.");assert.equal(await page.locator('#panel .result').innerText(),before);await page.locator('header .open-studio').click();assert.equal(await text.inputValue(),"Keep this calculation in memory.");
+    });
     assert.equal(await page.locator(".tool-card").count(),204);
     assert.equal(await page.locator(".category-chip").count(),6);
     await page.locator('[data-track-filter="civics"]').click();
