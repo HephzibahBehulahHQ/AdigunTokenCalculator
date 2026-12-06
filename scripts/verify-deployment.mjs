@@ -121,6 +121,9 @@ async function verifyBrowser(){
   // reproducible while normal browser timers, requests and workers still run.
   await page.clock.setFixedTime(new Date("2026-11-05T12:00:00Z"));
   await page.goto(site.href,{waitUntil:"domcontentloaded"});
+  await page.locator("#landing-title").waitFor();
+  assert.equal(await page.locator(".hb-brands a").count(),5);
+  await page.locator("header .open-studio").click();
   await page.locator(".tool-card").first().waitFor();
   if(optionalAccounts)await page.getByRole("button",{name:/Account · Signed out/}).waitFor();
   const keys=await page.locator(".tool-card").evaluateAll(nodes=>nodes.map(node=>node.dataset.toolKey));
