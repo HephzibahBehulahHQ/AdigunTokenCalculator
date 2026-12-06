@@ -3,6 +3,7 @@ import {faithExpansion} from "./faithExpansion.js";
 import {aiExpansion} from "./aiExpansion.js";
 import {tradingExpansion} from "./tradingExpansion.js";
 import {electronicsExpansion} from "./electronicsExpansion.js";
+import {hydraulicsExpansion} from "./hydraulicsExpansion.js";
 import {I} from "./i18n.js";
 
 const locales = ["en", "de", "yo", "pcm"];
@@ -1108,6 +1109,7 @@ export const practicalTools = {
       const accounted=unused+spoiled+box+unreturned;
       return [accounted,received-accounted];
     }),
+  ...hydraulicsExpansion,
   ...electronicsExpansion,
   ...tradingExpansion,
   ...aiExpansion,

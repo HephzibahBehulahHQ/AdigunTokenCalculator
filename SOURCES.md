@@ -70,3 +70,9 @@ The official UN WPP2024 Medium CSV and indicator notes were downloaded directly 
 - **Medical diagnosis and treatment recommendations:** excluded; the health tools remain limited to explicitly labelled estimates/screening calculations.
 - **Live stock/crypto tickers or live currency APIs:** excluded because they require runtime external services and would violate the static local-only architecture. Currency conversion uses a dated offline snapshot.
 - **User accounts, cloud profiles and persistent sensitive data:** excluded because they break the static, client-side privacy model.
+
+## Hydraulic forms — Reynolds and Darcy–Weisbach
+
+- Reynolds number: NASA Glenn, [Reynolds Number](https://www.grc.nasa.gov/www/k-12/airplane/reynolds.html), accessed 6 December 2026. `Re = density × speed × characteristic length / dynamic viscosity`; this form uses a characteristic diameter in metres. The result is dimensionless. No universal flow-regime boundary is assigned.
+- Darcy–Weisbach: US EPA, [EPANET documentation and EPANET 2.2 User Manual](https://www.epa.gov/water-research/epanet), pipe head-loss methods. This form evaluates `hf = f_D × (L/D) × v²/(2g)` with user-entered **Darcy**, not Fanning, friction factor and standard gravity `g = 9.80665 m/s²`. It does not estimate a friction factor, select roughness/fluid-property data, add fittings/minor losses or certify a pipe/pump design.
+- Both engines are independent implementations of standard mathematical relationships. No Admin code, third-party book text, table or dataset is bundled. The forms accept SI inputs only, show required units and run locally without network, account or telemetry dependencies. Fluid properties and friction factor are user assumptions. Zero speed and zero friction/length have explicit limiting results; positive diameter/viscosity/density and finite bounded results are required.

@@ -1,5 +1,14 @@
 # Project status — AdigunTokenCalculator
 
+## Hydraulic calculators — review candidate, 6 December 2026
+
+- Dedicated branch `codex/native-hydraulic-calculators`, based on main `53da2df09382137b5003654ae7329c202a403fbf`. Current native registry review found no Reynolds/Darcy model; related pump-energy utilities do not calculate these relationships.
+- Added two pure SI forms through the existing Pumps, water & irrigation group, preserving the approved interface and all legacy links. The directory now contains202 calculators. No Admin runtime, dataset, API, authentication dependency, AI service or new package is introduced.
+- Eight focused engine/native-adapter tests passed: independent physical scaling, reference values, zero limits, invalid/non-finite/negative/zero-denominator/overflow cases and four-locale labels/results. Native browser acceptance passed in EN/DE/YO/PCM at1440px and390px: correct head loss in metres and dimensionless Reynolds result, zero/invalid inputs, keyboard discovery, no page overflow/errors or external requests. Production build passed. Full local suite on code candidate40f0afb: **490 passed,0 failed,7 skipped**. Skips require the Playwright-managed browser or optional local Supabase service; no browser was downloaded or provider contacted for this task. Changed hydraulic browser acceptance ran with system Chromium and passed. The first CI passed npm tests/build but exposed an obsolete200-tool release-verifier assertion. Updated it to202 without changing its artifact/privacy/track checks and added hydraulic fixtures to its actual calculation loop. Exact local built-artifact verification passed all202/202 tools, both token encodings, four-locale/mobile/keyboard/offline/privacy flows in34s;173 focused fixture/engine tests passed. Fresh exact-head CI remains pending. No merge or deployment performed. Human translation review remains unverified.
+- Next: submit the scoped PR, verify required exact-head CI, then await review before merge/publication. No Admin legacy link or function was removed; native model ownership does not establish legacy UI/drop-in parity.
+
+Earlier entries below are preserved historical checkpoints, not the current branch or acceptance state.
+
 ## Cross-site template work — 24 November 2026
 
 - Current local branch: `codex/token-calculator-adigun-bot`, based on verified `origin/main` at `f95080745af3fb8bb05d7073371ca5fc7eb70e60`.

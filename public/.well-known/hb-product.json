@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "AdigunTokenCalculator",
-  "description": "A browser-side suite of 39 token, everyday, health-estimate and developer calculators in English, German, Yoruba and Nigerian Pidgin.",
+  "description": "A local browser suite of 202 calculators across five searchable tracks, including token, engineering, hydraulic and everyday tools in four interface languages.",
   "division": "AI",
   "status": "published",
   "url": "https://adiguntokencalculator.hephzibahbehulah.com/"

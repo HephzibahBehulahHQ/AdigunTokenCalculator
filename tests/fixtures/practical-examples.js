@@ -160,4 +160,6 @@ export const practicalExamples = [
   ["civic-sidewalk-repair-rollout",{"civicSidewalkRepairMeters":900,"civicSidewalkCrewCount":3,"civicSidewalkMetersDay":35,"civicSidewalkWorkdays":6},[9,270]],
   ["civic-unit-service-cost",{"civicCostDirectSpending":96000,"civicCostSharedOverhead":24000,"civicCostCompletedCases":3200},[120000,37.5]],
   ["civic-committee-attendance-rate",{"committeeEligibleSeats":12,"committeeHeldMeetings":8,"committeeObservedAttendances":78},[96,81.25,9.75]],
+  ["hydraulics-reynolds",{fluidDensityKgM3:1000,fluidSpeedMS:1,characteristicDiameterM:0.1,dynamicViscosityPaS:0.001},[100000]],
+  ["hydraulics-darcy-head-loss",{darcyFrictionFactor:0.02,pipeLengthM:10,pipeDiameterM:0.1,fluidSpeedMS:2},[0.4078864851911713]],
 ];
