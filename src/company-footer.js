@@ -7,6 +7,7 @@ const COPY={
   pcm:{help:"Help & docs",links:"Company links",copyright:"HEPHZIBAH BEHULAH",dialog:"How to use AdigunTokenCalculator",intro:"Choose tool from the directory, enter your values, then press Calculate. Token and calculator work run for your browser. Adigun BOT na optional; e go send only chat wey you agree to send.",close:"Close",website:"Website",facebook:"Facebook",x:"X",instagram:"Instagram",tiktok:"TikTok",linkedin:"LinkedIn"},
 };
 const LINKS=[
+  ["contact","https://hephzibahbehulah.com/contact"],
   ["website","https://hephzibahbehulah.com/"],
   ["facebook","https://www.facebook.com/Hephzibahbehulah/"],
   ["x","https://x.com/HephzibaBehulah"],
@@ -24,7 +25,7 @@ export function mountCompanyFooter(){
   row.append(help,nav,copyright);footer.append(row);
   const dialog=document.createElement("dialog");dialog.className="corporate-help-dialog";dialog.innerHTML=`<h2 data-title></h2><p data-copy></p><button type="button" data-close></button>`;document.body.append(dialog);
   const close=dialog.querySelector("[data-close]");help.addEventListener("click",()=>dialog.showModal());close.addEventListener("click",()=>dialog.close());
-  function update(locale){const text=COPY[locale]||COPY.en;help.textContent=text.help;help.setAttribute("aria-label",text.help);nav.setAttribute("aria-label",text.links);nav.replaceChildren();for(const [key,url] of LINKS){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=text[key];a.setAttribute("aria-label",text[key]);nav.append(a);}copyright.textContent=`© ${new Date().getFullYear()} ${text.copyright}`;dialog.querySelector("[data-title]").textContent=text.dialog;dialog.querySelector("[data-copy]").textContent=text.intro;close.textContent=text.close;}
+  function update(locale){const text=COPY[locale]||COPY.en;help.textContent=text.help;help.setAttribute("aria-label",text.help);nav.setAttribute("aria-label",text.links);nav.replaceChildren();for(const [key,url] of LINKS){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=text[key]||"Contact";a.setAttribute("aria-label",text[key]||"Contact");nav.append(a);}copyright.textContent=`© ${new Date().getFullYear()} ${text.copyright}`;dialog.querySelector("[data-title]").textContent=text.dialog;dialog.querySelector("[data-copy]").textContent=text.intro;close.textContent=text.close;}
   update(document.querySelector("#language")?.value||"en");
   document.querySelector("#language")?.addEventListener("change",event=>update(event.target.value));
   return row;

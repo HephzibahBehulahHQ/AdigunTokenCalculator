@@ -212,7 +212,7 @@ function renderTool(){
  calculationRequest++;
  cancelTokenization();cancelJsonWork();
  const aside=$("aside");
- const home=active<0&&!location.hash;
+ const home=active<0&&(!location.hash||location.hash==="#studio");
  if(active<0&&!home){delete panel.dataset.toolKey;panel.replaceChildren();aside.hidden=false;panel.hidden=true;return;}
  aside.hidden=!home;panel.hidden=false;
  const i=home?keys.indexOf("token"):active,k=keys[i];panel.dataset.toolKey=k;panel.replaceChildren();
@@ -348,3 +348,5 @@ async function runCalculatorTask(text){
  return receipt;
 }
 active=routeIndex();setLang("en");mountCompanyFooter();mountProductBot({runLocal:runCalculatorTask});
+
+import "./studio-shell.js";
