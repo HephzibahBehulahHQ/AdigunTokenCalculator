@@ -162,4 +162,6 @@ export const practicalExamples = [
   ["civic-committee-attendance-rate",{"committeeEligibleSeats":12,"committeeHeldMeetings":8,"committeeObservedAttendances":78},[96,81.25,9.75]],
   ["hydraulics-reynolds",{fluidDensityKgM3:1000,fluidSpeedMS:1,characteristicDiameterM:0.1,dynamicViscosityPaS:0.001},[100000]],
   ["hydraulics-darcy-head-loss",{darcyFrictionFactor:0.02,pipeLengthM:10,pipeDiameterM:0.1,fluidSpeedMS:2},[0.4078864851911713]],
+  ["hydraulics-static-pressure",{staticDensityKgM3:1000,staticDepthM:10},[98066.5]],
+  ["hydraulics-pipe-flow",{pipeFlowM3S:0.01,flowPipeDiameterM:0.1},[0.007853981633974483,1.2732395447351625]],
 ];

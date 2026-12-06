@@ -51,7 +51,7 @@ test('native hydraulic forms give the SI reference outputs in all four locales a
   assert.ok(Math.abs(darcy[0][1]-0.4078864851911713)<1e-12);assert.ok(darcy[0][0].length);
  }
  const all=directoryTracks.flatMap(track=>track.groups.flatMap(group=>group.keys));
- assert.equal(all.length,202);
+ assert.equal(all.length,204);
  for(const key of ['hydraulics-reynolds','hydraulics-darcy-head-loss']){
   assert.equal(all.filter(value=>value===key).length,1);
   assert.ok(directoryTracks.find(track=>track.id==='electronics').groups.find(group=>group.id==='fluid').keys.includes(key));
