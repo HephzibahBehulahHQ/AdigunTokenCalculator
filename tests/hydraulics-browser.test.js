@@ -22,6 +22,7 @@ test('native hydraulic forms work in four locales on desktop/mobile without exte
     ]){
      await page.evaluate(key=>{location.hash='#/'+key},key);await page.locator('#panel[data-tool-key="'+key+'"]').waitFor();
      for(const [name,value] of Object.entries(input))await page.locator('[name="'+name+'"]').fill(value);
+     assert.deepEqual(await page.locator('#panel form').evaluate(form=>Array.from(form.elements).filter(e=>e.name&&!e.checkValidity()).map(e=>({name:e.name,value:e.value,error:e.validationMessage}))),[],key+' '+locale);
      await page.locator('#panel button[type="submit"]').click();
      await page.locator('.result:not(.result-error)').waitFor();
      assert.equal(await page.locator('.result-row strong').innerText(),formatNumber(expected,locale,3,true));
