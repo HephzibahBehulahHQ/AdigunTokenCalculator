@@ -12,3 +12,5 @@ header>.open-studio{flex:none}.hb-mark img{object-fit:contain!important}@media(m
 
 .footer-brands{display:flex;gap:12px;align-items:center}.footer-brands a{text-decoration:none;font-size:14px}.calculator-studio .corporate-footer{flex-wrap:wrap;gap:8px}.calculator-studio .corporate-footer-links{flex:1;min-width:220px}.calculator-studio .corporate-footer-copyright{display:none}@media(max-width:800px){.calculator-studio .corporate-footer-links{flex-basis:100%}.calculator-studio .footer-brands{margin-left:auto}.calculator-studio .corporate-footer-links{justify-content:space-between;gap:6px}.calculator-studio .corporate-footer-links a{font-size:9px}}
 .calculator-studio .token-bot{bottom:calc(var(--calculator-footer-height,90px) + 12px)}.calculator-studio .token-bot-panel{height:min(520px,calc(100dvh - var(--calculator-footer-height,90px) - 110px));overflow:auto}
+
+header>.open-studio{order:10}@media(max-width:800px){header>.open-studio{order:5}}
