@@ -208,7 +208,9 @@ themeButton.addEventListener("click",()=>{
  setTheme(dark);
  try{localStorage.setItem("hb-calculator-theme",dark?"dark":"light");}catch{}
 });
+let lastRenderedRoute;
 function renderTool(){
+ lastRenderedRoute=location.hash;
  calculationRequest++;
  cancelTokenization();cancelJsonWork();
  const aside=$("aside");
@@ -320,6 +322,7 @@ function routeIndex(){
  catch{return -1;}
 }
 window.addEventListener("hashchange",()=>{
+ if(location.hash==="#landing"||location.hash===lastRenderedRoute)return;
  const previousKey=keys[active];active=routeIndex();renderTool();
  if(active>=0){if(!panel.querySelector("dialog[open]"))panel.querySelector("h2")?.focus();}
  else if(previousKey){const card=[...nav.querySelectorAll(".tool-card")].find(node=>node.dataset.toolKey===previousKey);(card||$("#search")).focus();}
