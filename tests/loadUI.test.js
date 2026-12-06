@@ -70,7 +70,7 @@ test("load UI: production-preview device editing, live calculations, four locale
     const errors=[],external=[];
     page.on("pageerror",error=>errors.push(error.message));
     page.on("request",request=>{const url=new URL(request.url());if(/^https?:$/.test(url.protocol)&&url.host!=="127.0.0.1:4175")external.push(request.url());});
-    await page.goto("http://127.0.0.1:4175/");
+    await page.goto("http://127.0.0.1:4175/#studio");
     assert.equal(await page.locator(".tool-card").count(),204);
     await page.locator('#search').fill("electrical load calculator");assert.equal(await page.locator('.tool-card').first().getAttribute("data-tool-key"),"electrical-load");
     await page.locator('[data-tool-key="electrical-load"]').click();

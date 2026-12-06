@@ -26,7 +26,7 @@ test("accessible navigation, memory, reflow and offline privacy",{skip:!browserA
     const page=await context.newPage(),pageErrors=[],externalRequests=[];
     page.on("pageerror",error=>pageErrors.push(error.message));
     page.on("request",request=>{if(new URL(request.url()).origin!==origin)externalRequests.push(request.url());});
-    await page.goto(origin);
+    await page.goto(origin+"#studio");
     await page.locator(".tool-card").first().waitFor();
     const toolKeys=await page.locator(".tool-card").evaluateAll(cards=>cards.map(card=>card.dataset.toolKey));
     assert.equal(toolKeys.length,204);

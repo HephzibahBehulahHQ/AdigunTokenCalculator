@@ -7,8 +7,8 @@ const COPY={
   pcm:{help:"Help & docs",links:"Company links",copyright:"HEPHZIBAH BEHULAH",dialog:"How to use AdigunTokenCalculator",intro:"Choose tool from the directory, enter your values, then press Calculate. Token and calculator work run for your browser. Adigun BOT na optional; e go send only chat wey you agree to send.",close:"Close",website:"Website",facebook:"Facebook",x:"X",instagram:"Instagram",tiktok:"TikTok",linkedin:"LinkedIn"},
 };
 const LINKS=[
-  ["contact","https://hephzibahbehulah.com/contact"],
   ["website","https://hephzibahbehulah.com/"],
+  ["contact","https://hephzibahbehulah.com/contact"],
   ["facebook","https://www.facebook.com/Hephzibahbehulah/"],
   ["x","https://x.com/HephzibaBehulah"],
   ["instagram","https://www.instagram.com/hephzibahbehulah/"],
