@@ -276,7 +276,7 @@ test("production offline manifest covers the actual app, tokenizer worker, WASM,
   const script=output.find(asset=>asset.fileName===OFFLINE_WORKER_FILE);
   assert.ok(script,"Vite must emit the offline worker");
   const manifest=JSON.parse(script.source.match(/\)\((\{.*\})\);\s*$/)[1]);
-  assert.deepEqual(manifest.assets.map(asset=>asset.path).sort(),[...output.map(asset=>asset.fileName).filter(name=>name!==OFFLINE_WORKER_FILE),".well-known/hb-product.json"].sort());
+  assert.deepEqual(manifest.assets.map(asset=>asset.path).sort(),[...output.map(asset=>asset.fileName).filter(name=>name!==OFFLINE_WORKER_FILE),".well-known/hb-product.json","media/token-count-72805f7887f3.mp4","media/token-count-0c13823c1b1d.jpg","media/token-count-e8e2c7de7cf8.en.vtt","media/hydrostatic-pressure-50fa2825eaca.mp4","media/hydrostatic-pressure-f7ee062c6d12.jpg","media/hydrostatic-pressure-31acd9be5541.en.vtt"].sort());
   for(const asset of manifest.assets){
     assert.equal(digest(readFileSync(path.join(buildDirectory,asset.path))),asset.sha256,asset.path+" hash must match the published bytes");
   }
