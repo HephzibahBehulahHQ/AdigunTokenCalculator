@@ -14,3 +14,5 @@ header>.open-studio{flex:none}.hb-mark img{object-fit:contain!important}@media(m
 .calculator-studio .token-bot{bottom:calc(var(--calculator-footer-height,90px) + 12px)}.calculator-studio .token-bot-panel{height:min(520px,calc(100dvh - var(--calculator-footer-height,90px) - 110px));overflow:auto}
 
 header>.open-studio{order:10}@media(max-width:800px){header>.open-studio{order:5}}
+/* Native Safari select chrome must retain the header's readable dark palette. */
+header .language select{appearance:none;-webkit-appearance:none;background:#25243f;color:#fff;color-scheme:dark}
