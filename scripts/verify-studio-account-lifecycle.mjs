@@ -10,7 +10,7 @@ for(const engine of engines)for(const width of [320,1440]){
  const executablePath=engine==='webkit'?process.env.PRODUCT_TEST_WEBKIT:process.env.PRODUCT_TEST_CHROMIUM||chromium.executablePath();
  const browser=await(engine==='webkit'?webkit:chromium).launch({executablePath,headless:true,args:engine==='chromium'?['--no-sandbox']:[]});
  try{
-  const context=await browser.newContext({viewport:{width,height:900}}),page=await context.newPage();await page.clock.install();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const context=await browser.newContext({viewport:{width,height:width===320?568:900}}),page=await context.newPage();await page.clock.install();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   console.log('STEP',engine,width,'landing');
   await page.goto(fixture.url);const dialog=page.locator('dialog.product-account'),main=page.locator('#main');
   assert.equal(await dialog.isVisible(),false,'Landing stays free');
@@ -18,11 +18,19 @@ for(const engine of engines)for(const width of [320,1440]){
   await page.locator('.landing-paths a[href="#/math"]').click();
   await page.waitForFunction(()=>!document.querySelector('#main').inert&&document.querySelector('.product-trial-status')?.textContent.includes('Guest'));
   await page.locator('#panel input[name="a"]').fill('21');await page.locator('#panel input[name="b"]').fill('2');await page.locator('#panel select[name="op"]').selectOption('multiply');await page.locator('#panel button[type="submit"]').click();await page.locator('.result').waitFor();assert.match(await page.locator('.result').innerText(),/42/);
+  const copilot=await page.locator('.token-bot').elementHandle();
+  assert.equal(await page.locator('.corporate-footer>.token-bot').count(),1);
+  await page.locator('.token-bot-launch').click();await page.locator('#token-bot-input').fill('Draft kept locally');await page.locator('.token-bot [data-close]').click();
   const first=(await context.cookies()).find(c=>c.name==='qa-adiguntokencalculator-trial');assert.ok(first?.httpOnly);
   await page.locator('#studio-commandbar a[href="#landing"]').click();await page.locator('#landing-title').waitFor();await page.locator('header .open-studio').click();await page.waitForFunction(()=>!document.querySelector('#main').inert);assert.match(await page.locator('.result').innerText(),/42/);
+  assert.ok(await page.evaluate(node=>node===document.querySelector('.corporate-footer>.token-bot'),copilot),'The same copilot node is preserved through landing/studio relocation');
+  assert.equal(await page.locator('#token-bot-input').inputValue(),'Draft kept locally');
   assert.ok((await context.cookies()).find(c=>c.name===first.name).value===first.value,'Reentry cannot replace the signed lease');
   console.log('STEP',engine,width,'expiry');
   await fixture.advance(240000);await page.clock.fastForward(240000);await page.clock.resume();console.log('STEP',engine,width,'deadline advanced');await dialog.waitFor();assert.equal(await main.evaluate(e=>e.inert),true);assert.equal(await page.locator('.token-bot').evaluate(e=>e.inert),true);
+  await page.evaluate(()=>{document.querySelector('#token-bot-input').value='calculate 7 * 9';document.querySelector('.token-bot [data-send]').dispatchEvent(new MouseEvent('click',{bubbles:true}));});
+  await page.waitForFunction(()=>document.querySelector('.token-bot-log').textContent.includes('Sign in to continue'));
+  assert.match(await page.locator('.result').textContent(),/42/,'Expired footer copilot cannot execute a workspace task');
   await dialog.getByRole('button',{name:'Back to landing'}).click();await page.locator('#landing-title').waitFor();await page.locator('header .open-studio').click();await dialog.waitFor();assert.equal(await main.evaluate(e=>e.inert),true,'Expired reentry stays locked');assert.match(await page.locator('.result').textContent(),/42/,'Expired draft stays mounted');
   await dialog.getByRole('button',{name:'Back to landing'}).click();await page.locator('#landing-title').waitFor();
   console.log('STEP',engine,width,'second tab');
@@ -39,7 +47,7 @@ for(const engine of engines)for(const width of [320,1440]){
   assert.ok((await context.cookies()).find(c=>c.name==='qa-adiguntokencalculator-session')?.httpOnly,'Session is genuinely Worker-minted');
   assert.equal(await page.locator('#panel input[name="a"]').inputValue(),'21');await page.locator('#panel input[name="b"]').fill('3');await page.locator('#panel button[type="submit"]').click();assert.match(await page.locator('.result').innerText(),/63/);
   console.log('PASS',engine,width);
-  assert.deepEqual(errors,[]);rows.push({engine,width,landingFree:true,serverMintedTrial:true,exactServerTrialMs:240000,expiryLocks:true,otherTabNoRestart:true,registrationThenVerifiedSignIn:true,realWorkerSession:true,delayedEntireSessionCannotUnlock:true,sameDraftRetained:true,calculationAfterUnlock:63,errors});await context.close();
+  assert.deepEqual(errors,[]);rows.push({engine,width,landingFree:true,serverMintedTrial:true,exactServerTrialMs:240000,expiryLocks:true,otherTabNoRestart:true,registrationThenVerifiedSignIn:true,realWorkerSession:true,delayedEntireSessionCannotUnlock:true,sameDraftRetained:true,sameCopilotNodeAndChatDraftRetained:true,expiredDockedCopilotCannotExecute:true,calculationAfterUnlock:63,errors});await context.close();
  }catch(error){console.error('Lifecycle case failed',engine,width);throw error;}finally{await browser.close();await fixture.close();}
 }
 console.log(JSON.stringify({productionBuild:'dist',cases:rows},null,2));
