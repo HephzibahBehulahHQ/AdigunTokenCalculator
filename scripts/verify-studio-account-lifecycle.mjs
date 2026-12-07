@@ -16,13 +16,13 @@ for(const engine of engines)for(const width of [320,1440]){
   assert.equal(await dialog.isVisible(),false,'Landing stays free');
   assert.equal((await context.cookies()).some(c=>c.name.includes('trial')),false,'Landing must not consume trial');
   await page.locator('.landing-paths a[href="#/math"]').click();
-  await page.waitForFunction(()=>!document.querySelector('#main').inert&&document.querySelector('.product-trial-status')?.textContent.includes('Guest'));
+  await page.waitForFunction(()=>document.body.classList.contains('calculator-studio')&&document.querySelector('.corporate-footer>.token-bot')&&!document.querySelector('#main').inert&&document.querySelector('.product-trial-status')?.textContent.includes('Guest'));
   await page.locator('#panel input[name="a"]').fill('21');await page.locator('#panel input[name="b"]').fill('2');await page.locator('#panel select[name="op"]').selectOption('multiply');await page.locator('#panel button[type="submit"]').click();await page.locator('.result').waitFor();assert.match(await page.locator('.result').innerText(),/42/);
   const copilot=await page.locator('.token-bot').elementHandle();
   assert.equal(await page.locator('.corporate-footer>.token-bot').count(),1);
   await page.locator('.token-bot-launch').click();await page.locator('#token-bot-input').fill('Draft kept locally');await page.locator('.token-bot [data-close]').click();
   const first=(await context.cookies()).find(c=>c.name==='qa-adiguntokencalculator-trial');assert.ok(first?.httpOnly);
-  await page.locator('#studio-commandbar a[href="#landing"]').click();await page.locator('#landing-title').waitFor();await page.locator('header .open-studio').click();await page.waitForFunction(()=>!document.querySelector('#main').inert);assert.match(await page.locator('.result').innerText(),/42/);
+  await page.locator('#studio-commandbar a[href="#landing"]').click();await page.locator('#landing-title').waitFor();await page.locator('header .open-studio').click();await page.waitForFunction(()=>document.body.classList.contains('calculator-studio')&&document.querySelector('.corporate-footer>.token-bot')&&!document.querySelector('#main').inert);assert.match(await page.locator('.result').innerText(),/42/);
   assert.ok(await page.evaluate(node=>node===document.querySelector('.corporate-footer>.token-bot'),copilot),'The same copilot node is preserved through landing/studio relocation');
   assert.equal(await page.locator('#token-bot-input').inputValue(),'Draft kept locally');
   assert.ok((await context.cookies()).find(c=>c.name===first.name).value===first.value,'Reentry cannot replace the signed lease');
