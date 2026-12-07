@@ -7,3 +7,7 @@ const shellCopy={en:['Every question.','A clearer answer.','Open Studio â†’','â†
 function localize(){const copy=shellCopy[document.getElementById('language').value]||shellCopy.en;const title=document.getElementById('landing-title');title.replaceChildren(document.createTextNode(copy[0]),document.createElement('br'));const emphasis=document.createElement('em');emphasis.textContent=copy[1];title.append(emphasis);document.querySelector('header .open-studio').textContent=copy[2];bar.querySelector('a').textContent=copy[3];bar.querySelector('strong').textContent=copy[4];bar.querySelector('a[href="#/"]').textContent=copy[5];bar.querySelector('span').textContent=copy[6];}
 document.getElementById('language').addEventListener('change',localize);addEventListener('hashchange',localize);localize();
 const productFooter=document.querySelector('body > footer');if(productFooter)new ResizeObserver(()=>document.body.style.setProperty('--calculator-footer-height',productFooter.getBoundingClientRect().height+'px')).observe(productFooter);
+
+for(const [element,property]of [[document.querySelector('body>header'),'--calculator-header-height'],[bar,'--calculator-command-height']]){
+ if(element)new ResizeObserver(()=>{const value=element.getBoundingClientRect().height+'px';if(document.body.style.getPropertyValue(property)!==value)document.body.style.setProperty(property,value);}).observe(element);
+}

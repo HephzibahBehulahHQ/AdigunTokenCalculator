@@ -11,12 +11,18 @@ export function mountProductBot({runLocal}={}) {
   const root = document.createElement("section");
   root.className = "token-bot";
   root.innerHTML = `<button class="token-bot-launch" type="button" aria-expanded="false" aria-controls="token-bot-panel"></button><aside class="token-bot-panel" id="token-bot-panel" hidden aria-label="Adigun BOT"><div class="token-bot-head"><strong data-title role="heading" aria-level="2"></strong><label><span class="sr-only" data-language-label></span><select data-language><option value="en">English</option><option value="de">Deutsch</option><option value="yo">Yorùbá</option><option value="pcm">Nigerian Pidgin</option></select></label><button type="button" data-close aria-label="Close">×</button></div><p data-intro></p><div class="token-bot-log" role="log" aria-live="polite" aria-relevant="additions text"></div><small data-privacy></small><form><label class="token-bot-consent"><input type="checkbox" required data-consent><span data-consent-copy></span></label><label class="sr-only" for="token-bot-input" data-input-label></label><textarea id="token-bot-input" rows="2" maxlength="1500" required></textarea><div class="token-bot-actions"><button type="button" data-clear></button><button type="button" data-send></button></div></form></aside>`;
-  document.body.append(root);
+  function placeLauncher(){
+    const destination=document.body.classList.contains('calculator-studio')
+      ? document.querySelector('.corporate-footer')||document.body : document.body;
+    if(root.parentElement!==destination)destination.append(root);
+  }
+  new MutationObserver(placeLauncher).observe(document.body,{attributes:true,attributeFilter:['class']});
+  placeLauncher();
 
   const launcher=root.querySelector(".token-bot-launch"),panel=root.querySelector(".token-bot-panel"),select=root.querySelector("[data-language]"),log=root.querySelector(".token-bot-log"),input=root.querySelector("textarea"),form=root.querySelector("form"),consent=root.querySelector("[data-consent]"),sendButton=root.querySelector("[data-send]");
   let language=document.querySelector("#language")?.value||"en",messages=[],busy=false;
   const copy=()=>COPY[language]||COPY.en;
-  function updateCopy(){const words=copy();launcher.textContent=words.title;launcher.setAttribute("aria-label",panel.hidden?words.open:words.close);root.querySelector("[data-title]").textContent=words.title;root.querySelector("[data-intro]").textContent=words.intro;root.querySelector("[data-privacy]").textContent=words.privacy;root.querySelector("[data-consent-copy]").textContent=words.consent;root.querySelector("[data-language-label]").textContent=words.language;root.querySelector("[data-input-label]").textContent=words.message;root.querySelector("[data-send]").textContent=words.send;root.querySelector("[data-clear]").textContent=words.clear;input.placeholder=words.placeholder;select.value=language;}
+  function updateCopy(){const words=copy();launcher.textContent=words.title;launcher.setAttribute("aria-label",panel.hidden?words.open:words.close);launcher.title=panel.hidden?words.open:words.close;root.querySelector("[data-title]").textContent=words.title;root.querySelector("[data-intro]").textContent=words.intro;root.querySelector("[data-privacy]").textContent=words.privacy;root.querySelector("[data-consent-copy]").textContent=words.consent;root.querySelector("[data-language-label]").textContent=words.language;root.querySelector("[data-input-label]").textContent=words.message;root.querySelector("[data-send]").textContent=words.send;root.querySelector("[data-clear]").textContent=words.clear;input.placeholder=words.placeholder;select.value=language;}
   function bubble(role,text){const node=document.createElement("p");node.className=`token-bot-message ${role}`;node.textContent=text;log.append(node);log.scrollTop=log.scrollHeight;return node;}
   function toggle(open){panel.hidden=!open;launcher.setAttribute("aria-expanded",String(open));updateCopy();if(open)input.focus();else launcher.focus();}
   launcher.addEventListener("click",()=>toggle(panel.hidden));
