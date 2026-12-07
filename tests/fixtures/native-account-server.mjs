@@ -19,7 +19,7 @@ async function serve(buildDirectory){
   if(u.pathname.endsWith('_check_product_password')||u.pathname.endsWith('_verify_product_session'))return Response.json(accounts.get(data.email_address)===data.password_proof);
   return Response.json(false,{status:404});
  };
- const root=resolve(buildDirectory),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.jpg':'image/jpeg','.svg':'image/svg+xml','.txt':'text/plain'};
+ const root=resolve(buildDirectory),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.jpg':'image/jpeg','.svg':'image/svg+xml','.txt':'text/plain','.mp4':'video/mp4','.vtt':'text/vtt'};
  const server=http.createServer(async(req,res)=>{try{
   const host=req.headers.host;if(!/^127\.0\.0\.1:\d+$/.test(host)){res.writeHead(403);return res.end();}
   const pathname=new URL(req.url,'http://'+host).pathname;

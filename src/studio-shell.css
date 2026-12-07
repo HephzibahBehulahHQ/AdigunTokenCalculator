@@ -24,3 +24,11 @@ header .language select{appearance:none;-webkit-appearance:none;background:#2524
 .calculator-studio .token-bot-panel{position:fixed;right:12px;bottom:calc(var(--calculator-footer-height,90px) + 8px);top:auto;width:min(390px,calc(100vw - 24px));height:min(520px,calc(100dvh - var(--calculator-footer-height,90px) - var(--calculator-header-height,140px) - var(--calculator-command-height,45px) - 16px));display:flex;flex-direction:column;overflow:auto}
 .calculator-studio .token-bot-panel>*{flex-shrink:0}.calculator-studio .token-bot-log{min-height:80px;max-height:180px;flex:none}.calculator-studio .token-bot-head{position:sticky;top:0;z-index:1}
 @media(max-width:800px){.calculator-studio .token-bot-launch{font-size:0;width:32px;min-width:32px;height:32px;padding:0}.calculator-studio .token-bot-launch::before{content:'🤖';font-size:18px}}
+[data-theme="dark"] :is(.field-label,.workspace aside>label){color:#e2d9f5}
+
+#calculator-landing .landing-films{margin-top:70px;padding-top:35px;border-top:1px solid #7366a3;max-width:1440px}
+.landing-films>h2{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.03em}.landing-films>p{max-width:760px;line-height:1.7;color:#d0c9e6}
+.landing-film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:26px 0}.landing-film{min-width:0;padding:16px;border:1px solid #7366a3;border-radius:12px;background:#15192f;box-shadow:0 12px 35px #02061733}
+.landing-film-heading{display:flex;align-items:start;gap:14px;justify-content:space-between}.landing-film h3{margin:0 0 16px;font-size:19px;line-height:1.4}.landing-film-heading>span{white-space:nowrap;font-size:12px;color:#c9b8ff}
+.landing-film video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#0b1020;border:1px solid #4d4666;border-radius:7px}.landing-film p{font-size:14px;line-height:1.6;color:#d0c9e6}.landing-film-downloads{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}.landing-film-downloads a{color:#e9ddff;text-underline-offset:4px}
+@media(max-width:800px){.landing-film-grid{grid-template-columns:1fr}.landing-film{padding:12px}.landing-film h3{font-size:17px}}
