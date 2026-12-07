@@ -114,10 +114,9 @@ test("product registration and every sign-in require email OTP before releasing 
     const signedIn = await verify(cookieFrom(login));
     assert.equal(signedIn.headers.get("Cache-Control"), "no-store");
     assert.match(signedIn.headers.get("Set-Cookie"), /Max-Age=0/);
-    assert.deepEqual(await signedIn.json(), {
-      step: "signed-in",
-      remainingMs: 28_800_000,
-    });
+    const signedLease = await signedIn.json();
+    assert.ok(Number.isSafeInteger(signedLease.serverNow));
+    assert.deepEqual(signedLease, {step:"signed-in",remainingMs:28_800_000,serverNow:signedLease.serverNow,expiresAt:signedLease.serverNow+28_800_000});
     const sessionCookie = signedIn.headers.getSetCookie()[1].split(";")[0];
     assert.match(sessionCookie, /^__Host-adiguntokencalculator-session=/);
     assert.equal((await (await post({ step: "guest" }, sessionCookie)).json()).step, "signed-in");
@@ -149,17 +148,17 @@ test("guest cookies retain one immutable four-minute deadline without Supabase",
     );
     assert.deepEqual(await opened.json(), {
       step: "guest",
-      remainingMs: 240000,
+      remainingMs: 240000, expiresAt: now + 240000, serverNow: now,
     });
     const saved = cookieFrom(opened);
     now += 239999;
     const resumed = await post({ step: "guest", allowStart: true }, saved);
-    assert.deepEqual(await resumed.json(), { step: "guest", remainingMs: 1, trialAvailable: false });
+    assert.deepEqual(await resumed.json(), { step: "guest", remainingMs: 1, trialAvailable: false, expiresAt: 1_800_000_240_000, serverNow: now });
     assert.equal(resumed.headers.get("Set-Cookie"), null);
     now++;
     assert.deepEqual(
       await (await post({ step: "guest", allowStart: true }, saved)).json(),
-      { step: "guest", remainingMs: 0, trialAvailable: false },
+      { step: "guest", remainingMs: 0, trialAvailable: false, expiresAt: 1_800_000_240_000, serverNow: now },
     );
     assert.deepEqual(
       await (await post({ step: "guest", allowStart: false })).json(),

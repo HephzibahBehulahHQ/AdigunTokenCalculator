@@ -9,13 +9,14 @@ import {directoryTracks} from "../src/calculator-directory.js";
 import {practicalExamples} from "../tests/fixtures/practical-examples.js";
 
 // Checks the downloaded deployment artifact and a fresh browser context only.
-// No server, account, real customer data, or saved electrical profile is used.
+// Only an anonymous product guest lease is issued when the production gate requires it.
+// No signup, email delivery, real customer data or saved electrical profile is used.
 const {values:args}=parseArgs({options:{url:{type:"string"},artifact:{type:"string"}}});
 assert.ok(args.url&&args.artifact,"Usage: node scripts/verify-deployment.mjs --url <site-url> --artifact <directory>");
 const site=new URL(args.url);
 assert.ok(["https:","http:"].includes(site.protocol)&&!site.username&&!site.password&&!site.search&&!site.hash,"Use the site's plain HTTP(S) directory URL");
 if(!site.pathname.endsWith("/"))site.pathname+="/";
-const optionalAccounts=process.env.VITE_PRODUCT_ACCOUNTS==="optional";
+const optionalAccounts=process.env.VITE_PRODUCT_ACCOUNTS==="optional",requiredAccounts=process.env.VITE_PRODUCT_ACCOUNTS==="true";
 const artifact=resolve(args.artifact),started=Date.now(),deadline=started+180_000;
 const watchdog=setTimeout(()=>{console.error("Deployment verification exceeded its three-minute limit");process.exit(1);},180_000);
 watchdog.unref();
@@ -97,8 +98,11 @@ async function verifyBrowser(){
     const cloudflareRum=request.method()==="POST"
       &&url.origin===site.origin
       &&url.pathname==="/cdn-cgi/rum";
-    const accountStatus=optionalAccounts&&request.method()==="POST"
-      &&url.href===new URL("/api/account",site).href&&request.postData()==='{"step":"guest"}';
+    let body=null;if(request.method()==="POST"&&url.href===new URL("/api/account",site).href){try{body=request.postDataJSON()}catch{}}
+    const accountStatus=(optionalAccounts||requiredAccounts)&&request.method()==="POST"
+      &&url.href===new URL("/api/account",site).href&&body?.step==="guest"
+      &&Object.keys(body).every(key=>key==="step"||key==="allowStart")
+      &&(body.allowStart===undefined||typeof body.allowStart==="boolean");
     if(cloudflareBeacon||cloudflareRum||accountStatus)return;
     if(/^https?:$/.test(url.protocol)&&(url.origin!==site.origin||request.method()!=="GET"))external.push(`${request.method()} ${url.href}`);
   });
@@ -125,7 +129,8 @@ async function verifyBrowser(){
   assert.equal(await page.locator(".hb-brands a").count(),5);
   await page.locator("header .open-studio").click();
   await page.locator(".tool-card").first().waitFor();
-  if(optionalAccounts)await page.getByRole("button",{name:/Account · Signed out/}).waitFor();
+  if(optionalAccounts||requiredAccounts)await page.getByRole("button",{name:/Account · Signed out/}).waitFor();
+  if(requiredAccounts)await page.waitForFunction(()=>!document.querySelector("#main").inert);
   const keys=await page.locator(".tool-card").evaluateAll(nodes=>nodes.map(node=>node.dataset.toolKey));
   assert.equal(keys.length,204);assert.equal(new Set(keys).size,keys.length);
   assert.equal(await page.locator(".category-chip").count(),6);
@@ -271,8 +276,18 @@ async function verifyBrowser(){
   await context.setOffline(true);
   await page.reload();
   await page.locator('.offline-status[data-offline-state="ready"]').waitFor({timeout:30_000});
+  if(requiredAccounts){
+    const gate=page.locator('dialog.product-account');await gate.waitFor();
+    await gate.getByText('Reconnect to verify access.',{exact:false}).waitFor();
+    assert.equal(await page.locator('#main').evaluate(e=>e.inert),true,'Offline reload cannot invent an authoritative server lease');
+    await context.setOffline(false);await page.reload();
+    await page.waitForFunction(()=>!document.querySelector('#main').inert);
+    await context.setOffline(true);
+  }
   await fill({text:"Hello world!",encoding:"o200k_base"});
-  assert.ok((await calculate()).includes("3"),"Offline tokenization must survive a normal reload");
+  assert.ok((await calculate()).includes("3"),requiredAccounts
+    ?"Cached tokenization survives normal reload after explicit account re-verification, then works offline again"
+    :"Offline tokenization must survive a normal reload");
   console.log("PASS browser: four-locale navigation/calculation, mobile reflow, keyboard navigation, offline reload/tokenization, and privacy/network checks");
   await context.close();
 }

@@ -42,7 +42,10 @@ test("calculator locks at the guest deadline and opens only after sign-in code v
     await page.goto(server.resolvedUrls.local[0]);
     const account = page.getByRole("dialog");
     const workspace = page.locator("#main");
-    await account.getByRole("button", { name: "Start four-minute trial" }).click();
+    assert.equal(await account.isVisible(), false, "Landing does not start or require a guest trial");
+    assert.ok(requests.every(entry=>entry.allowStart!==true));
+    await page.locator("header .open-studio").click();
+    await page.waitForFunction(()=>!document.querySelector("#main").inert&&!document.querySelector(".product-trial-status").hidden);
     await account.waitFor({ state: "hidden" });
     await page.clock.fastForward(239_000);
     assert.equal(await workspace.evaluate((element) => element.inert), false);
