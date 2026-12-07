@@ -328,11 +328,13 @@ window.addEventListener("hashchange",()=>{
  else if(previousKey){const card=[...nav.querySelectorAll(".tool-card")].find(node=>node.dataset.toolKey===previousKey);(card||$("#search")).focus();}
 });
 async function runCalculatorTask(text){
+ if(document.querySelector("#main").inert)return {ok:false,answer:"Sign in to continue in Calculator Studio. Your existing calculation is kept here."};
  const tools=keys.map((key,index)=>({key,names:[I.en.names[index],I[lang].names[index]].filter(Boolean)}));
  const task=calculatorTask(text,tools);if(!task)return null;
  if(task.type==='error')return {ok:false,answer:task.message};
  if(task.type==='read-result'){const result=panel.querySelector('.result');return {ok:Boolean(result),answer:result?.innerText||'Run the selected calculator first to produce a result.'};}
  if(location.hash!=='#/'+task.tool){await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});location.hash='#/'+task.tool;});}
+ if(document.querySelector("#main").inert)return {ok:false,answer:"Check your studio account or trial before continuing. Your calculation is kept here."};
  if(task.type==='open')return {ok:true,answer:'Opened '+(I[lang].names[keys.indexOf(task.tool)]||task.tool)+'.'};
  const form=panel.querySelector('form');if(!form)return {ok:false,answer:'This tool needs its own interactive workspace. Use its visible controls.'};
  for(const [name,value]of Object.entries(task.fields)){
