@@ -38,6 +38,18 @@ test("browser directory, filters, deep links and calculator workflow", {skip:!br
       const text=page.locator('textarea[name="text"]');await text.fill("Keep this calculation in memory.");await page.locator('#panel button[type="submit"]').click();await page.locator('.segments').waitFor();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));const before=await page.locator('#panel .result').innerText();
       await page.locator('#studio-commandbar a[href="#landing"]').click();await page.locator('#landing-title').waitFor();await page.locator('header .open-studio').click();await page.locator('#panel .result').waitFor({state:'visible'});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));assert.equal(await text.inputValue(),"Keep this calculation in memory.");assert.equal(await page.locator('#panel .result').innerText(),before);await page.locator('header .open-studio').click();assert.equal(await text.inputValue(),"Keep this calculation in memory.");
     });
+    await t.test("Landing language/theme persist and Studio search opens a real native tool",async()=>{
+      await page.locator('#studio-commandbar a[href="#landing"]').click();await page.locator('#landing-title').waitFor();
+      await page.locator('#language').selectOption('de');assert.match(await page.locator('#landing-preview-title').innerText(),/Hydrostatischer/);
+      const light=await page.locator('#calculator-landing').evaluate(n=>getComputedStyle(n).backgroundColor);
+      await page.locator('#theme').click();const dark=await page.locator('#calculator-landing').evaluate(n=>getComputedStyle(n).backgroundColor);assert.notEqual(light,dark);
+      await page.reload();assert.equal(await page.locator('#language').inputValue(),'de');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      await page.locator('header .open-studio').click();await page.locator('#studio-commandbar').waitFor();assert.equal(await page.locator('html').getAttribute('lang'),'de');
+      await page.locator('#language').selectOption('en');await page.locator('#theme').click();
+      await page.locator('#studio-commandbar a[href="#/"]').click();await page.waitForFunction(()=>document.activeElement?.id==='search');
+      await page.locator('#search').fill('hydrostatic');await page.locator('.tool-card[data-tool-key="hydraulics-static-pressure"]').click();await page.locator('#panel[data-tool-key="hydraulics-static-pressure"]').waitFor();
+      await page.locator('#studio-commandbar a[href="#/"]').click();await page.locator('#search').fill('');
+    });
     assert.equal(await page.locator(".tool-card").count(),204);
     assert.equal(await page.locator(".category-chip").count(),6);
     await page.locator('[data-track-filter="civics"]').click();
