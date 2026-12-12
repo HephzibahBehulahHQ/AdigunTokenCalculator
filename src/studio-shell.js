@@ -38,7 +38,9 @@ function updateLanding(){
 }
 depth.addEventListener('input',updateLanding);document.getElementById('language').addEventListener('change',updateLanding);updateLanding();
 
-bar.querySelector('a[href="#/"]').addEventListener('click',()=>requestAnimationFrame(()=>document.getElementById('search')?.focus({preventScroll:true})));
-addEventListener('hashchange',()=>{if(location.hash==='#/')requestAnimationFrame(()=>document.getElementById('search')?.focus({preventScroll:true}));});
+let nativeSearchRequested=false;
+function focusNativeSearch(){if(!nativeSearchRequested||location.hash!=='#/')return;nativeSearchRequested=false;document.getElementById('search')?.focus({preventScroll:true});}
+bar.querySelector('a[href="#/"]').addEventListener('click',()=>{nativeSearchRequested=true;requestAnimationFrame(focusNativeSearch);});
+addEventListener('hashchange',()=>{if(nativeSearchRequested)requestAnimationFrame(focusNativeSearch);});
 
 addEventListener('calculator-language',()=>{localize();updateLanding();});
