@@ -54,3 +54,15 @@ body>footer .offline-status{max-width:none;margin:0;padding:0;border:0;display:f
 @media(max-height:450px){body>header{gap:3px 8px}.site-controls{order:2;flex:0 1 auto;width:auto;margin-left:auto;gap:6px}.site-controls .language>span{font-size:0}.site-controls .theme-toggle{font-size:0;min-width:28px}.site-controls .theme-toggle::before{content:'◐';font-size:14px}header>.open-studio{order:1;margin-left:0}#calculator-landing{padding-block:4px}}
 
 }
+@media screen and (max-width:650px) and (min-height:451px){.landing-preview #landing-assumptions{display:none}.landing-assumptions-short{display:block;color:#c4bed5;font-size:9px;line-height:1.2;margin:0}body:has(.company-disclosure[open]) .landing-assumptions-short{display:none}}
+@media screen{
+[data-theme="light"] #calculator-landing{background:#f4f1fb;color:#261b3b}
+[data-theme="light"] #landing-title em,[data-theme="light"] .landing-kicker{color:#653797}
+[data-theme="light"] .landing-preview,[data-theme="light"] .landing-paths a,[data-theme="light"] .landing-film{background:#fff;border-color:#ad98cd;color:#261b3b}
+[data-theme="light"] .landing-preview h2{color:#261b3b}
+[data-theme="light"] .landing-preview label,[data-theme="light"] .landing-preview #landing-assumptions,[data-theme="light"] .landing-assumptions-short,[data-theme="light"] .landing-films>p,[data-theme="light"] .landing-film p{color:#554568}
+[data-theme="light"] .landing-preview #landing-pressure,[data-theme="light"] .landing-depth-control output,[data-theme="light"] .landing-paths strong,[data-theme="light"] .landing-film-heading>span,[data-theme="light"] .landing-film-downloads a{color:#633396}
+[data-theme="light"] .landing-note{color:#554568}
+[data-theme="light"] .landing-actions button,[data-theme="light"] #landing-film-back{background:#fff;color:#48245f;border-color:#9276b8}
+}
+@media screen and (max-height:450px){.site-controls .product-account-launch{height:30px;min-height:30px}.offline-status{flex-wrap:nowrap!important;align-items:flex-start!important}.offline-status .notice{flex:1;min-width:0}.offline-status .actions{flex:none;max-width:50%;justify-content:flex-end}}

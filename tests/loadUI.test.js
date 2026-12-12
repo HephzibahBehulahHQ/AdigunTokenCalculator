@@ -125,7 +125,7 @@ test("load UI: production-preview device editing, live calculations, four locale
     await field("households").fill("11");await page.evaluate(()=>{location.hash="#/math";});await page.locator('#panel[data-tool-key="math"]').waitFor();
     await new Promise(resolve=>setTimeout(resolve,200));assert.equal(await page.locator('.load-calculator').count(),0);
     await page.evaluate(()=>{location.hash="#/electrical-load";});await waitResult("dailyKWh",7.69824);
-    assert.equal(await page.evaluate(()=>localStorage.length),0);assert.equal(await page.evaluate(()=>sessionStorage.length),0);
+    assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).map(key=>[key,localStorage.getItem(key)]))),{"hb-calculator-language":"en"},"No load profile or customer data is stored without Save");assert.equal(await page.evaluate(()=>sessionStorage.length),0);
     await page.reload();await waitResult("dailyKWh",0);
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.httpServer.close(resolve));}

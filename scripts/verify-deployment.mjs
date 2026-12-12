@@ -84,9 +84,20 @@ async function verifyArtifact(){
 async function verifyBrowser(){
   browser=await chromium.launch({executablePath:process.env.PRODUCT_TEST_CHROMIUM||chromium.executablePath(),headless:true});
   const context=await browser.newContext({locale:"en-US",timezoneId:"UTC",viewport:{width:375,height:812}});
-  const page=await context.newPage(),errors=[],external=[],failed=[],completed=[];
+  const page=await context.newPage(),errors=[],external=[],failed=[],completed=[],offlineConsole=[];
   page.setDefaultTimeout(8_000);page.setDefaultNavigationTimeout(20_000);
   page.on("pageerror",error=>errors.push(error.message));
+  page.on("console",message=>{if(message.type()==="error"&&/service.?worker|certificate|SSL/i.test(message.text()))offlineConsole.push(message.text());});
+  const offlineReady=async()=>{
+    try{await page.locator('.offline-status[data-offline-state="ready"]').waitFor({timeout:90_000});}
+    catch(error){
+      const state=await page.evaluate(async()=>{
+        const registration=await navigator.serviceWorker.getRegistration().catch(()=>null);
+        return {build:document.querySelector('meta[name="adigun-offline-build"]')?.content,state:document.querySelector('.offline-status')?.dataset.offlineState,notice:document.querySelector('.offline-status .notice')?.textContent,active:registration?.active?.state,waiting:registration?.waiting?.state,installing:registration?.installing?.state};
+      });
+      throw new Error("Native offline preparation did not reach ready: "+JSON.stringify({...state,consoleErrors:offlineConsole}),{cause:error});
+    }
+  };
   context.on("request",request=>{
     const url=new URL(request.url());
     // Cloudflare injects Browser Insights into production responses. Ignore only
@@ -121,11 +132,17 @@ async function verifyBrowser(){
     window.__deploymentGeoCalls=0;
     Object.defineProperty(navigator,"geolocation",{configurable:true,value:{getCurrentPosition(){window.__deploymentGeoCalls++;}}});
   });
-  // A fixed synthetic reference date makes age, pregnancy and countdown checks
-  // reproducible while normal browser timers, requests and workers still run.
-  await page.clock.setFixedTime(new Date("2026-11-05T12:00:00Z"));
+  // Revalidate the canonical entry and bind this browser to the verified artifact.
+  // Native offline installation runs with the real clock before the limited guest lease.
+  await page.setExtraHTTPHeaders({"Cache-Control":"no-cache"});
   await page.goto(site.href,{waitUntil:"domcontentloaded"});
   await page.locator("#landing-title").waitFor();
+  const expectedBuild=(await readFile(join(artifact,"index.html"),"utf8")).match(/name="adigun-offline-build" content="([^"]+)"/)?.[1];
+  assert.ok(expectedBuild,"Artifact offline build identity is required");
+  assert.equal(await page.locator('meta[name="adigun-offline-build"]').getAttribute("content"),expectedBuild,"Browser entry must match the verified artifact");
+  await offlineReady();
+  // Only calculator reference dates are synthetic; asset installation already completed.
+  await page.clock.setFixedTime(new Date("2026-11-05T12:00:00Z"));
   assert.equal(await page.locator(".hb-brands a").count(),5);
   await page.locator("header .open-studio").click();
   await page.locator(".tool-card").first().waitFor();
@@ -164,7 +181,7 @@ async function verifyBrowser(){
   assert.equal(await firstSearchKey(),"currency");
   await page.locator("#clear-search").click();
   await page.locator("#language").selectOption("en");
-  await page.locator('.offline-status[data-offline-state="ready"]').waitFor({timeout:90_000});
+  await offlineReady();
   await context.setOffline(true);
   await search.fill("VAT");assert.equal(await firstSearchKey(),"discount");await page.locator("#clear-search").click();
 
@@ -271,7 +288,7 @@ async function verifyBrowser(){
   await page.locator(".tool-card").first().focus();await page.keyboard.press("Enter");
   await page.waitForFunction(()=>document.querySelector("#panel")?.dataset.toolKey==="token");await reflow("320px tokenizer");
   assert.equal(await page.evaluate(()=>window.__deploymentGeoCalls),0,"Location must not be requested automatically");
-  assert.deepEqual(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length})),{local:0,session:0});
+  assert.deepEqual(await page.evaluate(()=>({local:Object.fromEntries(Object.keys(localStorage).map(key=>[key,localStorage.getItem(key)])),session:sessionStorage.length})),{local:{"hb-calculator-language":"pcm"},session:0},"Only the selected language preference persists; calculator inputs and session storage remain absent");
   assert.deepEqual(errors,[],"Browser runtime errors");assert.deepEqual(external,[],"Unexpected external requests or writes");assert.deepEqual(failed,[],"Failed deployed assets");
   await context.setOffline(true);
   await page.reload();

@@ -8,6 +8,8 @@ Where accounts are enabled, the account service processes the email address, pro
 
 A verified active tab can keep calculating offline until its original access deadline. An offline reload cannot verify the HttpOnly server lease, so Studio asks **Reconnect to verify access** while retaining the account cookie. Reconnect to verify access again; cached application files are still used. Account checks do not upload calculator inputs. Reloading still clears unsaved page-memory inputs as described by the update warning; saving the optional electrical profile remains an explicit separate action.
 
+Theme and language choices are stored locally under `hb-calculator-theme` and `hb-calculator-language` so the interface preference survives navigation and reload. These keys contain only the selected appearance or supported language code, never calculator inputs.
+
 ## What is processed locally
 
 - Text, model selection, token IDs and token-piece data in the tokenizer and text-statistics tools.

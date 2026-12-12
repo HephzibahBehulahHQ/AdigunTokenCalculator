@@ -186,7 +186,7 @@ test("accessible navigation, memory, reflow and offline privacy",{skip:!browserA
         await page.locator(".result").waitFor();
         assert.match(await page.locator(".result").innerText(),/112\.67\s+USD/);
         assert.deepEqual(submitted,[],"loaded calculations must not initiate requests");
-        assert.deepEqual(await page.evaluate(()=>({local:Object.keys(localStorage),session:Object.keys(sessionStorage)})),{local:[],session:[]});
+        assert.deepEqual(await page.evaluate(()=>({local:Object.fromEntries(Object.keys(localStorage).map(key=>[key,localStorage.getItem(key)])),session:Object.keys(sessionStorage)})),{local:{"hb-calculator-language":"en"},session:[]},"Only the selected language persists; private calculator data is absent");
       }finally{
         page.off("request",record);
         await context.setOffline(false);
