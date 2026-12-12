@@ -44,6 +44,12 @@ test("calculator locks at the guest deadline and opens only after sign-in code v
     const workspace = page.locator("#main");
     assert.equal(await account.isVisible(), false, "Landing does not start or require a guest trial");
     assert.ok(requests.every(entry=>entry.allowStart!==true));
+    await page.locator('#landing-depth').focus();await page.keyboard.press('End');
+    assert.match(await page.locator('#landing-pressure').innerText(),/196,133/);
+    await page.locator('#landing-film-open').click();
+    assert.equal(await account.isVisible(),false,'Native film view stays free');
+    assert.ok(requests.every(entry=>entry.allowStart!==true),'Preview and films do not request a trial');
+    await page.locator('#landing-film-back').click();
     await page.locator("header .open-studio").click();
     await page.waitForFunction(()=>!document.querySelector("#main").inert&&!document.querySelector(".product-trial-status").hidden);
     await account.waitFor({ state: "hidden" });

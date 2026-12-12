@@ -15,3 +15,25 @@ for(const [element,property]of [[document.querySelector('body>header'),'--calcul
 function localizeFilms(locale){const copies={"en":{"heading":"From a question to a result.","intro":"Measure your text, or explore how water pressure changes with depth. Then try the same tools in Studio.","tokenTitle":"Measure a prompt before you use it.","tokenBody":"Choose an encoding, count the tokens, and copy the IDs.","pressureTitle":"Double the depth. Compare the pressure.","pressureBody":"Compare water at ten and twenty metres with the hydrostatic calculator.","download":"Download video ↓","poster":"Download image ↓","try":"Try the tools →"},"de":{"heading":"Von der Frage zum Ergebnis.","intro":"Miss deinen Text oder entdecke, wie sich der Wasserdruck mit der Tiefe ändert. Probiere die Werkzeuge anschließend im Studio aus.","tokenTitle":"Miss deinen Prompt, bevor du ihn nutzt.","tokenBody":"Wähle eine Kodierung, zähle die Tokens und kopiere ihre IDs.","pressureTitle":"Doppelte Tiefe. Druck vergleichen.","pressureBody":"Vergleiche den Wasserdruck in zehn und zwanzig Metern Tiefe.","download":"Video herunterladen ↓","poster":"Bild herunterladen ↓","try":"Werkzeuge ausprobieren →"},"yo":{"heading":"Láti ìbéèrè sí èsì.","intro":"Ṣe ìwọn ọ̀rọ̀ rẹ tàbí wo bí títẹ̀ omi ṣe ń yí pẹ̀lú ìjìnlẹ̀. Lẹ́yìn náà, gbìyànjú àwọn irinṣẹ́ náà ní Studio.","tokenTitle":"Ṣe ìwọn ọ̀rọ̀ rẹ kí o tó lò ó.","tokenBody":"Yan encoding, ka àwọn tókínì, kí o sì da àwọn ID kọ.","pressureTitle":"Ìjìnlẹ̀ méjì. Fi títẹ̀ wé ara wọn.","pressureBody":"Fi títẹ̀ omi ní ìjìnlẹ̀ mítà mẹ́wàá àti ogún wé ara wọn.","download":"Gba fídíò ↓","poster":"Gba àwòrán ↓","try":"Gbìyànjú àwọn irinṣẹ́ →"},"pcm":{"heading":"From question reach result.","intro":"Measure your text or see how water pressure change with depth. Then try the same tools for Studio.","tokenTitle":"Measure your prompt before you use am.","tokenBody":"Choose encoding, count the tokens and copy their IDs.","pressureTitle":"Double the depth. Compare the pressure.","pressureBody":"Compare water pressure for ten and twenty metres depth.","download":"Download video ↓","poster":"Download image ↓","try":"Try the tools →"}};const text=copies[locale]||copies.en;for(const node of document.querySelectorAll('[data-film-text]'))node.textContent=text[node.dataset.filmText];for(const video of document.querySelectorAll('[data-film-video]'))video.setAttribute('aria-label',text[video.dataset.filmVideo]);}
 
 for(const video of landing.querySelectorAll("video"))video.addEventListener("play",()=>{for(const other of landing.querySelectorAll("video"))if(other!==video)other.pause();});
+
+// Free landing calculation uses the native SI engine and approved tool labels.
+import {hydrostaticPressure} from './hydraulics.js';
+import {hydraulicsExpansion} from './hydraulicsExpansion.js';
+const nativePressure=hydraulicsExpansion['hydraulics-static-pressure'];
+const depth=document.getElementById('landing-depth');
+const landingViews={home:document.getElementById('landing-home'),film:landing.querySelector('.landing-films')};
+function showLandingFilm(active){landingViews.home.hidden=active;landingViews.film.hidden=!active;landing.classList.toggle('landing-media-mode',active);if(!active)for(const video of landingViews.film.querySelectorAll('video'))video.pause();}
+document.getElementById('landing-film-open').addEventListener('click',()=>showLandingFilm(true));
+document.getElementById('landing-film-back').addEventListener('click',()=>showLandingFilm(false));
+function updateLanding(){
+ const locale=document.getElementById('language').value,index=['en','de','yo','pcm'].indexOf(locale),pick=value=>value.split('|')[Math.max(0,index)];
+ document.getElementById('landing-preview-title').textContent=pick(nativePressure.title);
+ document.getElementById('landing-depth-label').textContent=pick(nativePressure.fields[1].label);
+ document.getElementById('landing-depth-value').textContent=depth.value+' m';
+ const pressure=hydrostaticPressure({densityKgM3:1000,depthM:Number(depth.value)});
+ document.getElementById('landing-pressure').textContent=pick(nativePressure.outputs[0])+': '+new Intl.NumberFormat(locale==='pcm'?'en-NG':locale,{maximumFractionDigits:1}).format(pressure);
+ document.getElementById('landing-assumptions').textContent=pick('Water at rest · ρ = 1000 kg/m³ · g = 9.80665 m/s². Gauge pressure above the surface pressure.|Ruhendes Wasser · ρ = 1000 kg/m³ · g = 9,80665 m/s². Überdruck gegenüber der Oberfläche.|Omi dúró · ρ = 1000 kg/m³ · g = 9.80665 m/s². Títẹ̀ ju ti ojú omi lọ.|Water dey rest · ρ = 1000 kg/m³ · g = 9.80665 m/s². Pressure above surface pressure.');
+ document.getElementById('landing-film-open').textContent=pick('Watch the native tools|Native Werkzeuge ansehen|Wo àwọn irinṣẹ́ gidi|Watch the real tools');
+ document.getElementById('landing-film-back').textContent=(shellCopy[locale]||shellCopy.en)[3];
+}
+depth.addEventListener('input',updateLanding);document.getElementById('language').addEventListener('change',updateLanding);updateLanding();
