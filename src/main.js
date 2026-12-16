@@ -1,3 +1,5 @@
+import {UNIT_GROUPS} from './unit-definitions.js';
+import {UNIT_COPY,mountUnitControls} from './unit-controls.js';
 import {mountDCCircuit} from "./dc-circuit-ui.js";
 import {mountScientificControls} from "./scientific-controls.js";
 import {mountFrequencyPeriod} from "./frequency-period.js";
@@ -67,7 +69,7 @@ Religiously unaffiliated, 24.2`]],
  practice:[["minutes","number"],["sessions","number"],["years","number"]],
  zakat:[["cash","number"],["gold","number"],["silver","number"],["investments","number"],["rate","number",null,"2.5"]],
  qibla:[["lat","number"],["lon","number"]],
- units:[["value","number"],["group","select",[["length","Length"],["mass","Mass"],["volume","Volume (US)"],["area","Area"],["speed","Speed"],["digital","Digital storage"],["power","Power"],["pressure","Pressure"],["flow","Volume flow"]]],["from","select"],["to","select"]],
+ units:[["value","number"],["group","select",UNIT_GROUPS.map(group=>[group,UNIT_COPY.en.groups[group]])],["from","select"],["to","select"]],
  loan:[["principal","number"],["annualRate","number"],["term","number"]],
  dates:[["mode","select",[["difference","Date difference"],["annual","Annual event countdown"]]],["start","date"],["end","date"]],
  gpa:[["mode","select",[["scale4","4.0 grade scale"],["percentage","Percentage average"]]],["grades","textarea"]],
@@ -97,7 +99,7 @@ Religiously unaffiliated, 24.2`]],
 };
 registerPracticalCategories();
 registerPracticalTools(keys,schema);
-const unitChoices={power:["W","kW","MW"],pressure:["Pa","kPa","bar"],flow:["m³/s","L/s","m³/h","L/min"],length:["m","km","mi","ft","in","mm","cm"],mass:["kg","g","lb","oz"],volume:["L","mL","US gal","US qt"],area:["m²","ft²","acre","ha"],speed:["km/h","mph","m/s"],digital:["bit","byte","kB","MB","GB","KiB","MiB","GiB"]};
+
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const tr=()=>I[lang],label=k=>tr().fields[k]||k;
 function option(select,value,text){const o=el("option","",text);o.value=value;select.append(o);}
@@ -296,7 +298,7 @@ function renderTool(){
   announceMemory();form.append(memoryBar,memoryStatus);
  }
  if(k==="bmi"){const refresh=()=>{const imp=inputs.unit.value==="imperial";inputs.weight.closest(".field").querySelector(".field-label").textContent=imp?tr().fields.weightImperial:tr().fields.weight;inputs.height.closest(".field").querySelector(".field-label").textContent=imp?tr().fields.heightImperial:tr().fields.height;};inputs.unit.addEventListener("change",refresh);refresh();}
- if(k==="units"){const refresh=()=>{const opts=unitChoices[inputs.group.value]||[];for(const key of ["from","to"]){inputs[key].replaceChildren();opts.forEach(u=>option(inputs[key],u,u));}};inputs.group.addEventListener("change",refresh);refresh();}
+ if(k==="units")mountUnitControls(form,inputs,lang);
  if(k==="fuel"){const refresh=()=>{const imperial=inputs.mode.value==="imperial";inputs.mpgType.closest(".field").hidden=!imperial;inputs.mpgType.disabled=!imperial;inputs.distance.closest(".field").querySelector(".field-label").textContent=imperial?(tr().fields.distanceMiles||"Distance (miles)"):(tr().fields.distance||"Distance (km)");inputs.efficiency.closest(".field").querySelector(".field-label").textContent=imperial?(tr().fields.mpg||"Fuel economy (mpg)"):(tr().fields.efficiency||"Fuel use (L/100 km)");inputs.price.closest(".field").querySelector(".field-label").textContent=imperial?(tr().fields.priceGallon||"Price per gallon"):(tr().fields.price||"Price per litre");};inputs.mode.addEventListener("change",refresh);refresh();}
  if(k==="qibla"){const geo=el("div","actions");addAction(geo,tr().useLocation||"Use my location",()=>{if(!navigator.geolocation){errorResult(Error("geo"));return;}const request=++calculationRequest,isCurrent=()=>request===calculationRequest&&form.isConnected;navigator.geolocation.getCurrentPosition(p=>{if(!isCurrent())return;inputs.lat.value=p.coords.latitude.toFixed(6);inputs.lon.value=p.coords.longitude.toFixed(6);clearFormError(form);},()=>{if(isCurrent())errorResult(Error("geo"));});});form.append(geo);}
  if(k==="dates"){const refresh=()=>{const annual=inputs.mode.value==="annual";inputs.start.closest(".field").hidden=annual;inputs.start.required=!annual;inputs.start.disabled=annual;};inputs.mode.addEventListener("change",refresh);refresh();}
