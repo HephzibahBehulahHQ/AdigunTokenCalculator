@@ -14,7 +14,7 @@ A zero numerator can produce a genuine zero score. An absent denominator instead
 
 ## Direct F1 from provided rates
 
-A separate mode accepts defined precision P (%) and recall R (%) and calculates F1=2PR/(P+R). These are summary rates, not observation counts, and do not reconstruct a confusion matrix. When both supplied rates are zero, the tool explicitly reports zero under its declared harmonic-mean convention. Undefined data-derived rates must not be entered as zeros.
+A separate mode accepts defined precision P (%) and recall R (%) and calculates F1=2PR/(P+R). These are summary rates, not observation counts, and do not reconstruct a confusion matrix. The nonzero calculation uses the equivalent scaled harmonic mean, 2 min(P,R)/(1+min(P,R)/max(P,R)), avoiding underflow in the product of very small rates. When both supplied rates are zero, the tool explicitly reports zero under its declared harmonic-mean convention. Undefined data-derived rates must not be entered as zeros.
 
 Counts and rates retain independent tab-memory inputs and reports. Editing one view does not reinterpret or overwrite the other's data. Clear rates affects only rates; the count form's Reset clears both. Language changes restore the current data/report with translated labels. No browser storage, remote calculation or account change is introduced.
 
@@ -23,3 +23,4 @@ One shared JSON-export control exports only the current valid report. Count repo
 The existing card retains EN/DE/YO/PCM, both themes, keyboard use and the fixed outer interface. No duplicate calculator card is added.
 
 Validation includes independent golden confusion matrices, either absent class, genuine zero scores, empty/invalid/large counts, direct-rate bounds and zero convention, agreement between defined count-derived rates and direct F1, translated undefined explanations, four-locale desktop/320px browser workflows, independent drafts/reports, clear/reset, JSON downloads, language preservation and stale/error handling. Required full CI and strict production verification remain required. Source Accuracy and F1 Score stay open until live verification.
+\nA regression reproduced tiny positive rates (10⁻³⁰⁰ each) incorrectly yielding zero with the direct product formula. The scaled form preserves the nonzero result, including the smallest positive IEEE-754 value. Model and four-locale browser checks cover this boundary.\n

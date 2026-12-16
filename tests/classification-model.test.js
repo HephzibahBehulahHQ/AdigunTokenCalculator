@@ -27,7 +27,7 @@ test('direct F1 uses defined percent rates, validates actual fields and declares
  assert.equal(f1FromRates(100,100).f1Percent,100);assert.equal(f1FromRates(0,90).f1Percent,0);
  assert.equal(f1FromRates(0,0).f1Percent,0);assert.equal(f1FromRates(0,0).zeroConvention,true);
  for(const bad of[-1,101,NaN,Infinity,'80'])assert.throws(()=>f1FromRates(bad,90),e=>e.field==='precisionPercent');
- near(f1FromRates(20,80).f1Percent,f1FromRates(80,20).f1Percent);
+ near(f1FromRates(20,80).f1Percent,f1FromRates(80,20).f1Percent);assert.equal(f1FromRates(1e-300,1e-300).f1Percent,1e-300);assert.equal(f1FromRates(Number.MIN_VALUE,Number.MIN_VALUE).f1Percent,Number.MIN_VALUE);
 });
 test('undefined scores have translated mathematical explanations rather than dash placeholders',()=>{
  for(const locale of['en','de','yo','pcm']){

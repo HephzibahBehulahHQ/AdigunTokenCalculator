@@ -14,5 +14,5 @@ export function classificationValues(tp,fp,tn,fn){return classificationMetrics({
 export function f1FromRates(precisionPercent,recallPercent){
  for(const[field,value]of Object.entries({precisionPercent,recallPercent}))if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>100)fail('classification-rates',field);
  const zeroConvention=precisionPercent+recallPercent===0;
- return {model:'f1-from-defined-rates',units:'percent',precisionPercent,recallPercent,f1Percent:zeroConvention?0:2*precisionPercent*recallPercent/(precisionPercent+recallPercent),zeroConvention,equation:'F1 = 2PR / (P + R)'};
+ return {model:'f1-from-defined-rates',units:'percent',precisionPercent,recallPercent,f1Percent:zeroConvention?0:2*Math.min(precisionPercent,recallPercent)/(1+Math.min(precisionPercent,recallPercent)/Math.max(precisionPercent,recallPercent)),zeroConvention,equation:'F1 = 2PR / (P + R)'};
 }

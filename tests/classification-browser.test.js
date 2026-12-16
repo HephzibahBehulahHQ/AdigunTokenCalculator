@@ -20,7 +20,7 @@ test('actual classification counts, explicit undefined scores, direct F1 rates a
     assert.equal(await page.locator('.classification-rate-result dd').innerText(),new Intl.NumberFormat(locale,{maximumFractionDigits:3}).format(84.706)+' %');
     await page.locator('[name=precisionPercent]').fill('0');await page.locator('[name=recallPercent]').fill('0');await page.locator('.classification-actions button').first().click();
     assert.equal(await page.locator('.classification-rate-result dd').innerText(),'0 %');assert.ok((await page.locator('.classification-rate-result').innerText()).includes(copy.zero));
-    await page.locator('[name=precisionPercent]').fill('101');assert.equal(await page.locator('.classification-export').isDisabled(),true);
+    await page.locator('[name=precisionPercent]').fill('1e-300');await page.locator('[name=recallPercent]').fill('1e-300');await page.locator('.classification-actions button').first().click();assert.notEqual(await page.locator('.classification-rate-result dd').innerText(),'0 %');await page.locator('[name=precisionPercent]').fill('101');assert.equal(await page.locator('.classification-export').isDisabled(),true);
     await page.locator('.classification-actions button').first().click();assert.equal(await page.locator('[name=precisionPercent]').getAttribute('aria-invalid'),'true');
     await page.locator('.classification-tabs button').first().click();assert.equal(await page.locator('[name=trueNegativeCount]').inputValue(),'10');
     assert.equal(await page.locator('.result-row strong').last().innerText(),'100');assert.equal(await page.locator('.classification-export').isDisabled(),false);
