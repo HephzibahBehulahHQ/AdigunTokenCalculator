@@ -1,0 +1,119 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "records": [
+    {
+      "sourceName": "Demand Factor",
+      "nativeToolId": "fundamentals-load-current",
+      "modelId": "active-demand-factor",
+      "outputKey": "demandFactor"
+    },
+    {
+      "sourceName": "Tolerance Band",
+      "nativeToolId": "units",
+      "modelId": "absolute-tolerance-band",
+      "outputKey": "lower"
+    },
+    {
+      "sourceName": "Percent Change",
+      "nativeToolId": "percent",
+      "modelId": "signed-baseline-change",
+      "outputKey": "changePercent"
+    },
+    {
+      "sourceName": "Growth Rate",
+      "nativeToolId": "percent",
+      "modelId": "signed-baseline-change",
+      "outputKey": "changePercent"
+    },
+    {
+      "sourceName": "ROI",
+      "nativeToolId": "cagr-return",
+      "modelId": "gross-period-roi",
+      "outputKey": "roiPercent"
+    },
+    {
+      "sourceName": "Z Score",
+      "nativeToolId": "ai-dataset-split",
+      "modelId": "supplied-z-score",
+      "outputKey": "zScore"
+    },
+    {
+      "sourceName": "Bytes → KB / MB",
+      "nativeToolId": "units",
+      "modelId": "byte-unit-comparison",
+      "outputKey": "kibibytes"
+    },
+    {
+      "sourceName": "Aspect Ratio",
+      "nativeToolId": "print-resolution",
+      "modelId": "pixel-aspect-ratio",
+      "outputKey": "reducedWidth"
+    },
+    {
+      "sourceName": "Pythagorean Theorem",
+      "nativeToolId": "ramp-geometry",
+      "modelId": "right-triangle-hypotenuse",
+      "outputKey": "hypotenuseMetres"
+    },
+    {
+      "sourceName": "Sphere Volume",
+      "nativeToolId": "fundamentals-cylinder-volume",
+      "modelId": "sphere-volume-radius",
+      "outputKey": "volumeM3"
+    },
+    {
+      "sourceName": "Null Rate",
+      "nativeToolId": "ai-dataset-dedup-yield",
+      "modelId": "missing-row-rate",
+      "outputKey": "missingPercent"
+    },
+    {
+      "sourceName": "Duplicate Rate",
+      "nativeToolId": "ai-dataset-dedup-yield",
+      "modelId": "duplicate-row-rate",
+      "outputKey": "duplicatePercent"
+    },
+    {
+      "sourceName": "Unique Rate",
+      "nativeToolId": "ai-dataset-dedup-yield",
+      "modelId": "distinct-value-rate",
+      "outputKey": "distinctPercent"
+    },
+    {
+      "sourceName": "Min Max Scaling",
+      "nativeToolId": "ai-dataset-split",
+      "modelId": "supplied-min-max-scaling",
+      "outputKey": "scaledValue"
+    },
+    {
+      "sourceName": "Probability",
+      "nativeToolId": "math",
+      "modelId": "equal-outcome-probability",
+      "outputKey": "probability"
+    },
+    {
+      "sourceName": "Combinations",
+      "nativeToolId": "math",
+      "modelId": "exact-combinations",
+      "outputKey": "exactCount"
+    },
+    {
+      "sourceName": "Permutations",
+      "nativeToolId": "math",
+      "modelId": "exact-permutations",
+      "outputKey": "exactCount"
+    },
+    {
+      "sourceName": "Pull-Down Resistor",
+      "nativeToolId": "loaded-voltage-divider",
+      "modelId": "pull-down-leakage-limit",
+      "outputKey": "maximumOhms"
+    },
+    {
+      "sourceName": "Pull-Down Resistor",
+      "nativeToolId": "loaded-voltage-divider",
+      "modelId": "pull-down-chosen-check",
+      "outputKey": "maximumOhms"
+    }
+  ]
+}

@@ -3,6 +3,24 @@ import {calculatorSearchIndex,calculatorSearchScore,normalizeDirectorySearch} fr
 import test from 'node:test';import assert from 'node:assert/strict';import {ELECTRICAL_INVERSE_MODELS as models,ELECTRICAL_INVERSE_ROUTES as routes,calculateElectricalInverse as run} from '../src/electrical-inverse-models.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-12,Math.abs(b)*1e-12),`${a} != ${b}`);
 const goldens={
+ "active-demand-factor":["demandFactor", 0.6],
+ "absolute-tolerance-band":["lower", 95],
+ "signed-baseline-change":["changePercent", 25],
+ "gross-period-roi":["roiPercent", 20],
+ "supplied-z-score":["zScore", 1.5],
+ "byte-unit-comparison":["kibibytes", 1024],
+ "pixel-aspect-ratio":["reducedWidth", 16],
+ "right-triangle-hypotenuse":["hypotenuseMetres", 5],
+ "sphere-volume-radius":["volumeM3", 33.510321638291124],
+ "missing-row-rate":["missingPercent", 5],
+ "duplicate-row-rate":["duplicatePercent", 10],
+ "distinct-value-rate":["distinctPercent", 90],
+ "supplied-min-max-scaling":["scaledValue", 0.25],
+ "equal-outcome-probability":["probability", 0.3333333333333333],
+ "exact-combinations":["exactCount", "2598960"],
+ "exact-permutations":["exactCount", "311875200"],
+ "pull-down-leakage-limit":["maximumOhms", 800000],
+ "pull-down-chosen-check":["maximumOhms", 800000],
  'transformer-secondary-turns':['secondaryTurns',104.34782608695652],
  'transformer-secondary-current':['secondaryCurrent',20],
  'three-phase-line-current':['lineCurrent',18.042195912175806],
@@ -37,7 +55,7 @@ const goldens={
  "capacitive-reactance":["reactanceMagnitudeOhms", 3183.098861837907]
 };
 for(const[id,model]of Object.entries(models))test('actual electrical quantity model: '+id,()=>{
- const copy={...model.example},result=run(id,copy),[key,want]=goldens[id];near(result.results[key],want);assert.deepEqual(copy,model.example);assert.equal(result.inputUnits[model.fields[0].key],model.fields[0].unit);
+ const copy={...model.example},result=run(id,copy),[key,want]=goldens[id];if(typeof want==='string')assert.equal(result.results[key],want);else near(result.results[key],want);assert.deepEqual(copy,model.example);assert.equal(result.inputUnits[model.fields[0].key],model.fields[0].unit);
  assert.equal(model.title.split('|').length,4);assert.equal(model.scope.split('|').length,4);
  for(const field of model.fields){assert.equal(field.label.split('|').length,4);for(const value of['',null,undefined,NaN,Infinity,1e13,1e-100])assert.throws(()=>run(id,{...copy,[field.key]:value}),e=>e.field===field.key);if(field.min>=0)assert.throws(()=>run(id,{...copy,[field.key]:-1}),e=>e.field===field.key)}
  for(const output of model.outputs)assert.equal(output.label.split('|').length,4);
@@ -54,7 +72,7 @@ test('unit conversions and independent inverse relationships retain real quantit
 test('physical undefined cases and invalid model IDs cannot yield plausible answers',()=>{
  for(const[id,patch]of [['three-phase-line-current',{powerFactor:0}],['three-phase-line-current',{powerFactor:1.1}],['transformer-secondary-current',{secondaryVoltage:0}],['transformer-secondary-turns',{primaryTurns:.5}],['motor-input-power',{efficiency:0}],['motor-output-power',{efficiency:1.1}],['electrical-power',{durationSeconds:0}],['battery-c-rate',{capacityAh:0}],['battery-charge-time',{currentAmps:0}],['fluid-velocity',{areaM2:0}],['reactive-power',{activePower:1001}]])assert.throws(()=>run(id,{...models[id].example,...patch}));
  for(const id of['__proto__','constructor','unknown'])assert.throws(()=>run(id,{}),/inverse-model/);
- assert.equal(new Set(Object.values(routes).flat()).size,32);assert.equal(Object.keys(models).length,32);
+ assert.equal(new Set(Object.values(routes).flat()).size,50);assert.equal(Object.keys(models).length,50);
 });
 
 test('new model names and translated quantities discover their existing workbench without duplicate cards',()=>{

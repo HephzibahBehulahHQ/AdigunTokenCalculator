@@ -1,3 +1,4 @@
+import {SCALAR_COUNTING_MODELS,SCALAR_COUNTING_ROUTES} from './scalar-counting-models.js';
 import {PHYSICAL_ELECTRONICS_MODELS,PHYSICAL_ELECTRONICS_ROUTES} from './physical-electronics-models.js';
 import {ELECTRICAL_RATIO_MODELS,ELECTRICAL_RATIO_ROUTES} from './electrical-ratio-models.js';
 const label=(en,de,yo,pcm=en)=>[en,de,yo,pcm].join('|');
@@ -71,6 +72,7 @@ const model=(title,fields,outputs,equation,group,example,calculate)=>Object.free
 export const ELECTRICAL_INVERSE_MODELS=Object.freeze({
  ...ELECTRICAL_RATIO_MODELS,
  ...PHYSICAL_ELECTRONICS_MODELS,
+ ...SCALAR_COUNTING_MODELS,
  'transformer-secondary-turns':model(label('Find secondary turns','Sekundärwindungen bestimmen','Wá yípo ẹ̀ka kejì'),[F.v1,F.v2,F.n1],[output.turns,output.ratio],'N2 = N1 × V2 / V1','transformer',{primaryVoltage:230,secondaryVoltage:24,primaryTurns:1000},v=>({secondaryTurns:v.primaryTurns*v.secondaryVoltage/v.primaryVoltage,voltageRatio:v.primaryVoltage/v.secondaryVoltage})),
  'transformer-secondary-current':model(label('Find secondary current','Sekundärstrom bestimmen','Wá ìṣàn ẹ̀ka kejì'),[F.v1,F.v2,F.i1],[output.i2,output.s],'I2 = I1 × V1 / V2; S = V1 I1','transformer',{primaryVoltage:230,secondaryVoltage:23,primaryCurrent:2},v=>({secondaryCurrent:v.primaryCurrent*v.primaryVoltage/v.secondaryVoltage,apparentPower:v.primaryVoltage*v.primaryCurrent})),
  'three-phase-line-current':model(label('Find line current','Leiterstrom bestimmen','Wá ìṣàn ìlà'),[F.p,F.vl,F.pf],[output.line,output.s,output.q],'IL = P / (√3 VL PF)','phase',{activePower:10000,lineVoltage:400,powerFactor:.8},v=>{const s=v.activePower/v.powerFactor;return {lineCurrent:s/(Math.sqrt(3)*v.lineVoltage),apparentPower:s,reactivePower:s*Math.sqrt((1-v.powerFactor)*(1+v.powerFactor))}}),
@@ -96,9 +98,10 @@ const originalRoutes=Object.freeze({
  'hydraulics-pipe-flow':['fluid-velocity','flow-rate'],
  'ac-power-triangle':['reactive-power']
 });
-export const ELECTRICAL_INVERSE_ROUTES=Object.freeze(Object.fromEntries([...new Set([...Object.keys(originalRoutes),...Object.keys(PHYSICAL_ELECTRONICS_ROUTES)])].map(key=>[key,Object.freeze([...(originalRoutes[key]||[]),...(PHYSICAL_ELECTRONICS_ROUTES[key]||[])])])));
+const routeGroups=[originalRoutes,PHYSICAL_ELECTRONICS_ROUTES,SCALAR_COUNTING_ROUTES];
+export const ELECTRICAL_INVERSE_ROUTES=Object.freeze(Object.fromEntries([...new Set(routeGroups.flatMap(group=>Object.keys(group)))].map(key=>[key,Object.freeze(routeGroups.flatMap(group=>group[key]||[]))])));
 export function calculateElectricalInverse(id,values){
  if(!Object.hasOwn(ELECTRICAL_INVERSE_MODELS,id))throw new RangeError('inverse-model');const model=ELECTRICAL_INVERSE_MODELS[id],clean={};
- for(const field of model.fields){const value=values?.[field.key];if(typeof value!=='number'||!Number.isFinite(value)||value<field.min||value>field.max||(value!==0&&Math.abs(value)<1e-12)||(field.whole&&(!Number.isSafeInteger(value)||value<1)))throw Object.assign(new RangeError('inverse-input'),{field:field.key});clean[field.key]=value}
- const results=model.calculate(clean);for(const field of model.outputs)if(!Number.isFinite(results[field.key])||(!field.signed&&results[field.key]<0))throw new RangeError('inverse-range');return {model:id,inputs:clean,inputUnits:Object.fromEntries(model.fields.map(f=>[f.key,f.unit])),results,resultUnits:Object.fromEntries(model.outputs.map(f=>[f.key,f.unit])),equation:model.equation};
+ for(const field of model.fields){const value=values?.[field.key];if(typeof value!=='number'||!Number.isFinite(value)||value<field.min||value>field.max||(value!==0&&Math.abs(value)<1e-12)||(field.whole&&!Number.isSafeInteger(value)))throw Object.assign(new RangeError('inverse-input'),{field:field.key});clean[field.key]=value}
+ const results=model.calculate(clean);for(const field of model.outputs){const value=results[field.key];if(field.kind==='integer'){if(typeof value!=='bigint'||value<0n)throw new RangeError('inverse-range');results[field.key]=value.toString();}else if(field.kind==='boolean'){if(typeof value!=='boolean')throw new RangeError('inverse-range');}else if(!Number.isFinite(value)||(!field.signed&&value<0))throw new RangeError('inverse-range');}return {model:id,inputs:clean,inputUnits:Object.fromEntries(model.fields.map(f=>[f.key,f.unit])),results,resultUnits:Object.fromEntries(model.outputs.map(f=>[f.key,f.unit])),equation:model.equation};
 }
