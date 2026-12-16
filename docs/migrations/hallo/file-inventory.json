@@ -1,0 +1,601 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "cyberCommit": "815f101db23577a6a9a87af4ab9a94c56bb255ae",
+  "tokenCommit": "aa38ee97b658c3aafadb8dbb2fe968448ad953b1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "8fcd1658a6f08336542317ef3eae387c6dfa0faf063175b3a47e8faa2959e59c",
+      "gitBlob": "ae0b3129299edd71c20b8770e67f975086fe5ee7",
+      "bytes": 2359,
+      "owner": "Both, migration documentation/tests",
+      "action": "Preserve relevant provenance, source rights and port behavioral checks to each receiving product; retire hallo-only verifier",
+      "status": "planned"
+    },
+    {
+      "path": "SOURCES_AND_RIGHTS.md",
+      "sha256": "1baca09180f78982bfc450550265f5eac9bf72c0b48685c0e7c3e75ec1e980e0",
+      "gitBlob": "2bdeaa9cb442cb0c1d8923ce7ad3fedc46b546c6",
+      "bytes": 1052,
+      "owner": "Both, migration documentation/tests",
+      "action": "Preserve relevant provenance, source rights and port behavioral checks to each receiving product; retire hallo-only verifier",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/README.md",
+      "sha256": "51ca5fe621469fe8f9a34402594fb2e670a4aed4144c446e69266d1d1d8a6938",
+      "gitBlob": "9d1a3a87a9ec81b7a610985b7312e795741ef3f9",
+      "bytes": 1386,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-sections/engineering-reference.html",
+      "sha256": "48f76285867cea5655b7f9e068ebb8058dad9ed2a71a4b1b1cde12be9b08eb53",
+      "gitBlob": "eeddcb7701f6623667759fdd9fb0fac982e638e4",
+      "bytes": 188,
+      "owner": "AdigunTokenCalculator",
+      "action": "Deduplicate by governing equation, units, inputs and outputs; adapt missing calculations into native registry",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-sections/formulas.html",
+      "sha256": "a717a486925d96497b1c9883b4b1dcb5765f7b5ce12aa1fddd5bea8e62c7b3fa",
+      "gitBlob": "ee93aef0f16671f78f5a02ae982c97b48fc337a0",
+      "bytes": 491,
+      "owner": "AdigunTokenCalculator",
+      "action": "Deduplicate by governing equation, units, inputs and outputs; adapt missing calculations into native registry",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-sections/knowledgeLibrary.html",
+      "sha256": "6e98503ee6e532a369ec50786b24934272bf46365691da09026553a10a183676",
+      "gitBlob": "261bf2c04a9fb5690fc0b6aaba110939b5b2c45b",
+      "bytes": 736,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-sections/megaTools.html",
+      "sha256": "4ce22e223e2cd3a912c69609eb1806f7222a7c6d66eb2fdd55d888dd5b47339e",
+      "gitBlob": "c3aaa1de4bc962a17e5b91b4e2a08ddd2a7fadfa",
+      "bytes": 951,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-sections/toolbench.html",
+      "sha256": "e25281420a57a70a5082428e3c2f64ac7f26e374da1106eeb970b2055be701a2",
+      "gitBlob": "60a64e628dab2b92c13ca06e924875e3fcaef3b3",
+      "bytes": 439,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/intelligence-core.js",
+      "sha256": "830e4c394e106b1c833dd9671ddf6eec29e6d2ec2fe0bbda704a8c6c4252332a",
+      "gitBlob": "2d6f5cb0517c7f990975cb2ef8c1924af53c02ed",
+      "bytes": 36899,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/intelligence-map.js",
+      "sha256": "4b57c39157e503f123b10c0a207439c28189b42d2b2213429e32507fd76c389b",
+      "gitBlob": "0ea8ed71f22f34b780a07dd33cebb9156e3f087a",
+      "bytes": 5050,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/mega-tools.js",
+      "sha256": "7dc02a62681a0ab25f3bfaee39b9a33da5587eda74e4c85fa003f3446b1d6ac4",
+      "gitBlob": "4ee7e4ceb19ff3983b0d650af052a3ca9bd8848c",
+      "bytes": 90657,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/osint-tree.js",
+      "sha256": "e71e32590655494b5909cd4b85010da6775c90e8dd1b5a4dbe0718a6c4a26d7f",
+      "gitBlob": "981815df2d12ea9f32c06ddfa62eac0b96820ac7",
+      "bytes": 12494,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/projects-data.js",
+      "sha256": "b71a0d89aefbbd59ed8820139e913d3e1f1d3bdc740ded8db431e8221c7ddcfa",
+      "gitBlob": "cdd8bfd1e4fe0c3d4da110daa7eda1c0bd4459b9",
+      "bytes": 4744,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/technical-workbench.js",
+      "sha256": "5ba5fd6246170b00b40ba2070fc7944264c19851eaf2e4e8d541c67feb5f7481",
+      "gitBlob": "2afef5251445248c95eab595bc458e4a63f62994",
+      "bytes": 20454,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/tool-lab-layout.css",
+      "sha256": "2c31499e66a609c9aa18d95b4a352a43a3d502f085d2e01917f1d4ce160484f0",
+      "gitBlob": "90aaede2e689d037252e8c8212162180a81290c6",
+      "bytes": 6993,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/tool-lab-sci-fi.css",
+      "sha256": "f1f97d43635e9bdddae349a88a999f48cf754f59a2503d33d4c0ebaaf2f501ef",
+      "gitBlob": "66083432c3a2f2abc782935d83b1d5fae7c784de",
+      "bytes": 18318,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/tree-data-home.js",
+      "sha256": "8437dcf969f617186c0a9d96ef76c736fbb52b4c9f26e793fd38969ae428d0a4",
+      "gitBlob": "f03091d4c6d1a29d2d255c18cd18feafdc9f4b76",
+      "bytes": 9977,
+      "owner": "Retire obsolete profile view",
+      "action": "Do not publish old founder biography or obsolete university/status claims in either product; retain migration record",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/tree-data.js",
+      "sha256": "a991de3611390ef1ce033b20852cc14f2bbfca89305b9a6b5708745680e6c1fb",
+      "gitBlob": "04b28bba607b3110272f0080737fc0751cd77e7f",
+      "bytes": 11681,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cross-domain/legacy-source/tree-loader.js",
+      "sha256": "ecca1ddd61ff264ef4300c336d7b3646aec0662a1ace639712c56cff1f43e0b8",
+      "gitBlob": "fecf54d7f5ec1dded246fac981510304d34c72bf",
+      "bytes": 1916,
+      "owner": "Both, split by feature",
+      "action": "Numeric/engineering/data/colour/signal -> TokenCalculator; protocol/OSINT/security/reference/learning -> CyberSpace; no shared runtime",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/README.md",
+      "sha256": "339339fbaa2fa8af428ee43680da9b97f63ad08a50414ff45521d827b4b31d0f",
+      "gitBlob": "9cecc7e234d25467ff6b34cf62046015b00bd1d5",
+      "bytes": 1018,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/commands.html",
+      "sha256": "599c5b30ad932718a95115d06be96a523aeac4ae6f0b2f758ba1689e897acf57",
+      "gitBlob": "3a0bc77605638ad75f640ec5846230b34db872f7",
+      "bytes": 478,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/cybersecurity-tools-academy.html",
+      "sha256": "4896bcab6eb07727298a33e305815f7217bba5f44967893e7c44a26aba488c09",
+      "gitBlob": "8af44b10ba3726952a6821e6286ebbbda71241c4",
+      "bytes": 8881,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/detection.html",
+      "sha256": "86a640759a917e44ad9d2ea5bced761a3146a0730acaed0d031e53e924aedddf",
+      "gitBlob": "503ea5923fb92e754e921b7ef762c451de5f0047",
+      "bytes": 573,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/frameworks.html",
+      "sha256": "5525ca01e515da955be821d72c336f51c13da9d5c3010fcb367986b467b3a6e6",
+      "gitBlob": "c7197e520bd492bfc8aa3c377540efcd39003c67",
+      "bytes": 294,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/games.html",
+      "sha256": "548a342ed1585db09f21fc87889beb1af14f485badf8d388482371cba0c1e6a2",
+      "gitBlob": "941d61ad7ca0cfc53d5df9207f802f34112a31df",
+      "bytes": 195,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/glossary.html",
+      "sha256": "810a1d6ceeba7fedd8b3f9c4f00483163b28f3124dc64247a7c644123e6d072e",
+      "gitBlob": "9dc60cd0a97b3e84ee83d9405537c6bf08dbd6ad",
+      "bytes": 296,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/graph.html",
+      "sha256": "b10537d1b8404f5015930c9400d114c243bb5097b1d377d3e0f6d28522821043",
+      "gitBlob": "1a30272fe536dc00721d4377f1a14d7a8b9281f1",
+      "bytes": 241,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/knowledge-hub.html",
+      "sha256": "a5c0ed78abb130deb279941895bbf56c76574de62f66ae60fb2599a20e226f15",
+      "gitBlob": "f2c056fe8dbba3f6598a8f3a054b19d404eefd11",
+      "bytes": 1161,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/labs.html",
+      "sha256": "0cc2907f0abff34a0c1934adb335bd9252f43b59b3cd509dd3933994a632d069",
+      "gitBlob": "2eb6c07e744a3ddd33ee3e06a7ea4be93f264dc3",
+      "bytes": 198,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/learning.html",
+      "sha256": "e1aba354cb910878f4f6ccdaec65f1ce2076739d656a2e97d00be4d76a2f4490",
+      "gitBlob": "133e2ce3af4d68727ea1b2d8e797513edd994ceb",
+      "bytes": 282,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/network-academy.html",
+      "sha256": "9aad6f53ccecdfa8e24e1aa9366ba8ed3bc688fa1a405d343666bd589b9faa89",
+      "gitBlob": "1214b43aa4b60176b51936a61fc6b26640e9d82b",
+      "bytes": 3995,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/networking.html",
+      "sha256": "a19f271a8c4f5464894a8f6f3faf176f4bbbb24c99b5355c8cda8f1fa8bb7e72",
+      "gitBlob": "cf6ca36cd5067687a0d585902b1c54606d1a0ab1",
+      "bytes": 494,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/osint.html",
+      "sha256": "6e7dc73d60a3f4dece1be814351ce5a5976f2cb2f78660f71aa22fda4dfdf2db",
+      "gitBlob": "19fb421ca97fb58afaff1b1888a68f24197cf3e3",
+      "bytes": 274,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/scale.html",
+      "sha256": "b95b6dbb73e81d33dd3c2cc504c6ea0c56e0344028593e33a7ddab6c4815af1d",
+      "gitBlob": "c3f153f66194c284cae484013c77d6f9cdbd3367",
+      "bytes": 209,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/security-calculators.html",
+      "sha256": "e5ee302bb6882ce665abcb750b0fca487e65ef739705771e99ff31250a821aae",
+      "gitBlob": "0b6a77ce79e91c3805ae23fa5255c0929348caeb",
+      "bytes": 969,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/security-references.html",
+      "sha256": "c50f90274c6dd81d54a1bd61dd433b29d20cd740f6724d7aa77dbd553eea20ef",
+      "gitBlob": "b9bc6b5c19575f94cd2c929b6b77e665cf906183",
+      "bytes": 732,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/shortcuts.html",
+      "sha256": "395d6f702ba97142459e11f150039d12514ed1526b25bb1ac4c4c7e1971f0ed0",
+      "gitBlob": "76d38c2b759fa0943f4000c5839e1d6db0de3ca6",
+      "bytes": 476,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/simulation.html",
+      "sha256": "ac1842b0cbf7eef684ab7d45a1e18747852f1b4cc327632f87376bfb4ee59ea2",
+      "gitBlob": "d90b0b05e7ae0a6bb0009259c5f1a69a14a650d6",
+      "bytes": 232,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/subnet.html",
+      "sha256": "811ae9a126fa474f77abc899b5f001c22394e83553d203faa4fcab798b2685a2",
+      "gitBlob": "f4503de858ef1e99006318b44fb9a023b91d9c3a",
+      "bytes": 389,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-sections/teams.html",
+      "sha256": "6e223169d3faa986aa5ef5a2ff23c6cc64fe3bb910530392ef44ca02d847645b",
+      "gitBlob": "0a1c4db72a73c4e96179ebddb654316a2dcd9de8",
+      "bytes": 217,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/catalog-loader.js",
+      "sha256": "433dac5ef2eff663485ae770b3234bbe4330b1ef28047a414052ab0dc4fd45ef",
+      "gitBlob": "e2ab37a14d2bc43dad8ab5b72094a5c8f86a0de8",
+      "bytes": 1619,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/cyber-os-data.js",
+      "sha256": "0ceb22a108781d0a6c20e3cff027f554db312b9d29ba611ec57bac46acfa3474",
+      "gitBlob": "cee3c87ebe2d9e8b9e211f1830ac35a9a8bd6927",
+      "bytes": 9507,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/cyber-os.js",
+      "sha256": "ef513487920b53950fe7d97699aabfba9fd7322bac3781c6bb74277b3d4d70ed",
+      "gitBlob": "5a3b2bb6d56119923f71bd46f783da1ffe262bb7",
+      "bytes": 11033,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/cybersecurity-tools-academy.js",
+      "sha256": "9cbdb48963f2f361c1cec19ede84d6164ecf564beed737983ff97b43aeab947a",
+      "gitBlob": "216cc357ca83d448b782b2000b84022cac274ed7",
+      "bytes": 15462,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/data/catalog-manifest.json",
+      "sha256": "989859a281ae6b20ce38f59cd86297752312c064d1cd64217850c7087c10397b",
+      "gitBlob": "794c65eba26bd40c80646f365dd971c2ee284539",
+      "bytes": 1925,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/encyclopedia-data.js",
+      "sha256": "7d3e6219c613461e0e2cccad8bf4b35417cf038d7d66f95765babf8b3d7741c8",
+      "gitBlob": "9aa27f66eb546e37bd9cf4dd0b60bdee6a90c0b6",
+      "bytes": 19301,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/encyclopedia-engine.js",
+      "sha256": "bb92e6acb00f47b93e292e799b6da52c48a135cf960f6c54e4f163675b46b2f5",
+      "gitBlob": "c080bba103c68364069f36b713e7e434fb95630e",
+      "bytes": 6941,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/knowledge-engine.js",
+      "sha256": "a5f3886fbc747effac9b627373fc98d6bdac17d4962f793c8443801f3d1897a7",
+      "gitBlob": "7ed1df319201f6349b39d74ea8ca4e79322c015d",
+      "bytes": 12881,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/knowledge-graph-engine.js",
+      "sha256": "e44f7ee35144471f7be20dd6434315295e1edbd312bf9263196e2d45d3b0c893",
+      "gitBlob": "33575a4ecf683754061a8b18d8069bdb61a854a1",
+      "bytes": 2279,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/knowledge-hub.js",
+      "sha256": "273bbd85a5efe169c3a5c6f9b9e741335ec9c94fd5c3c66bc38252da8aff91c1",
+      "gitBlob": "a5d93d2963faab628af97fea15348bc8a6fc6558",
+      "bytes": 28616,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "cybersecurity/legacy-source/quiz.js",
+      "sha256": "3c435e413524c7d0608e9977214d16ee5060e8c6d6682bc84b6c140eb6b6e2cc",
+      "gitBlob": "ef1ccd767155e1000d96f59136a14ada27993f7a",
+      "bytes": 8927,
+      "owner": "AdigunCyberSpace",
+      "action": "Adapt content into existing Studio; replace legacy DOM renderer",
+      "status": "planned"
+    },
+    {
+      "path": "engineering/README.md",
+      "sha256": "c2149eadb1bee4440e720f7687e827586d2f882d8bfbba9af926c34316ea456b",
+      "gitBlob": "1e495ecce14ce71bd07feab3e6d152a72ea6b356",
+      "bytes": 861,
+      "owner": "AdigunTokenCalculator",
+      "action": "Deduplicate by governing equation, units, inputs and outputs; adapt missing calculations into native registry",
+      "status": "planned"
+    },
+    {
+      "path": "engineering/formulas/engineering-formulas.json",
+      "sha256": "9c7d5cdf81b9fa9ec693923c4f5f1c52cc774dc19ae48949034defc8cb1ea631",
+      "gitBlob": "64287c33d7dedbad6f251ad18c31cb565ad288f6",
+      "bytes": 5652,
+      "owner": "AdigunTokenCalculator",
+      "action": "Deduplicate by governing equation, units, inputs and outputs; adapt missing calculations into native registry",
+      "status": "planned"
+    },
+    {
+      "path": "engineering/legacy-source/engineering-calculators-local.js",
+      "sha256": "6bce266da1edd55e0047858e82b29ce4383d0072e8d3f7405dffdeaa7c4c337d",
+      "gitBlob": "e6d235c7d92a42b20a9e51dd0df2d3d9527b78b7",
+      "bytes": 27215,
+      "owner": "AdigunTokenCalculator",
+      "action": "Deduplicate by governing equation, units, inputs and outputs; adapt missing calculations into native registry",
+      "status": "planned"
+    },
+    {
+      "path": "engineering/legacy-source/engineering-library.js",
+      "sha256": "6d628c15af5731b4011691ef1a3dc0d9647d65701c28fa06caf91d4beb7ae452",
+      "gitBlob": "1cea9428a6c417037feef7f351c349dd931a5826",
+      "bytes": 9599,
+      "owner": "AdigunTokenCalculator",
+      "action": "Deduplicate by governing equation, units, inputs and outputs; adapt missing calculations into native registry",
+      "status": "planned"
+    },
+    {
+      "path": "engineering/legacy-source/engineering-reference.js",
+      "sha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+      "gitBlob": "931addfc3d984a8b3e9ac6528a46e1111591034b",
+      "bytes": 4837,
+      "owner": "AdigunTokenCalculator",
+      "action": "Deduplicate by governing equation, units, inputs and outputs; adapt missing calculations into native registry",
+      "status": "planned"
+    },
+    {
+      "path": "migration/ALREADY_RELOCATED.md",
+      "sha256": "d20116bc063ab0f706a26f12fc57901060ec43333289e2db3daccf24c7989978",
+      "gitBlob": "c0c43da3e55b2863a9222eddc3d712f4bb101dc3",
+      "bytes": 7841,
+      "owner": "Both, migration documentation/tests",
+      "action": "Preserve relevant provenance, source rights and port behavioral checks to each receiving product; retire hallo-only verifier",
+      "status": "planned"
+    },
+    {
+      "path": "migration/inventory.json",
+      "sha256": "6378cc7c58b972e84349f2426353d847340e89d98b463520625e2e45ba77de4a",
+      "gitBlob": "b0535eafa3c6f54a67439eae2213169962d24129",
+      "bytes": 33765,
+      "owner": "Both, migration documentation/tests",
+      "action": "Preserve relevant provenance, source rights and port behavioral checks to each receiving product; retire hallo-only verifier",
+      "status": "planned"
+    },
+    {
+      "path": "programming/README.md",
+      "sha256": "1ec6ada286da5b680219dd074d8112be0e854018a34dd4ec4a9e3111934acff0",
+      "gitBlob": "575d5f2a0c83c9ff2785d7f3da83c4f27931e625",
+      "bytes": 474,
+      "owner": "Both, split terminal commands",
+      "action": "Security/network/Linux/web-security/OSINT practice -> CyberSpace; numeric/engineering/data/token/conversion commands -> native TokenCalculator tools; no fake OS shell",
+      "status": "planned"
+    },
+    {
+      "path": "programming/legacy-source/terminal-emulator.js",
+      "sha256": "e2bb25ec609631ed4d3bb1c3eaebbfbd297034fe1a2abc427769560d4666828d",
+      "gitBlob": "238fe6570eb5dd3de28827137f514edd8a3fa058",
+      "bytes": 13069,
+      "owner": "Both, split terminal commands",
+      "action": "Security/network/Linux/web-security/OSINT practice -> CyberSpace; numeric/engineering/data/token/conversion commands -> native TokenCalculator tools; no fake OS shell",
+      "status": "planned"
+    },
+    {
+      "path": "programming/legacy-source/terminal-expansion.js",
+      "sha256": "55b1eb6b2ae7a3977262b8ca4d63471c7003c1c2c52d982722c12af3f840342c",
+      "gitBlob": "fb20647952e0d202776219763ede3c296a455546",
+      "bytes": 182012,
+      "owner": "Both, split terminal commands",
+      "action": "Security/network/Linux/web-security/OSINT practice -> CyberSpace; numeric/engineering/data/token/conversion commands -> native TokenCalculator tools; no fake OS shell",
+      "status": "planned"
+    },
+    {
+      "path": "programming/legacy-source/terminal.js",
+      "sha256": "ce7c886e01ff88e7fa5aca42da20d24f28df9cc3876b01b3ba3c1f9001911a0b",
+      "gitBlob": "9e1f1741a69f3e92e5d3a77a5dc2b108014e528a",
+      "bytes": 42729,
+      "owner": "Both, split terminal commands",
+      "action": "Security/network/Linux/web-security/OSINT practice -> CyberSpace; numeric/engineering/data/token/conversion commands -> native TokenCalculator tools; no fake OS shell",
+      "status": "planned"
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "sha256": "bda2df1a11bce672f6811c5004c06b24f92aad0a44748d3a1b101242657b0430",
+      "gitBlob": "5de45ef21bcda29daa86cd97ce3172a8dd0e1a58",
+      "bytes": 1286,
+      "owner": "Both, migration documentation/tests",
+      "action": "Preserve relevant provenance, source rights and port behavioral checks to each receiving product; retire hallo-only verifier",
+      "status": "planned"
+    },
+    {
+      "path": "tests/catalog-lifetime.test.mjs",
+      "sha256": "d5154826bad6d21bcc0b5ab79b773672ca7452263f1abf463216f134e831cfbc",
+      "gitBlob": "8487eccf25446ec7e73556cedb26de5d51a81727",
+      "bytes": 1386,
+      "owner": "Both, migration documentation/tests",
+      "action": "Preserve relevant provenance, source rights and port behavioral checks to each receiving product; retire hallo-only verifier",
+      "status": "planned"
+    },
+    {
+      "path": "tests/formulas.test.mjs",
+      "sha256": "12466ae4a8f39c26ac9fbdbb73101e19e7739fdca2966be6f868cba41a71bb4b",
+      "gitBlob": "2e342fffce1156d69c8a27ac0497c62923cc0788",
+      "bytes": 1113,
+      "owner": "Both, migration documentation/tests",
+      "action": "Preserve relevant provenance, source rights and port behavioral checks to each receiving product; retire hallo-only verifier",
+      "status": "planned"
+    },
+    {
+      "path": "tests/mega-tools.test.mjs",
+      "sha256": "475028ba07e06eb0d039f3b21f3e6c5cca4f4b0209a0ed39ff005d23fd7e967a",
+      "gitBlob": "905ec9d9e59bef7163af66265ff2f6031122cdb6",
+      "bytes": 1743,
+      "owner": "Both, migration documentation/tests",
+      "action": "Preserve relevant provenance, source rights and port behavioral checks to each receiving product; retire hallo-only verifier",
+      "status": "planned"
+    }
+  ]
+}
