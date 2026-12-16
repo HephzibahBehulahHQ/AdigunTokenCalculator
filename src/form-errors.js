@@ -77,6 +77,7 @@ export function errorFields(tool,error,data={}){
   if(!["add","subtract","multiply","divide","power","modulo","percentOf","sqrt","sin","cos","tan","log","ln","factorial"].includes(data.op))return [];
   if(code==="zero"&&["divide","modulo"].includes(data.op))return ["b"];
   if(code==="number"&&has(data,"a")&&!numeric(data.a))return ["a"];
+  if(code==="number"&&data.op==="tan"&&numeric(data.a)&&Math.abs(Math.cos((Number(data.a)%360)*Math.PI/180))<1e-12)return ["a"];
   if(code==="number"&&["sqrt","log","ln","factorial"].includes(data.op)&&numeric(data.a)){
    const value=Number(data.a);
    if(data.op==="sqrt"&&value<0||["log","ln"].includes(data.op)&&value<=0||data.op==="factorial"&&(!Number.isInteger(value)||value<0||value>170))return ["a"];
