@@ -1,3 +1,4 @@
+import {mountElectricalInverses} from './electrical-inverse-ui.js';
 import {mountClassification} from './classification-ui.js';
 import {COUNT_FIELDS} from './classification-model.js';
 import {classificationRows,classificationNote,classificationCopy} from './classification-copy.js';
@@ -324,6 +325,7 @@ function renderTool(){
  form.addEventListener("reset",e=>{e.preventDefault();if(k==="math")memoryValue=0;renderTool();if(!panel.querySelector("dialog[open]"))panel.querySelector('button[type="reset"]')?.focus();});
  if(k==="engineering-plus-frequency-period")mountFrequencyPeriod(form,inputs.frequency_period_f,lang);
  panel.append(form);
+ mountElectricalInverses(panel,{language:lang,tool:k,form,inputs});
  mountDCCircuit(panel,{language:lang,tool:k,form,inputs});
  mountPassiveNetwork(panel,{language:lang,tool:k,form,inputs});
  mountClassification(panel,{language:lang,tool:k,form,inputs,renderCounts:report=>result(classificationRows(calculatePracticalTool(k,report.counts,lang),lang),classificationNote(report.total,lang))});
