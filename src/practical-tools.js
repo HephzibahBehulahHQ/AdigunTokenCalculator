@@ -1,3 +1,4 @@
+import {electricalFoundations} from "./electrical-foundations.js";
 import {halloEngineeringExpansion} from "./hallo-engineering.js";
 import {civicsExpansion} from "./civicsExpansion.js";
 import {faithExpansion} from "./faithExpansion.js";
@@ -1110,6 +1111,7 @@ export const practicalTools = {
       const accounted=unused+spoiled+box+unreturned;
       return [accounted,received-accounted];
     }),
+  ...electricalFoundations,
   ...halloEngineeringExpansion,
   ...hydraulicsExpansion,
   ...electronicsExpansion,

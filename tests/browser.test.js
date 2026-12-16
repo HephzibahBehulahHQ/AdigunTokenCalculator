@@ -50,7 +50,7 @@ test("browser directory, filters, deep links and calculator workflow", {skip:!br
       await page.locator('#search').fill('hydrostatic');await page.locator('.tool-card[data-tool-key="hydraulics-static-pressure"]').click();await page.locator('#panel[data-tool-key="hydraulics-static-pressure"]').waitFor();
       await page.locator('#studio-commandbar a[href="#/"]').click();await page.locator('#search').fill('');
     });
-    assert.equal(await page.locator(".tool-card").count(),228);
+    assert.equal(await page.locator(".tool-card").count(),253);
     assert.equal(await page.locator(".category-chip").count(),6);
     await page.locator('[data-track-filter="civics"]').click();
     assert.ok(await page.locator(".tool-card").count()>0);
@@ -96,10 +96,10 @@ test("browser directory, filters, deep links and calculator workflow", {skip:!br
     assert.match(await page.locator(".result").innerText(),/Do NOT use this to decide whether to drive/);
     await page.locator(".back-directory").click();
     await page.waitForFunction(()=>!document.querySelector("aside")?.hidden);
-    assert.equal(await page.locator(".tool-card").count(),228);
+    assert.equal(await page.locator(".tool-card").count(),253);
     await page.setViewportSize({width:375,height:812});
     const cardData=await page.locator(".tool-card").evaluateAll(nodes=>nodes.map(n=>({name:n.getAttribute("aria-label"),key:n.dataset.toolKey})));
-    assert.equal(new Set(cardData.map(card=>card.key)).size,228,"tool keys must be unique");
+    assert.equal(new Set(cardData.map(card=>card.key)).size,253,"tool keys must be unique");
     for(const card of cardData){
       await page.locator('.tool-card[data-tool-key="'+card.key+'"]').click();
       await page.waitForFunction(key=>document.querySelector("#panel")?.dataset.toolKey===key,card.key);
@@ -700,13 +700,13 @@ test("browser directory, filters, deep links and calculator workflow", {skip:!br
         await page.goto(url+hash);
         await page.reload();
         await page.locator(".tool-card").first().waitFor();
-        assert.equal(await page.locator(".tool-card").count(),228);
+        assert.equal(await page.locator(".tool-card").count(),253);
         assert.equal(await page.locator("#panel").isVisible(),false);
       }
       await openTool("bmi");
       await page.evaluate(()=>{location.hash="#/%";});
       await page.waitForFunction(()=>!document.querySelector("aside").hidden);
-      assert.equal(await page.locator(".tool-card").count(),228);
+      assert.equal(await page.locator(".tool-card").count(),253);
     });
 
     assert.deepEqual(pageErrors,[]);
