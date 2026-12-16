@@ -1,4 +1,5 @@
 import {mountFrequencyPeriod} from "./frequency-period.js";
+import {mountSignalWorkbench} from "./signal-workbench.js";
 import {canonicalCalculatorKey} from "./calculator-aliases.js";
 import {I} from "./i18n.js";
 import "./copy.js";
@@ -211,7 +212,9 @@ themeButton.addEventListener("click",()=>{
  try{localStorage.setItem("hb-calculator-theme",dark?"dark":"light");}catch{}
 });
 let lastRenderedRoute;
+let disposeSignal=()=>{};
 function renderTool(){
+ disposeSignal();disposeSignal=()=>{};
  lastRenderedRoute=location.hash;
  calculationRequest++;
  cancelTokenization();cancelJsonWork();
@@ -308,6 +311,7 @@ function renderTool(){
  form.addEventListener("reset",e=>{e.preventDefault();if(k==="math")memoryValue=0;renderTool();if(!panel.querySelector("dialog[open]"))panel.querySelector('button[type="reset"]')?.focus();});
  if(k==="engineering-plus-frequency-period")mountFrequencyPeriod(form,inputs.frequency_period_f,lang);
  panel.append(form);
+ if(k==="digital-sampling-rate")disposeSignal=mountSignalWorkbench(panel,{language:lang,form,inputs});
  if(k==="token"){
   const placeholder=el("div","token-placeholder");
   const preview=el("div","token-sample");

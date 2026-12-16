@@ -282,6 +282,19 @@ async function verifyBrowser(){
     await page.locator('[data-tool-key="math"]').click();
     await page.waitForFunction(()=>document.querySelector("#panel")?.dataset.toolKey==="math");
     await fill({a:12,b:4,op:"divide"});equal(["3"])(await calculate());await reflow(`${locale} calculator`);
+    await open("digital-sampling-rate");
+    await fill({waveFrequency:50,waveSampleRate:1000});
+    await page.locator('.signal-tabs button').nth(1).click();
+    await page.waitForFunction(()=>Number(document.querySelector('.signal-workbench')?.dataset.rms)===Math.SQRT2);
+    assert.equal(await page.locator('.signal-frame [data-sample]').count(),61);
+    await page.locator('[name=signalWaveform]').selectOption('square');
+    await page.locator('[name="signal-amplitude"]').fill('3');
+    await page.waitForFunction(()=>Number(document.querySelector('.signal-workbench')?.dataset.rms)===3);
+    await page.locator('[name=signalCursor]').focus();await page.keyboard.press('ArrowRight');
+    assert.match(await page.locator('.signal-workbench output').innerText(),/ms/);
+    await reflow(`${locale} signal workbench`);
+    await page.locator('.signal-tabs button').first().click();
+    assert.equal(await page.locator('#panel form').isVisible(),true);
     await page.locator(".back-directory").click();await page.locator(".tool-card").first().waitFor();
   }
   await page.setViewportSize({width:320,height:812});await reflow("320px directory");
