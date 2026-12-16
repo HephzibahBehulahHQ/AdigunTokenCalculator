@@ -1,3 +1,4 @@
+import {mountSignalWorkbench} from "./signal-workbench.js";
 import {canonicalCalculatorKey} from "./calculator-aliases.js";
 import {I} from "./i18n.js";
 import "./copy.js";
@@ -210,7 +211,9 @@ themeButton.addEventListener("click",()=>{
  try{localStorage.setItem("hb-calculator-theme",dark?"dark":"light");}catch{}
 });
 let lastRenderedRoute;
+let disposeSignal=()=>{};
 function renderTool(){
+ disposeSignal();disposeSignal=()=>{};
  lastRenderedRoute=location.hash;
  calculationRequest++;
  cancelTokenization();cancelJsonWork();
@@ -306,6 +309,7 @@ function renderTool(){
  form.addEventListener("submit",async e=>{e.preventDefault();if(k==="bac"&&form.dataset.bacApproved!=="true")return;clearFormError(form);if(!form.reportValidity())return;const request=++calculationRequest,isCurrent=()=>request===calculationRequest&&form.isConnected;const data=Object.fromEntries(new FormData(form));panel.querySelector(".result")?.remove();setBusy(true);try{await execute(k,data,isCurrent);}catch(err){if(err.name!=="AbortError"&&isCurrent())errorResult(err,{form,tool:k,data});}finally{if(isCurrent())setBusy(false);}});
  form.addEventListener("reset",e=>{e.preventDefault();if(k==="math")memoryValue=0;renderTool();if(!panel.querySelector("dialog[open]"))panel.querySelector('button[type="reset"]')?.focus();});
  panel.append(form);
+ if(k==="digital-sampling-rate")disposeSignal=mountSignalWorkbench(panel,{language:lang,form,inputs});
  if(k==="token"){
   const placeholder=el("div","token-placeholder");
   const preview=el("div","token-sample");
