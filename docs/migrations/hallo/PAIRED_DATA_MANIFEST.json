@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "records": [
+    {
+      "sourceName": "MAE",
+      "nativeToolId": "ai-model-error-change",
+      "mode": "paired",
+      "outputKey": "mae"
+    },
+    {
+      "sourceName": "MSE",
+      "nativeToolId": "ai-model-error-change",
+      "mode": "paired",
+      "outputKey": "mse"
+    },
+    {
+      "sourceName": "RMSE",
+      "nativeToolId": "ai-model-error-change",
+      "mode": "paired",
+      "outputKey": "rmse"
+    },
+    {
+      "sourceName": "MAPE",
+      "nativeToolId": "ai-model-error-change",
+      "mode": "paired",
+      "outputKey": "mape"
+    },
+    {
+      "sourceName": "Correlation",
+      "nativeToolId": "ai-model-error-change",
+      "mode": "paired",
+      "outputKey": "correlation"
+    },
+    {
+      "sourceName": "R Squared",
+      "nativeToolId": "ai-model-error-change",
+      "mode": "sums",
+      "outputKey": "rSquared"
+    }
+  ]
+}

@@ -261,7 +261,7 @@ export const aiExpansion = {
   "ai-model-error-change": {
     category: "Token & AI",
     title: "Model error change|Änderung der Modellfehlerrate|Ìyípadà àṣìṣe àwòṣe|Model error change",
-    description: "Compare baseline and candidate error counts on the same number of evaluation cases.|Fehler von Basis- und Kandidatenmodell bei gleicher Testfallzahl vergleichen.|Fi àṣìṣe àwòṣe ìpìlẹ̀ wé ti tuntun pẹ̀lú iye àpẹẹrẹ kan náà.|Compare baseline and candidate errors on the same number of cases.",
+    description: "Compare baseline/candidate error counts, or evaluate paired observations and predictions with MAE, MSE, RMSE, MAPE, Pearson r and R².|Fehler von Basis- und Kandidatenmodell vergleichen oder gepaarte Beobachtungen und Vorhersagen mit MAE, MSE, RMSE, MAPE, Pearson r und R² auswerten.|Fi àṣìṣe àwòṣe ìpìlẹ̀ wé ti tuntun, tàbí ṣe àyẹ̀wò àkíyèsí àti àsọtẹ́lẹ̀ pẹ̀lú MAE, MSE, RMSE, MAPE, Pearson r àti R².|Compare baseline/candidate error counts, or check paired observed and predicted values with MAE, MSE, RMSE, MAPE, Pearson r and R².",
     fields: [
       field("evalComparisonCases", "Evaluation cases per model|Testfälle je Modell|Iye àpẹẹrẹ ìdánwò fún àwòṣe kan|Evaluation cases per model", 1, 1000000000000, true),
       field("evalBaselineErrors", "Baseline errors|Fehler des Basismodells|Àṣìṣe àwòṣe ìpìlẹ̀|Baseline errors", 0, 1000000000000, true),
