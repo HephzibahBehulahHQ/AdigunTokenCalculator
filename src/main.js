@@ -62,7 +62,7 @@ Religiously unaffiliated, 24.2`]],
  practice:[["minutes","number"],["sessions","number"],["years","number"]],
  zakat:[["cash","number"],["gold","number"],["silver","number"],["investments","number"],["rate","number",null,"2.5"]],
  qibla:[["lat","number"],["lon","number"]],
- units:[["value","number"],["group","select",[["length","Length"],["mass","Mass"],["volume","Volume (US)"],["area","Area"],["speed","Speed"],["digital","Digital storage"]]],["from","select"],["to","select"]],
+ units:[["value","number"],["group","select",[["power","Power"],["pressure","Pressure"],["flow","Volume flow"],["length","Length"],["mass","Mass"],["volume","Volume (US)"],["area","Area"],["speed","Speed"],["digital","Digital storage"]]],["from","select"],["to","select"]],
  loan:[["principal","number"],["annualRate","number"],["term","number"]],
  dates:[["mode","select",[["difference","Date difference"],["annual","Annual event countdown"]]],["start","date"],["end","date"]],
  gpa:[["mode","select",[["scale4","4.0 grade scale"],["percentage","Percentage average"]]],["grades","textarea"]],
@@ -92,7 +92,7 @@ Religiously unaffiliated, 24.2`]],
 };
 registerPracticalCategories();
 registerPracticalTools(keys,schema);
-const unitChoices={length:["m","km","mi","ft","in"],mass:["kg","g","lb","oz"],volume:["L","mL","US gal","US qt"],area:["m²","ft²","acre","ha"],speed:["km/h","mph","m/s"],digital:["bit","byte","kB","MB","GB","KiB","MiB","GiB"]};
+const unitChoices={power:["W","kW","MW"],pressure:["Pa","kPa","bar"],flow:["m³/s","L/s","m³/h","L/min"],length:["mm","cm","m","km","mi","ft","in"],mass:["kg","g","lb","oz"],volume:["L","mL","US gal","US qt"],area:["m²","ft²","acre","ha"],speed:["km/h","mph","m/s"],digital:["bit","byte","kB","MB","GB","KiB","MiB","GiB"]};
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const tr=()=>I[lang],label=k=>tr().fields[k]||k;
 function option(select,value,text){const o=el("option","",text);o.value=value;select.append(o);}
