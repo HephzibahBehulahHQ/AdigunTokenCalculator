@@ -1,0 +1,95 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "records": [
+    {
+      "sourceName": "LED Power",
+      "nativeToolId": "led-series-resistor",
+      "modelId": "diode-forward-power",
+      "outputKey": "dissipationWatts"
+    },
+    {
+      "sourceName": "Diode Power",
+      "nativeToolId": "led-series-resistor",
+      "modelId": "diode-forward-power",
+      "outputKey": "dissipationWatts"
+    },
+    {
+      "sourceName": "Zener Resistor",
+      "nativeToolId": "led-series-resistor",
+      "modelId": "zener-no-load-resistor",
+      "outputKey": "resistanceOhms"
+    },
+    {
+      "sourceName": "Duty Cycle",
+      "nativeToolId": "pwm-resistive-power",
+      "modelId": "duty-from-timing",
+      "outputKey": "dutyPercent"
+    },
+    {
+      "sourceName": "PWM Average Voltage",
+      "nativeToolId": "pwm-resistive-power",
+      "modelId": "pwm-average-voltage",
+      "outputKey": "averageVoltageVolts"
+    },
+    {
+      "sourceName": "Motor Speed",
+      "nativeToolId": "shaft-torque",
+      "modelId": "shaft-speed-from-power-torque",
+      "outputKey": "shaftSpeedRpm"
+    },
+    {
+      "sourceName": "Gear Ratio",
+      "nativeToolId": "gearbox-output",
+      "modelId": "gear-ratio-from-speeds",
+      "outputKey": "speedRatio"
+    },
+    {
+      "sourceName": "Generator Frequency",
+      "nativeToolId": "vfd-synchronous-speed",
+      "modelId": "generator-electrical-frequency",
+      "outputKey": "electricalFrequencyHz"
+    },
+    {
+      "sourceName": "Solar Panel Power",
+      "nativeToolId": "fundamentals-pv-yield",
+      "modelId": "pv-instantaneous-power",
+      "outputKey": "panelPowerWatts"
+    },
+    {
+      "sourceName": "RC Filter Cutoff",
+      "nativeToolId": "rc-charge-time",
+      "modelId": "rc-filter-cutoff",
+      "outputKey": "cutoffHz"
+    },
+    {
+      "sourceName": "RL Filter Cutoff",
+      "nativeToolId": "engineering-plus-rl-time",
+      "modelId": "rl-filter-cutoff",
+      "outputKey": "cutoffHz"
+    },
+    {
+      "sourceName": "Non-Inverting Gain",
+      "nativeToolId": "engineering-plus-voltage-ratio-db",
+      "modelId": "opamp-non-inverting-gain",
+      "outputKey": "voltageGain"
+    },
+    {
+      "sourceName": "Inverting Gain",
+      "nativeToolId": "engineering-plus-voltage-ratio-db",
+      "modelId": "opamp-inverting-gain",
+      "outputKey": "voltageGain"
+    },
+    {
+      "sourceName": "Reactance",
+      "nativeToolId": "engineering-plus-rlc-impedance",
+      "modelId": "inductive-reactance",
+      "outputKey": "reactanceMagnitudeOhms"
+    },
+    {
+      "sourceName": "Reactance",
+      "nativeToolId": "engineering-plus-rlc-impedance",
+      "modelId": "capacitive-reactance",
+      "outputKey": "reactanceMagnitudeOhms"
+    }
+  ]
+}
