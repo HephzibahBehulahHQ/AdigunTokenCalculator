@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "sourcePath": "cross-domain/legacy-source/mega-tools.js",
+  "product": "AdigunTokenCalculator",
+  "scope": "Seven reviewed existing native relationships, not the complete hallo migration or the generic 1088-entry catalogue. No new calculator cards.",
+  "verifiedRuntimeCommit": "7ccb5d2f3715756fe41bbea5b87ea94f24bc06fa",
+  "productionRun": 49887737135,
+  "models": [
+    {"sourceName":"Three-Phase Power","nativeToolId":"fundamentals-three-phase-power","values":[400,10,0.8],"outputIndex":1,"expected":5542.562584220407,"unit":"W","equation":"P = sqrt(3) V_line I_line PF","scope":"Balanced sinusoidal three-phase magnitude model, line RMS quantities and PF 0–1. Does not cover the separate current inverse or unbalanced/harmonic systems."},
+    {"sourceName":"LED Resistor","nativeToolId":"led-series-resistor","values":[12,2,1,20],"outputIndex":1,"expected":500,"unit":"ohm","equation":"R = (Vs - N Vf) / I","scope":"Source amperes converted to native milliamperes; N=1 reproduces the source single LED. Positive voltage headroom required. Constant-current magnitude estimate, not device thermal certification."},
+    {"sourceName":"Reynolds Number","nativeToolId":"hydraulics-reynolds","values":[1000,2,0.05,0.001],"outputIndex":0,"expected":100000,"unit":"dimensionless","equation":"Re = rho v D / mu","scope":"SI density, speed magnitude, characteristic diameter and dynamic viscosity. No automatic universal transition boundary."},
+    {"sourceName":"Battery Energy","nativeToolId":"fundamentals-battery-bank","values":[24,100,1],"outputIndex":0,"expected":2400,"unit":"Wh","equation":"E = V Ah N","scope":"N=1 reproduces the source single battery. Nominal energy, not measured usable energy or a battery management model."},
+    {"sourceName":"Battery Runtime","nativeToolId":"engineering-plus-current-runtime","values":[100,5],"outputIndex":0,"expected":20,"unit":"h","equation":"t = capacity_Ah / current_A","scope":"Constant-current ideal capacity estimate. Excludes ageing, Peukert effects, cutoff voltage and discharge-rate capacity changes."},
+    {"sourceName":"Energy Consumption","nativeToolId":"fundamentals-energy-cost","values":[2,3,0.3],"outputIndex":0,"expected":6,"unit":"kWh","equation":"E = power_kW time_h","scope":"Constant power over the stated duration. Additional tariff input affects only the separate cost readout, not energy."},
+    {"sourceName":"Coulomb Charge","nativeToolId":"engineering-plus-electric-charge","values":[2,30,12],"outputIndex":0,"expected":60,"unit":"C","equation":"Q = current_A time_s","scope":"Constant-current magnitude model. Additional voltage affects only energy, not charge. No electrode chemistry or transient simulation."}
+  ]
+}
