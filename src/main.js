@@ -1,3 +1,4 @@
+import {mountDCCircuit} from "./dc-circuit-ui.js";
 import {mountScientificControls} from "./scientific-controls.js";
 import {mountFrequencyPeriod} from "./frequency-period.js";
 import {mountSignalWorkbench} from "./signal-workbench.js";
@@ -313,6 +314,7 @@ function renderTool(){
  form.addEventListener("reset",e=>{e.preventDefault();if(k==="math")memoryValue=0;renderTool();if(!panel.querySelector("dialog[open]"))panel.querySelector('button[type="reset"]')?.focus();});
  if(k==="engineering-plus-frequency-period")mountFrequencyPeriod(form,inputs.frequency_period_f,lang);
  panel.append(form);
+ mountDCCircuit(panel,{language:lang,tool:k,form,inputs});
  if(k==="digital-sampling-rate")disposeSignal=mountSignalWorkbench(panel,{language:lang,form,inputs});
  if(k==="token"){
   const placeholder=el("div","token-placeholder");
