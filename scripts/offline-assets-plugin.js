@@ -1,8 +1,9 @@
+import {COMPAT_OFFLINE_WORKER_FILE,offlineWorkerFilename,OWN_OFFLINE_WORKER_PATTERN} from '../src/offline-worker-url.js';
 import {createHash} from "node:crypto";
 import {existsSync,readFileSync,readdirSync} from "node:fs";
 import {join,relative,sep} from "node:path";
 
-export const OFFLINE_WORKER_FILE="offline-sw.js";
+export const OFFLINE_WORKER_FILE=COMPAT_OFFLINE_WORKER_FILE;
 export const OFFLINE_CACHE_PREFIX="adigun-token-calculator:offline:";
 const hash=source=>createHash("sha256").update(source).digest("hex");
 
@@ -150,7 +151,7 @@ export function offlineAssetsPlugin(){
         readDirectory(config.publicDir);
       }
       for(const [path,entry] of Object.entries(bundle))assets.set(path,entry.type==="chunk"?entry.code:entry.source);
-      if(assets.has(OFFLINE_WORKER_FILE))this.error(`${OFFLINE_WORKER_FILE} is reserved for the generated offline worker`);
+      for(const path of assets.keys())if(OWN_OFFLINE_WORKER_PATTERN.test(path))this.error(`${path} is reserved for the generated offline worker`);
       if(!bundle["index.html"]||bundle["index.html"].type!=="asset")this.error("Offline preparation requires the built index.html");
       for(const path of assets.keys())if(path.startsWith("/")||path.split("/").includes("..")||/[?#\\]/.test(path))this.error("Unsafe offline asset path");
       const ordered=[...assets].sort(([a],[b])=>a.localeCompare(b));
@@ -161,7 +162,9 @@ export function offlineAssetsPlugin(){
       bundle["index.html"].source=marked;
       assets.set("index.html",marked);
       const manifest={version,cachePrefix:OFFLINE_CACHE_PREFIX,assets:[...assets].sort(([a],[b])=>a.localeCompare(b)).map(([path,source])=>({path,sha256:hash(source)}))};
-      this.emitFile({type:"asset",fileName:OFFLINE_WORKER_FILE,source:renderOfflineWorker(manifest)});
+      const workerSource=renderOfflineWorker(manifest);
+      this.emitFile({type:"asset",fileName:offlineWorkerFilename(version),source:workerSource});
+      this.emitFile({type:"asset",fileName:OFFLINE_WORKER_FILE,source:workerSource});
     }}
   };
 }

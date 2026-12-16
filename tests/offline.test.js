@@ -1,3 +1,4 @@
+import {offlineWorkerFilename,OWN_OFFLINE_WORKER_PATTERN} from '../src/offline-worker-url.js';
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash,webcrypto} from "node:crypto";
@@ -192,7 +193,7 @@ test("offline status has complete four-locale copy and development has no DOM or
   const support=mountOfflineStatus(container,{enabled:false});support.setLanguage("de");support.dispose();
 });
 
-function pageHarness(){
+function pageHarness(version="current"){
   class Element extends EventTarget{
     constructor(document){super();this.ownerDocument=document;this.dataset={};this.children=[];this.attributes={};}
     setAttribute(name,value){this.attributes[name]=value;}
@@ -211,13 +212,13 @@ function pageHarness(){
       if(type==="ACTIVATE"&&!state.blocked){registration.waiting=null;serviceWorker.controller=this;serviceWorker.dispatchEvent(new Event("controllerchange"));}
     }
   });
-  registration.active=worker("current");registration.waiting=null;registration.installing=null;
-  serviceWorker.controller=null;serviceWorker.register=async()=>registration;
+  registration.active=worker(version);registration.waiting=null;registration.installing=null;
+  serviceWorker.controller=null;serviceWorker.register=async(url,options)=>{(state.registrations??=[]).push({url,options});return registration;};
   window.navigator={serviceWorker};window.MessageChannel=MessageChannel;window.isSecureContext=true;
   window.location={origin,reload(){state.reloads++;}};
   window.setTimeout=(fn,ms)=>setTimeout(fn,ms).unref();window.clearTimeout=clearTimeout;
   document.defaultView=window;document.visibilityState="visible";document.createElement=()=>new Element(document);
-  document.querySelector=()=>({content:"current"});
+  document.querySelector=()=>({content:version});
   const container=new Element(document),support=mountOfflineStatus(container,{enabled:true,base:new URL(scope).pathname});
   const section=container.children[0],status=section.children[0],[retry,reload]=section.children[1].children;
   return {state,registration,serviceWorker,window,document,support,section,status,retry,reload,worker,
@@ -227,6 +228,14 @@ function pageHarness(){
     }
   };
 }
+
+test("client registers the document build filename and recognises the compatibility controller",async()=>{
+  const version="a".repeat(24),page=pageHarness(version);
+  try{
+    await delay(20);assert.equal(page.state.registrations[0].url,scope+offlineWorkerFilename(version));assert.equal(page.state.registrations[0].options.updateViaCache,"none");
+    page.serviceWorker.controller=page.registration.active;page.serviceWorker.dispatchEvent(new Event("controllerchange"));await page.waitFor("ready");assert.equal(page.state.reloads,0);
+  }finally{page.support.dispose();}
+});
 
 test("client readiness waits for control, exposes repair failure and retries without saving page inputs",async()=>{
   const page=pageHarness();
@@ -276,7 +285,9 @@ test("production offline manifest covers the actual app, tokenizer worker, WASM,
   const script=output.find(asset=>asset.fileName===OFFLINE_WORKER_FILE);
   assert.ok(script,"Vite must emit the offline worker");
   const manifest=JSON.parse(script.source.match(/\)\((\{.*\})\);\s*$/)[1]);
-  assert.deepEqual(manifest.assets.map(asset=>asset.path).sort(),[...output.map(asset=>asset.fileName).filter(name=>name!==OFFLINE_WORKER_FILE),".well-known/hb-product.json","media/token-count-72805f7887f3.mp4","media/token-count-0c13823c1b1d.jpg","media/token-count-e8e2c7de7cf8.en.vtt","media/token-count-a87f3f73a844.en.vtt","media/hydrostatic-pressure-50fa2825eaca.mp4","media/hydrostatic-pressure-f7ee062c6d12.jpg","media/hydrostatic-pressure-31acd9be5541.en.vtt"].sort());
+  const versioned=output.find(asset=>asset.fileName===offlineWorkerFilename(manifest.version));
+  assert.ok(versioned,"Vite must emit the document version worker");assert.equal(versioned.source,script.source,"compatibility and versioned endpoints contain the same validated manifest");
+  assert.deepEqual(manifest.assets.map(asset=>asset.path).sort(),[...output.map(asset=>asset.fileName).filter(name=>!OWN_OFFLINE_WORKER_PATTERN.test(name)),".well-known/hb-product.json","media/token-count-72805f7887f3.mp4","media/token-count-0c13823c1b1d.jpg","media/token-count-e8e2c7de7cf8.en.vtt","media/token-count-a87f3f73a844.en.vtt","media/hydrostatic-pressure-50fa2825eaca.mp4","media/hydrostatic-pressure-f7ee062c6d12.jpg","media/hydrostatic-pressure-31acd9be5541.en.vtt"].sort());
   for(const asset of manifest.assets){
     assert.equal(digest(readFileSync(path.join(buildDirectory,asset.path))),asset.sha256,asset.path+" hash must match the published bytes");
   }
@@ -287,11 +298,12 @@ test("production offline manifest covers the actual app, tokenizer worker, WASM,
 
 test("production first load prepares untouched tools; offline tokenization, strength, reload and privacy work",{skip:!existsSync(executablePath),timeout:180000},async t=>{
   await productionBuild();
-  let failedAsset="";
+  let failedAsset="",compatWorkerRequests=0;
   const server=await preview({root,logLevel:"silent",build:{outDir:buildDirectory},preview:{host:"127.0.0.1",port:4194,strictPort:true},
     plugins:[{name:"offline-test-asset-failure",configurePreviewServer(server){
       server.middlewares.use((request,response,next)=>{
         // Cloudflare static assets canonicalize /index.html to the directory URL.
+        if(request.url==="/offline-sw.js"){compatWorkerRequests++;response.writeHead(200,{"Content-Type":"text/javascript"});response.end("// stale compatibility worker must not be used by a current document");return;}
         if(request.url==="/index.html"){
           response.writeHead(308,{Location:"/"});response.end();return;
         }
@@ -307,7 +319,9 @@ test("production first load prepares untouched tools; offline tokenization, stre
     const url="http://127.0.0.1:4194/";
     await page.goto(url+"#studio");
     await page.locator('.offline-status[data-offline-state="ready"]').waitFor({timeout:90000});
-    assert.ok(await page.evaluate(()=>navigator.serviceWorker.controller?.scriptURL.endsWith("/offline-sw.js")),"readiness requires control on the first visit");
+    const buildVersion=await page.locator('meta[name="adigun-offline-build"]').getAttribute("content");
+    assert.equal(await page.evaluate(()=>new URL(navigator.serviceWorker.controller.scriptURL).pathname),"/"+offlineWorkerFilename(buildVersion));
+    assert.equal(compatWorkerRequests,0,"new documents must not register the stale compatibility URL");
     assert.equal(await page.locator(".result").count(),0,"no tool is warmed before going offline");
     await context.setOffline(true);
     await page.goto(url+"#/token");

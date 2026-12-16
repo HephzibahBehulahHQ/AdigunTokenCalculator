@@ -1,3 +1,4 @@
+import {offlineWorkerFilename,isOwnOfflineWorker} from './offline-worker-url.js';
 import {OFFLINE_COPY} from "./offline-i18n.js";
 
 const noop={setLanguage(){},dispose(){}};
@@ -16,8 +17,8 @@ export function mountOfflineStatus(container,{language="en",enabled=import.meta.
   let state="preparing",disposed=false,registration,sequence=0,updating=false,timer;
   const cleanup=[];
   const expected=document.querySelector('meta[name="adigun-offline-build"]')?.content;
-  const scope=new URL(base,window.location.href ?? window.location.origin),workerURL=new URL("offline-sw.js",scope).href;
-  const isOwnWorker=worker=>worker?.scriptURL===workerURL;
+  const scope=new URL(base,window.location.href ?? window.location.origin),workerURL=new URL(offlineWorkerFilename(expected),scope).href;
+  const isOwnWorker=worker=>isOwnOfflineWorker(worker,scope);
   const draw=()=>{
     const copy=OFFLINE_COPY[language]||OFFLINE_COPY.en;
     section.dataset.offlineState=state;status.textContent=copy[state];
