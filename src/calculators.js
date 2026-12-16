@@ -30,7 +30,7 @@ export function percent(mode,a,b){a=Number(a);b=Number(b);if(!ok(a)||!ok(b))thro
  const ratio=Number.isFinite(difference)?difference/Math.abs(a):b/Math.abs(a)-Math.sign(a);
  const value=ratio*100;if(!Number.isFinite(value))throw Error("number");return value;
 }throw Error("number");}
-export function temperature(v,dir){v=Number(v);if(!ok(v)||!["c","f"].includes(dir)||v<(dir==="c"?-273.15:-459.67))throw Error("absolute");const result=dir==="c"?v*(9/5)+32:(v-32)*(5/9);if(!Number.isFinite(result))throw Error("number");return result;}
+export {convertTemperature as temperature} from './temperature-model.js';
 export function bearing(lat,lon){lat=Number(lat);lon=Number(lon);if(!ok(lat)||!ok(lon)||lat< -90||lat>90||lon< -180||lon>180)throw Error("coordinates");const r=x=>x*Math.PI/180,a=r(lat),b=r(21.4225),dl=r(39.8262-lon),y=Math.sin(dl)*Math.cos(b),x=Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(dl);return(Math.atan2(y,x)*180/Math.PI+360)%360;}
 export function loan(p,rate,years){
  p=Number(p);rate=Number(rate);years=Number(years);const n=years*12;

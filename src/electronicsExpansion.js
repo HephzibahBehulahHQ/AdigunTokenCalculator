@@ -158,14 +158,14 @@ export const electronicsExpansion = {
   "adc-code-step": {
     category: "Electronics & Automation",
     title: "ADC voltage code step|ADC-Spannungsschritt|Ìgbésẹ̀ foliteji ADC|ADC voltage code step",
-    description: "Calculate ideal code width and a zero-based code for a unipolar ADC with a zero-volt lower endpoint.|Ideale Schrittweite und nullbasierten Code für einen unipolaren ADC ab null Volt berechnen.|Ṣírò ìwọ̀n kóòdù ADC tó bẹ̀rẹ̀ ní foliteji òdo.|Find ideal ADC step size and code for an input range that starts at zero.",
+    description: "Calculate ideal code width and a zero-based code for a unipolar ADC with a zero-volt lower endpoint. Bin width = Vref/2^N; endpoint interpolation step = Vref/(2^N − 1). The latter connects code 0 to 0 V and the highest code to Vref; it is not the quantizer bin width.|Ideale Schrittweite und nullbasierten Code für einen unipolaren ADC ab null Volt berechnen. Binbreite = Vref/2^N; Endpunkt-Interpolationsschritt = Vref/(2^N − 1). Letzterer verbindet Code 0 mit 0 V und den höchsten Code mit Vref; er ist keine Quantisierungsbinbreite.|Ṣírò ìwọ̀n kóòdù ADC tó bẹ̀rẹ̀ ní foliteji òdo. Ìwọ̀n bin = Vref/2^N; ìgbésẹ̀ endpoint = Vref/(2^N − 1). Èyí so code 0 mọ́ 0 V àti code tó ga jù mọ́ Vref; kì í ṣe ìwọ̀n bin quantizer.|Find ideal ADC step size and code for an input range that starts at zero. Bin width = Vref/2^N; endpoint interpolation step = Vref/(2^N − 1). The second one join code 0 with 0 V and highest code with Vref; no be quantizer bin width.",
     fields: [
       field("adcTopVoltage", "Full-scale reference (V)|Vollbereichsreferenz (V)|Foliteji ìkún (V)|Full-scale reference (V)", 0.000001, 1000000000000, false),
-      field("adcBits", "Resolution (bits)|Auflösung (Bit)|Ìpinnu (bit)|Resolution (bits)", 1, 1000000000000, true),
+      field("adcBits", "Resolution (bits)|Auflösung (Bit)|Ìpinnu (bit)|Resolution (bits)", 1, 32, true),
       field("adcInputVoltage", "Input (V)|Eingang (V)|Ìwọlé (V)|Input (V)", 0, 1000000000000, false),
     ],
-    outputs: ["Code width (mV)|Schrittweite (mV)|Ìwọ̀n kóòdù (mV)|Code step (mV)","Ideal output code|Idealer Ausgabecode|Kóòdù ìjáde|Ideal output code"],
-    calculate: (v,b,x)=>{requireField(b<=32,'adcBits');requireField(x<=v,'adcInputVoltage');const n=2**b;return [1000*v/n,Math.min(n-1,Math.floor(x*n/v))];},
+    outputs: ["Code width (mV)|Schrittweite (mV)|Ìwọ̀n kóòdù (mV)|Code step (mV)","Ideal output code|Idealer Ausgabecode|Kóòdù ìjáde|Ideal output code","Endpoint interpolation step (mV)|Schritt der Endpunktinterpolation (mV)|Ìgbésẹ̀ láàárín endpoint (mV)|Endpoint interpolation step (mV)"],
+    calculate: (v,b,x)=>{requireField(b<=32,'adcBits');requireField(x<=v,'adcInputVoltage');const n=2**b;return [1000*v/n,Math.min(n-1,Math.floor(x*n/v)),1000*v/(n-1)];},
   },
 
   "uart-frame-transmission": {
