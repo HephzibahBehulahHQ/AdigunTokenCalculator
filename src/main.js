@@ -275,6 +275,7 @@ function renderTool(){
   const quick=el("div","actions");addAction(quick,tr().clear||"Clear",()=>{inputs.text.value="";panel.querySelector(".result")?.remove();inputs.text.dispatchEvent(new Event("input",{bubbles:true}));});form.append(quick);
  }
  if(k==="math"){
+  inputs.op.addEventListener("change",()=>clearFormError(form));
   mountScientificControls(form,inputs,lang);
   const copy=ACCESSIBILITY_COPY[lang],memoryBar=el("div","actions"),memoryStatus=el("p","muted memory-status");
   memoryBar.setAttribute("role","group");memoryBar.setAttribute("aria-label",copy.memoryControls);
