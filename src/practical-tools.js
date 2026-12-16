@@ -1,3 +1,4 @@
+import {engineeringCompletion} from "./engineering-completion.js";
 import {electricalFoundations} from "./electrical-foundations.js";
 import {halloEngineeringExpansion} from "./hallo-engineering.js";
 import {civicsExpansion} from "./civicsExpansion.js";
@@ -1111,6 +1112,7 @@ export const practicalTools = {
       const accounted=unused+spoiled+box+unreturned;
       return [accounted,received-accounted];
     }),
+  ...engineeringCompletion,
   ...electricalFoundations,
   ...halloEngineeringExpansion,
   ...hydraulicsExpansion,
