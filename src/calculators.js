@@ -89,7 +89,7 @@ export function fuelTrip(distance,efficiency,price,mode="metric",mpgType="us"){
  return{litres,fuelUnits:units,cost,unit:mode==="metric"?"L":"gal",priceUnit:mode==="metric"?"per litre":"per gallon",distanceKm};
 }
 
-export function unit(v,from,to,group){const t={length:{mm:.001,cm:.01,m:1,km:1000,mi:1609.344,ft:.3048,in:.0254},power:{W:1,kW:1000,MW:1e6},pressure:{Pa:1,kPa:1000,bar:100000},flow:{"m³/s":1,"L/s":.001,"m³/h":1/3600,"L/min":1/60000},mass:{kg:1,g:.001,lb:.45359237,oz:.028349523125},volume:{L:1,mL:.001,"US gal":3.785411784,"US qt":.946352946},area:{"m²":1,"ft²":.09290304,acre:4046.8564224,ha:10000},speed:{"km/h":1,mph:1.609344,"m/s":3.6},digital:{bit:1,byte:8,kB:8000,MB:8e6,GB:8e9,KiB:8192,MiB:8388608,GiB:8589934592}}[group];if(!t||!(from in t)||!(to in t)||!ok(v))throw Error("number");const result=Number(v)*(t[from]/t[to]);if(!Number.isFinite(result))throw Error("number");return result;}
+export {convertUnit as unit} from './unit-definitions.js';
 export function zakat(v,r){
  if(!v||typeof v!=="object")throw Error("number");
  const values=["cash","gold","silver","investments"].map(k=>Number(v[k]??0));
