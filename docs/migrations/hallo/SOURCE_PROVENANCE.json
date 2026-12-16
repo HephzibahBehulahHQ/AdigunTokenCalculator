@@ -1,0 +1,13 @@
+{
+  "donorRepository": "HephzibahBehulahHQ/hallo",
+  "donorCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "originalRightsNote": "ORIGINAL_SOURCE_RIGHTS.md",
+  "upstreamSourceReportedByDonor": {
+    "repository": "HephzibahBehulahHQ/AdigunControl",
+    "commit": "4f3eba5fa8a13f62bf46cc845d2a7684d54cc23e"
+  },
+  "verificationScope": "Upstream identity is preserved from the donor inventory. The original upstream repository was not accessed for this migration.",
+  "originalRelativeReference": "The original note mentions migration/inventory.json. Its upstream repository/commit identity is preserved here; the receiving file-inventory records track donor files separately.",
+  "rightsScope": "No blanket third-party licence. Preserve authors, source URLs and licence terms. Commercial PDFs remain excluded.",
+  "runtimeDependency": "None; static provenance metadata only."
+}
