@@ -1,0 +1,170 @@
+[
+  {
+    "id": "resource-figma",
+    "url": "https://figma.com",
+    "result": "000 https://figma.com/",
+    "error": "curl: (56) CONNECT tunnel failed, response 403",
+    "exit": 56
+  },
+  {
+    "id": "resource-kaggle",
+    "url": "https://kaggle.com",
+    "result": "404 https://kaggle.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-colab",
+    "url": "https://colab.research.google.com",
+    "result": "405 https://colab.research.google.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-bigquery",
+    "url": "https://cloud.google.com/bigquery",
+    "result": "200 https://cloud.google.com/bigquery",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-tableau",
+    "url": "https://tableau.com",
+    "result": "200 https://www.tableau.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-powerbi",
+    "url": "https://powerbi.microsoft.com",
+    "result": "403 https://powerbi.microsoft.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-database-star",
+    "url": "https://database.star",
+    "result": "000 https://database.star/",
+    "error": "curl: (56) CONNECT tunnel failed, response 403",
+    "exit": 56
+  },
+  {
+    "id": "resource-allaboutcircuits",
+    "url": "https://allaboutcircuits.com",
+    "result": "200 https://www.allaboutcircuits.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-electronics-tutorials",
+    "url": "https://electronics-tutorials.ws",
+    "result": "200 https://www.electronics-tutorials.ws/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-circuitlab",
+    "url": "https://circuitlab.com",
+    "result": "200 https://www.circuitlab.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-ti",
+    "url": "https://ti.com",
+    "result": "200 https://www.ti.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-arduino",
+    "url": "https://arduino.cc",
+    "result": "200 https://www.arduino.cc/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-raspberrypi",
+    "url": "https://raspberrypi.org",
+    "result": "200 https://www.raspberrypi.org/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-airbus",
+    "url": "https://airbus.com",
+    "result": "200 https://www.airbus.com/en",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-faa",
+    "url": "https://faa.gov",
+    "result": "302 http://www.faa.gov/",
+    "error": "curl: (1) Protocol \"http\" disabled (in redirect)",
+    "exit": 1
+  },
+  {
+    "id": "resource-skybrary",
+    "url": "https://skybrary.aero",
+    "result": "200 https://skybrary.aero/__superjs/challenge?u=%2F",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-flightglobal",
+    "url": "https://flightglobal.com",
+    "result": "200 https://www.flightglobal.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-openlibrary",
+    "url": "https://openlibrary.org",
+    "result": "200 https://openlibrary.org/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-gutenberg",
+    "url": "https://gutenberg.org",
+    "result": "200 https://www.gutenberg.org/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-genz-bible",
+    "url": "https://genz-bible.com",
+    "result": "200 https://www.genz-bible.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-biblegateway",
+    "url": "https://biblegateway.com",
+    "result": "200 https://www.biblegateway.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-homeassistant",
+    "url": "https://home-assistant.io",
+    "result": "200 https://www.home-assistant.io/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-iotforall",
+    "url": "https://iotforall.com",
+    "result": "200 https://www.iotforall.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "id": "resource-eclipse-iot",
+    "url": "https://eclipse.org",
+    "result": "200 https://www.eclipse.org/",
+    "error": "",
+    "exit": 0
+  }
+]

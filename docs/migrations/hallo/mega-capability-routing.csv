@@ -1,0 +1,302 @@
+name,owner,tables,formula,legacyLookup,functionDefined,status
+Ohm’s Law,AdigunTokenCalculator,DEFINITIONS,V = I × R,True,True,requires native-equivalence/behaviour audit
+Power,AdigunTokenCalculator,DEFINITIONS,P = V × I = I²R = V²/R,True,True,requires native-equivalence/behaviour audit
+Power Law,AdigunTokenCalculator,DEFINITIONS,P = V × I,True,True,requires native-equivalence/behaviour audit
+Voltage Divider,AdigunTokenCalculator,DEFINITIONS,Vout = Vin × R2 / (R1 + R2),True,True,requires native-equivalence/behaviour audit
+Current Divider,AdigunTokenCalculator,DEFINITIONS,I1 = It × R2 / (R1 + R2),True,True,requires native-equivalence/behaviour audit
+Series Resistance,AdigunTokenCalculator,DEFINITIONS,Rt = R1 + R2 + …,True,True,requires native-equivalence/behaviour audit
+Parallel Resistance,AdigunTokenCalculator,DEFINITIONS,1/Rt = 1/R1 + 1/R2,True,True,requires native-equivalence/behaviour audit
+RC Time Constant,AdigunTokenCalculator,DEFINITIONS,τ = R × C,True,True,requires native-equivalence/behaviour audit
+RL Time Constant,AdigunTokenCalculator,DEFINITIONS,τ = L / R,True,True,requires native-equivalence/behaviour audit
+Capacitor Energy,AdigunTokenCalculator,DEFINITIONS,E = ½CV²,True,True,requires native-equivalence/behaviour audit
+Inductor Energy,AdigunTokenCalculator,DEFINITIONS,E = ½LI²,True,True,requires native-equivalence/behaviour audit
+Resonant Frequency,AdigunTokenCalculator,DEFINITIONS,f = 1/(2π√LC),True,True,requires native-equivalence/behaviour audit
+LC Resonance,AdigunTokenCalculator,DEFINITIONS,f = 1/(2π√LC),True,True,requires native-equivalence/behaviour audit
+Frequency Period,AdigunTokenCalculator,DEFINITIONS,f = 1/T,True,True,requires native-equivalence/behaviour audit
+Frequency / Period,AdigunTokenCalculator,DEFINITIONS,f = 1/T,True,True,requires native-equivalence/behaviour audit
+Wavelength,AdigunTokenCalculator,DEFINITIONS,λ = c/f,True,True,requires native-equivalence/behaviour audit
+Power Factor,AdigunTokenCalculator,DEFINITIONS,PF = P / S,True,True,requires native-equivalence/behaviour audit
+Apparent Power,AdigunTokenCalculator,DEFINITIONS,S = V × I,True,True,requires native-equivalence/behaviour audit
+Reactive Power,AdigunTokenCalculator,DEFINITIONS,Q = √(S² − P²),True,True,requires native-equivalence/behaviour audit
+Three-Phase Power,AdigunTokenCalculator,DEFINITIONS,P = √3 × V × I × PF,True,True,requires native-equivalence/behaviour audit
+Three-Phase Current,AdigunTokenCalculator,DEFINITIONS,I = P/(√3 × V × PF),True,True,requires native-equivalence/behaviour audit
+Transformer Ratio,AdigunTokenCalculator,DEFINITIONS,V1/V2 = N1/N2,True,True,requires native-equivalence/behaviour audit
+Transformer Current,AdigunTokenCalculator,DEFINITIONS,I2 ≈ I1 × V1/V2,True,True,requires native-equivalence/behaviour audit
+LED Resistor,AdigunTokenCalculator,DEFINITIONS,R = (Vs − Vf) / I,True,True,requires native-equivalence/behaviour audit
+Impedance,AdigunTokenCalculator,DEFINITIONS,Z = √(R² + X²),True,True,requires native-equivalence/behaviour audit
+Gain dB,AdigunTokenCalculator,DEFINITIONS,dB = 20 log10(Vout/Vin),True,True,requires native-equivalence/behaviour audit
+Efficiency,AdigunTokenCalculator,DEFINITIONS,η = output/input × 100,True,True,requires native-equivalence/behaviour audit
+Overall Efficiency,AdigunTokenCalculator,DEFINITIONS,η = output/input × 100,True,True,requires native-equivalence/behaviour audit
+Electrical Efficiency,AdigunTokenCalculator,DEFINITIONS,η = Pout/Pin × 100,True,True,requires native-equivalence/behaviour audit
+Mechanical Efficiency,AdigunTokenCalculator,DEFINITIONS,η = Pout/Pin × 100,True,True,requires native-equivalence/behaviour audit
+Current Gain,AdigunTokenCalculator,DEFINITIONS,Ai = Iout/Iin,True,True,requires native-equivalence/behaviour audit
+Voltage Gain,AdigunTokenCalculator,DEFINITIONS,Av = Vout/Vin,True,True,requires native-equivalence/behaviour audit
+Power Gain,AdigunTokenCalculator,DEFINITIONS,Ap = Pout/Pin,True,True,requires native-equivalence/behaviour audit
+Motor Torque,AdigunTokenCalculator,DEFINITIONS,τ = P/ω; ω = 2πn/60,True,True,requires native-equivalence/behaviour audit
+Motor Input Power,AdigunTokenCalculator,DEFINITIONS,Pin = Pout/η,True,True,requires native-equivalence/behaviour audit
+Motor Output Power,AdigunTokenCalculator,DEFINITIONS,Pout = Pin × η,True,True,requires native-equivalence/behaviour audit
+Voltage Drop,AdigunTokenCalculator,DEFINITIONS,Vdrop = I × R,True,True,requires native-equivalence/behaviour audit
+Cable Voltage Drop,AdigunTokenCalculator,DEFINITIONS,Vdrop = I × R,True,True,requires native-equivalence/behaviour audit
+Voltage Drop Percent,AdigunTokenCalculator,DEFINITIONS,%drop = Vdrop/Vs × 100,True,True,requires native-equivalence/behaviour audit
+Energy Consumption,AdigunTokenCalculator,DEFINITIONS,E = P × t,True,True,requires native-equivalence/behaviour audit
+Energy Cost,AdigunTokenCalculator,DEFINITIONS,Cost = energy × tariff,True,True,requires native-equivalence/behaviour audit
+Battery Runtime,AdigunTokenCalculator,DEFINITIONS,Runtime ≈ capacity/load,True,True,requires native-equivalence/behaviour audit
+Battery Charge Time,AdigunTokenCalculator,DEFINITIONS,t ≈ capacity/current,True,True,requires native-equivalence/behaviour audit
+Battery C-Rate,AdigunTokenCalculator,DEFINITIONS,C-rate = current/capacity,True,True,requires native-equivalence/behaviour audit
+Demand Factor,AdigunTokenCalculator,DEFINITIONS,DF = maximum demand/connected load,True,True,requires native-equivalence/behaviour audit
+Pressure Head,AdigunTokenCalculator,DEFINITIONS,h = p/(ρg),True,True,requires native-equivalence/behaviour audit
+Fluid Velocity,AdigunTokenCalculator,DEFINITIONS,v = Q/A,True,True,requires native-equivalence/behaviour audit
+Flow Rate,AdigunTokenCalculator,DEFINITIONS,Q = v × A,True,True,requires native-equivalence/behaviour audit
+Reynolds Number,AdigunTokenCalculator,DEFINITIONS,Re = ρvD/μ,True,True,requires native-equivalence/behaviour audit
+Stress,AdigunTokenCalculator,DEFINITIONS,σ = F/A,True,True,requires native-equivalence/behaviour audit
+Strain,AdigunTokenCalculator,DEFINITIONS,ε = ΔL/L,True,True,requires native-equivalence/behaviour audit
+Young Modulus,AdigunTokenCalculator,DEFINITIONS,E = stress/strain,True,True,requires native-equivalence/behaviour audit
+Absolute Error,AdigunTokenCalculator,DEFINITIONS,|measured − true|,True,True,requires native-equivalence/behaviour audit
+Relative Error,AdigunTokenCalculator,DEFINITIONS,|measured − true|/|true| × 100,True,True,requires native-equivalence/behaviour audit
+Tolerance Band,AdigunTokenCalculator,DEFINITIONS,lower = nominal − tolerance; upper = nominal + tolerance,True,True,requires native-equivalence/behaviour audit
+Percent Change,AdigunTokenCalculator,DEFINITIONS,(new − old)/old × 100,True,True,requires native-equivalence/behaviour audit
+Growth Rate,AdigunTokenCalculator,DEFINITIONS,(new − old)/old × 100,True,True,requires native-equivalence/behaviour audit
+CAGR,AdigunTokenCalculator,DEFINITIONS,(Ending/Beginning)^(1/n) − 1,True,True,requires native-equivalence/behaviour audit
+ROI,AdigunTokenCalculator,DEFINITIONS,(gain − cost)/cost × 100,True,True,requires native-equivalence/behaviour audit
+Mean,AdigunTokenCalculator,DEFINITIONS,mean = Σx/n,True,True,requires native-equivalence/behaviour audit
+Median,AdigunTokenCalculator,DEFINITIONS,middle value after sorting,True,True,requires native-equivalence/behaviour audit
+Mode,AdigunTokenCalculator,DEFINITIONS,most frequent value,True,True,requires native-equivalence/behaviour audit
+Range,AdigunTokenCalculator,DEFINITIONS,range = max − min,True,True,requires native-equivalence/behaviour audit
+Variance,AdigunTokenCalculator,DEFINITIONS,σ² = Σ(x−μ)²/n,True,True,requires native-equivalence/behaviour audit
+Standard Deviation,AdigunTokenCalculator,DEFINITIONS,σ = √variance,True,True,requires native-equivalence/behaviour audit
+Coefficient of Variation,AdigunTokenCalculator,DEFINITIONS,CV = σ/μ × 100,True,True,requires native-equivalence/behaviour audit
+Z Score,AdigunTokenCalculator,DEFINITIONS,z = (x−μ)/σ,True,True,requires native-equivalence/behaviour audit
+Precision,AdigunTokenCalculator,DEFINITIONS;TOOL_METHODS,TP/(TP+FP),True,True,requires native-equivalence/behaviour audit
+Recall,AdigunTokenCalculator,DEFINITIONS;TOOL_METHODS,TP/(TP+FN),True,True,requires native-equivalence/behaviour audit
+F1 Score,AdigunTokenCalculator,DEFINITIONS;TOOL_METHODS,2PR/(P+R),True,True,requires native-equivalence/behaviour audit
+Accuracy,AdigunTokenCalculator,DEFINITIONS;TOOL_METHODS,(TP+TN)/(TP+TN+FP+FN),True,True,requires native-equivalence/behaviour audit
+IPv4 CIDR,AdigunCyberSpace,DEFINITIONS,network + broadcast + usable hosts from prefix,True,True,requires native-equivalence/behaviour audit
+CIDR IPv4,AdigunCyberSpace,DEFINITIONS,network + broadcast + usable hosts from prefix,True,True,requires native-equivalence/behaviour audit
+IPv4 Usable Hosts,AdigunCyberSpace,DEFINITIONS,2^(32−prefix) − 2,True,True,requires native-equivalence/behaviour audit
+Subnet Hosts,AdigunCyberSpace,DEFINITIONS,2^hostBits − 2,True,True,requires native-equivalence/behaviour audit
+Private IP Check,AdigunCyberSpace,DEFINITIONS,RFC1918: 10/8 · 172.16/12 · 192.168/16,True,True,requires native-equivalence/behaviour audit
+Port Number Range,AdigunCyberSpace,DEFINITIONS,TCP/UDP ports: 0–65535,True,True,requires native-equivalence/behaviour audit
+Decimal to Binary,AdigunTokenCalculator,DEFINITIONS,base-10 → base-2,True,True,requires native-equivalence/behaviour audit
+Binary to Decimal,AdigunTokenCalculator,DEFINITIONS,Σ(bit × 2^position),True,True,requires native-equivalence/behaviour audit
+Decimal to Hex,AdigunTokenCalculator,DEFINITIONS,base-10 → base-16,True,True,requires native-equivalence/behaviour audit
+Hex to Decimal,AdigunTokenCalculator,DEFINITIONS,Σ(hex digit × 16^position),True,True,requires native-equivalence/behaviour audit
+Bytes → KB / MB,AdigunTokenCalculator,DEFINITIONS,"KB = bytes/1024; MB = bytes/1,048,576",True,True,requires native-equivalence/behaviour audit
+Celsius → Fahrenheit,AdigunTokenCalculator,DEFINITIONS,F = C × 9/5 + 32,True,True,requires native-equivalence/behaviour audit
+Celsius Fahrenheit,AdigunTokenCalculator,DEFINITIONS,F = C × 9/5 + 32,True,True,requires native-equivalence/behaviour audit
+Fahrenheit Celsius,AdigunTokenCalculator,DEFINITIONS,C = (F − 32) × 5/9,True,True,requires native-equivalence/behaviour audit
+Kelvin Celsius,AdigunTokenCalculator,DEFINITIONS,C = K − 273.15,True,True,requires native-equivalence/behaviour audit
+kW HP,AdigunTokenCalculator,DEFINITIONS,hp = kW × 1.34102,True,True,requires native-equivalence/behaviour audit
+HP kW,AdigunTokenCalculator,DEFINITIONS,kW = hp × 0.7457,True,True,requires native-equivalence/behaviour audit
+Bar PSI,AdigunTokenCalculator,DEFINITIONS,psi = bar × 14.5038,True,True,requires native-equivalence/behaviour audit
+PSI Bar,AdigunTokenCalculator,DEFINITIONS,bar = psi/14.5038,True,True,requires native-equivalence/behaviour audit
+RPM to Hz,AdigunTokenCalculator,DEFINITIONS,Hz = RPM/60,True,True,requires native-equivalence/behaviour audit
+Hz to RPM,AdigunTokenCalculator,DEFINITIONS,RPM = Hz × 60,True,True,requires native-equivalence/behaviour audit
+m/s to km/h,AdigunTokenCalculator,DEFINITIONS,km/h = m/s × 3.6,True,True,requires native-equivalence/behaviour audit
+km/h to m/s,AdigunTokenCalculator,DEFINITIONS,m/s = km/h/3.6,True,True,requires native-equivalence/behaviour audit
+Nm lb-ft,AdigunTokenCalculator,DEFINITIONS,lb-ft = Nm × 0.737562,True,True,requires native-equivalence/behaviour audit
+lb-ft Nm,AdigunTokenCalculator,DEFINITIONS,Nm = lb-ft × 1.355818,True,True,requires native-equivalence/behaviour audit
+N lbf,AdigunTokenCalculator,DEFINITIONS,lbf = N × 0.224809,True,True,requires native-equivalence/behaviour audit
+lbf N,AdigunTokenCalculator,DEFINITIONS,N = lbf × 4.44822,True,True,requires native-equivalence/behaviour audit
+J Wh,AdigunTokenCalculator,DEFINITIONS,Wh = J/3600,True,True,requires native-equivalence/behaviour audit
+Wh J,AdigunTokenCalculator,DEFINITIONS,J = Wh × 3600,True,True,requires native-equivalence/behaviour audit
+Aspect Ratio,AdigunTokenCalculator,DEFINITIONS,ratio = width : height,True,True,requires native-equivalence/behaviour audit
+Pythagorean Theorem,AdigunTokenCalculator,DEFINITIONS;TOOL_METHODS,c = √(a² + b²),True,True,requires native-equivalence/behaviour audit
+Circle Area,AdigunTokenCalculator,DEFINITIONS,A = πr²,True,True,requires native-equivalence/behaviour audit
+Triangle Area,AdigunTokenCalculator,DEFINITIONS,A = ½bh,True,True,requires native-equivalence/behaviour audit
+Cylinder Volume,AdigunTokenCalculator,DEFINITIONS,V = πr²h,True,True,requires native-equivalence/behaviour audit
+Sphere Volume,AdigunTokenCalculator,DEFINITIONS,V = 4/3πr³,True,True,requires native-equivalence/behaviour audit
+Electrical Work,AdigunTokenCalculator,EXTRA_DEFINITIONS,W = P × t,True,True,requires native-equivalence/behaviour audit
+Electrical Power,AdigunTokenCalculator,EXTRA_DEFINITIONS,P = W / t,True,True,requires native-equivalence/behaviour audit
+Reactance,AdigunTokenCalculator,EXTRA_DEFINITIONS,XL = 2πfL; XC = 1/(2πfC),True,True,requires native-equivalence/behaviour audit
+LED Power,AdigunTokenCalculator,EXTRA_DEFINITIONS,P = Vf × I,True,True,requires native-equivalence/behaviour audit
+Diode Power,AdigunTokenCalculator,EXTRA_DEFINITIONS,P = Vf × I,True,True,requires native-equivalence/behaviour audit
+Zener Resistor,AdigunTokenCalculator,EXTRA_DEFINITIONS,R = (Vs − Vz) / Iz,True,True,requires native-equivalence/behaviour audit
+Battery Energy,AdigunTokenCalculator,EXTRA_DEFINITIONS,E = V × Ah,True,True,requires native-equivalence/behaviour audit
+Battery Capacity,AdigunTokenCalculator,EXTRA_DEFINITIONS,Ah = I × t,True,True,requires native-equivalence/behaviour audit
+Coulomb Charge,AdigunTokenCalculator,EXTRA_DEFINITIONS,Q = I × t,True,True,requires native-equivalence/behaviour audit
+Duty Cycle,AdigunTokenCalculator,EXTRA_DEFINITIONS,D = ton / T × 100,True,True,requires native-equivalence/behaviour audit
+PWM Average Voltage,AdigunTokenCalculator,EXTRA_DEFINITIONS,Vavg = D × Vs,True,True,requires native-equivalence/behaviour audit
+ADC Resolution,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,Resolution = Vref / (2^N − 1),True,True,requires native-equivalence/behaviour audit
+Conductor Resistance,AdigunTokenCalculator,EXTRA_DEFINITIONS,R = ρL/A,True,True,requires native-equivalence/behaviour audit
+Mechanical Power,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,P = τω; ω = 2πn/60,True,True,requires native-equivalence/behaviour audit
+Motor Speed,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,n = 60P/(2πτ),True,True,requires native-equivalence/behaviour audit
+Gear Ratio,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,GR = Nin / Nout,True,True,requires native-equivalence/behaviour audit
+Generator Frequency,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,f = PN/120,True,True,requires native-equivalence/behaviour audit
+Relay Coil Current,AdigunTokenCalculator,EXTRA_DEFINITIONS,I = V/R,True,True,requires native-equivalence/behaviour audit
+Relay Power,AdigunTokenCalculator,EXTRA_DEFINITIONS,P = V²/R,True,True,requires native-equivalence/behaviour audit
+Solar Panel Power,AdigunTokenCalculator,EXTRA_DEFINITIONS,P = G × A × η,True,True,requires native-equivalence/behaviour audit
+Series Capacitor,AdigunTokenCalculator,EXTRA_DEFINITIONS,1/Ct = 1/C1 + 1/C2,True,True,requires native-equivalence/behaviour audit
+Parallel Capacitor,AdigunTokenCalculator,EXTRA_DEFINITIONS,Ct = C1 + C2,True,True,requires native-equivalence/behaviour audit
+Series Inductor,AdigunTokenCalculator,EXTRA_DEFINITIONS,Lt = L1 + L2,True,True,requires native-equivalence/behaviour audit
+Parallel Inductor,AdigunTokenCalculator,EXTRA_DEFINITIONS,1/Lt = 1/L1 + 1/L2,True,True,requires native-equivalence/behaviour audit
+RC Filter Cutoff,AdigunTokenCalculator,EXTRA_DEFINITIONS,fc = 1/(2πRC),True,True,requires native-equivalence/behaviour audit
+RL Filter Cutoff,AdigunTokenCalculator,EXTRA_DEFINITIONS,fc = R/(2πL),True,True,requires native-equivalence/behaviour audit
+Non-Inverting Gain,AdigunTokenCalculator,EXTRA_DEFINITIONS,Av = 1 + Rf/Rg,True,True,requires native-equivalence/behaviour audit
+Inverting Gain,AdigunTokenCalculator,EXTRA_DEFINITIONS,Av = −Rf/Rin,True,True,requires native-equivalence/behaviour audit
+IPv4 Subnet Mask,AdigunCyberSpace,EXTRA_DEFINITIONS,mask = 32-bit prefix mask,True,True,requires native-equivalence/behaviour audit
+IPv4 Wildcard Mask,AdigunCyberSpace,EXTRA_DEFINITIONS,wildcard = 255.255.255.255 − subnet mask,True,True,requires native-equivalence/behaviour audit
+IPv4 Network Address,AdigunCyberSpace,EXTRA_DEFINITIONS,network = IP AND subnet mask,True,True,requires native-equivalence/behaviour audit
+IPv4 Broadcast,AdigunCyberSpace,EXTRA_DEFINITIONS,broadcast = network OR inverted mask,True,True,requires native-equivalence/behaviour audit
+Transfer Time,AdigunCyberSpace,EXTRA_DEFINITIONS,t = data size / throughput,True,True,requires native-equivalence/behaviour audit
+Bandwidth Delay Product,AdigunCyberSpace,EXTRA_DEFINITIONS,BDP = bandwidth × RTT,True,True,requires native-equivalence/behaviour audit
+Uptime Percentage,AdigunCyberSpace,EXTRA_DEFINITIONS;TOOL_METHODS,availability = uptime/(uptime+downtime) × 100,True,True,requires native-equivalence/behaviour audit
+ASCII Converter,AdigunTokenCalculator,EXTRA_DEFINITIONS,ASCII code ↔ character; valid range 0–127,True,True,requires native-equivalence/behaviour audit
+Unicode Code Point,AdigunTokenCalculator,EXTRA_DEFINITIONS,U+code point ↔ character,True,True,requires native-equivalence/behaviour audit
+String Length,AdigunTokenCalculator,EXTRA_DEFINITIONS,length = number of characters,True,True,requires native-equivalence/behaviour audit
+Line Count,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,count newline-separated lines,True,True,requires native-equivalence/behaviour audit
+Word Count,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,count whitespace-separated tokens,True,True,requires native-equivalence/behaviour audit
+UTF-8 Byte Count,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,bytes = TextEncoder(text).length,True,True,requires native-equivalence/behaviour audit
+URL Encoder,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,encodeURIComponent(text),True,True,requires native-equivalence/behaviour audit
+URL Decoder,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,decodeURIComponent(text),True,True,requires native-equivalence/behaviour audit
+Base64 Encoder,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,UTF-8 bytes → Base64,True,True,requires native-equivalence/behaviour audit
+Base64 Decoder,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,Base64 → UTF-8 text,True,True,requires native-equivalence/behaviour audit
+Hex Encoder,AdigunTokenCalculator,EXTRA_DEFINITIONS,UTF-8 bytes → hexadecimal,True,True,requires native-equivalence/behaviour audit
+Hex Decoder,AdigunTokenCalculator,EXTRA_DEFINITIONS,hexadecimal → UTF-8 bytes,True,True,requires native-equivalence/behaviour audit
+Unix Timestamp,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,Unix timestamp = seconds since 1970-01-01T00:00:00Z,True,True,requires native-equivalence/behaviour audit
+File Size,AdigunCyberSpace,EXTRA_DEFINITIONS,KiB = bytes/1024; MiB = bytes/1024²; GiB = bytes/1024³,True,True,requires native-equivalence/behaviour audit
+Disk Space,AdigunCyberSpace,EXTRA_DEFINITIONS,used% = used/total × 100,True,True,requires native-equivalence/behaviour audit
+Inode Usage,AdigunCyberSpace,EXTRA_DEFINITIONS,used% = used inodes/total inodes × 100,True,True,requires native-equivalence/behaviour audit
+CPU Utilization,AdigunCyberSpace,EXTRA_DEFINITIONS;TOOL_METHODS,CPU% = busy time/total time × 100,True,True,requires native-equivalence/behaviour audit
+Memory Utilization,AdigunCyberSpace,EXTRA_DEFINITIONS;TOOL_METHODS,used% = used memory/total memory × 100,True,True,requires native-equivalence/behaviour audit
+Swap Usage,AdigunCyberSpace,EXTRA_DEFINITIONS,used% = used swap/total swap × 100,True,True,requires native-equivalence/behaviour audit
+Load Average,AdigunCyberSpace,EXTRA_DEFINITIONS,load per core = load average/CPU cores,True,True,requires native-equivalence/behaviour audit
+Open File Count,AdigunCyberSpace,EXTRA_DEFINITIONS,usage% = open descriptors/limit × 100,True,True,requires native-equivalence/behaviour audit
+File Descriptor Limit,AdigunCyberSpace,EXTRA_DEFINITIONS,usage% = used/maximum × 100; remaining = maximum − used,True,True,requires native-equivalence/behaviour audit
+chmod Calculator,AdigunCyberSpace,EXTRA_DEFINITIONS;TOOL_METHODS,permission = r(4) + w(2) + x(1),True,True,requires native-equivalence/behaviour audit
+Unix Permissions,AdigunCyberSpace,EXTRA_DEFINITIONS,"r=4, w=2, x=1; mode = owner/group/other",True,True,requires native-equivalence/behaviour audit
+File Permission Calculator,AdigunCyberSpace,EXTRA_DEFINITIONS,"permission bits: r=4, w=2, x=1",True,True,requires native-equivalence/behaviour audit
+umask Calculator,AdigunCyberSpace,EXTRA_DEFINITIONS;TOOL_METHODS,"created mode = base mode with umask bits removed; files 666, directories 777",True,True,requires native-equivalence/behaviour audit
+umask Helper,AdigunCyberSpace,EXTRA_DEFINITIONS,created mode = base mode with umask bits removed,True,True,requires native-equivalence/behaviour audit
+chown Helper,AdigunCyberSpace,EXTRA_DEFINITIONS;TOOL_METHODS,syntax = chown [options] user[:group] path,True,True,requires native-equivalence/behaviour audit
+Cron Expression,AdigunCyberSpace,EXTRA_DEFINITIONS;TOOL_METHODS,five fields = minute hour day-of-month month day-of-week,True,True,requires native-equivalence/behaviour audit
+Systemd Timer,AdigunCyberSpace,EXTRA_DEFINITIONS;TOOL_METHODS,OnCalendar / OnUnitActiveSec schedules a systemd service,True,True,requires native-equivalence/behaviour audit
+Markdown Table,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,header + separator + rows,True,True,requires native-equivalence/behaviour audit
+Markdown Link,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,[label](URL),True,True,requires native-equivalence/behaviour audit
+Color Hex Parser,AdigunTokenCalculator,EXTRA_DEFINITIONS,#RRGGBB → RGB channels,True,True,requires native-equivalence/behaviour audit
+RGB to Hex,AdigunTokenCalculator,EXTRA_DEFINITIONS,hex = RRGGBB,True,True,requires native-equivalence/behaviour audit
+Hex to RGB,AdigunTokenCalculator,EXTRA_DEFINITIONS,#RRGGBB → RGB,True,True,requires native-equivalence/behaviour audit
+Null Rate,AdigunTokenCalculator,EXTRA_DEFINITIONS,null rate = null values/total rows × 100,True,True,requires native-equivalence/behaviour audit
+Duplicate Rate,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,duplicate rate = duplicate rows/total rows × 100,True,True,requires native-equivalence/behaviour audit
+Unique Rate,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,unique rate = unique values/total rows × 100,True,True,requires native-equivalence/behaviour audit
+Weighted Average,AdigunTokenCalculator,EXTRA_DEFINITIONS,μw = Σ(wx) / Σw,True,True,requires native-equivalence/behaviour audit
+Min Max Scaling,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,x′ = (x − min)/(max − min),True,True,requires native-equivalence/behaviour audit
+MAE,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,MAE = Σ|yi − ŷi| / n,True,True,requires native-equivalence/behaviour audit
+MSE,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,MSE = Σ(yi − ŷi)² / n,True,True,requires native-equivalence/behaviour audit
+RMSE,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,RMSE = √MSE,True,True,requires native-equivalence/behaviour audit
+MAPE,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,MAPE = mean(|actual−predicted|/|actual|) × 100,True,True,requires native-equivalence/behaviour audit
+Correlation,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,r = Σ[(x−x̄)(y−ȳ)] / √[Σ(x−x̄)²Σ(y−ȳ)²],True,True,requires native-equivalence/behaviour audit
+R Squared,AdigunTokenCalculator,EXTRA_DEFINITIONS;TOOL_METHODS,R² = 1 − SSE/SST,True,True,requires native-equivalence/behaviour audit
+Probability,AdigunTokenCalculator,EXTRA_DEFINITIONS,P(A) = favorable outcomes/total outcomes,True,True,requires native-equivalence/behaviour audit
+Factorial,AdigunTokenCalculator,EXTRA_DEFINITIONS,n! = n × (n−1) × … × 1,True,True,requires native-equivalence/behaviour audit
+Combinations,AdigunTokenCalculator,EXTRA_DEFINITIONS,"C(n,r) = n!/[r!(n−r)!]",True,True,requires native-equivalence/behaviour audit
+Permutations,AdigunTokenCalculator,EXTRA_DEFINITIONS,"P(n,r) = n!/(n−r)!",True,True,requires native-equivalence/behaviour audit
+Pull-Down Resistor,AdigunTokenCalculator,TOOL_METHODS,Rpd(max) ≈ VIL(max) / Ileak(max); Iclosed ≈ VCC / Rpd,False,True,reference/dead-method review; do not expose a fake Calculate action
+Pull-Up Resistor,AdigunTokenCalculator,TOOL_METHODS,Rpu(max) ≈ (VCC − VIH(min)) / Ileak(max); Iclosed ≈ VCC / Rpu,False,False,reference/dead-method review; do not expose a fake Calculate action
+DHCP Pool,AdigunCyberSpace,TOOL_METHODS,No universal equation,False,False,reference/dead-method review; do not expose a fake Calculate action
+DHCP Scope,AdigunCyberSpace,TOOL_METHODS,Pool range = first usable address … last usable address,False,False,reference/dead-method review; do not expose a fake Calculate action
+Subnet Mask,AdigunCyberSpace,TOOL_METHODS,IPv4 mask = first prefix bits set to 1,False,False,reference/dead-method review; do not expose a fake Calculate action
+Network Address,AdigunCyberSpace,TOOL_METHODS,Network = IP AND subnet mask,False,False,reference/dead-method review; do not expose a fake Calculate action
+Broadcast Address,AdigunCyberSpace,TOOL_METHODS,Broadcast = Network OR inverted mask,False,False,reference/dead-method review; do not expose a fake Calculate action
+Host Count,AdigunCyberSpace,TOOL_METHODS,Usable hosts = 2^hostBits − 2,False,False,reference/dead-method review; do not expose a fake Calculate action
+Star Delta Voltage,AdigunTokenCalculator,TOOL_METHODS,Vphase(star) = Vline/√3; Vline(delta) = Vphase,False,False,reference/dead-method review; do not expose a fake Calculate action
+Star Delta Current,AdigunTokenCalculator,TOOL_METHODS,Iline(star) = Iphase; Iline(delta) = √3 × Iphase,False,False,reference/dead-method review; do not expose a fake Calculate action
+Transformer VA,AdigunTokenCalculator,TOOL_METHODS,S = V × I,False,False,reference/dead-method review; do not expose a fake Calculate action
+Cable Loss,AdigunTokenCalculator,TOOL_METHODS,Ploss = I²R,False,False,reference/dead-method review; do not expose a fake Calculate action
+Fuse Current,AdigunTokenCalculator,TOOL_METHODS,I = P/V,False,False,reference/dead-method review; do not expose a fake Calculate action
+Thermal Power,AdigunTokenCalculator,TOOL_METHODS,Pthermal = I²R or P = V²/R,False,False,reference/dead-method review; do not expose a fake Calculate action
+Temperature Coefficient,AdigunTokenCalculator,TOOL_METHODS,R(T) = R0[1 + α(T − T0)],False,False,reference/dead-method review; do not expose a fake Calculate action
+Heat Sink Estimate,AdigunTokenCalculator,TOOL_METHODS,ΔT = P × Rθ; Tj = Ta + P × RθJA,False,False,reference/dead-method review; do not expose a fake Calculate action
+Cable Sizing,AdigunTokenCalculator,TOOL_METHODS,Iload = P/(V×PF) for single-phase; Iload = P/(√3×V×PF) for balanced three-phase,False,False,reference/dead-method review; do not expose a fake Calculate action
+Conductor Ampacity,AdigunTokenCalculator,TOOL_METHODS,Allowable current = base ampacity × applicable correction factors,False,False,reference/dead-method review; do not expose a fake Calculate action
+Voltage Tolerance,AdigunTokenCalculator,TOOL_METHODS,Tolerance % = |actual − nominal|/nominal × 100,False,False,reference/dead-method review; do not expose a fake Calculate action
+Loop Impedance,AdigunTokenCalculator,TOOL_METHODS,Zs = Ze + (R1 + R2),False,False,reference/dead-method review; do not expose a fake Calculate action
+Earth Fault Loop,AdigunTokenCalculator,TOOL_METHODS,If ≈ U0/Zs,False,False,reference/dead-method review; do not expose a fake Calculate action
+Power Factor Correction,AdigunTokenCalculator,TOOL_METHODS,Qc = P(tanφ1 − tanφ2),False,False,reference/dead-method review; do not expose a fake Calculate action
+Capacitor kVAR,AdigunTokenCalculator,TOOL_METHODS,Qc = 2πfCV²,False,False,reference/dead-method review; do not expose a fake Calculate action
+Generator Sizing,AdigunTokenCalculator,TOOL_METHODS,S(kVA) ≈ P(kW)/PF,False,False,reference/dead-method review; do not expose a fake Calculate action
+UPS Sizing,AdigunTokenCalculator,TOOL_METHODS,S(kVA) ≥ required load VA/1000,False,False,reference/dead-method review; do not expose a fake Calculate action
+Battery Bank,AdigunTokenCalculator,TOOL_METHODS,Series voltage = Nseries×V; parallel capacity = Nparallel×Ah,False,False,reference/dead-method review; do not expose a fake Calculate action
+PLC Scan Time,AdigunTokenCalculator,TOOL_METHODS,Tscan = Tinput + Tlogic + Toutput + Tcommunication + overhead,False,False,reference/dead-method review; do not expose a fake Calculate action
+4-20mA Scaling,AdigunTokenCalculator,TOOL_METHODS,PV = PVmin + (I−4)/16 × (PVmax−PVmin),False,False,reference/dead-method review; do not expose a fake Calculate action
+0-10V Scaling,AdigunTokenCalculator,TOOL_METHODS,PV = PVmin + V/10 × (PVmax−PVmin),False,False,reference/dead-method review; do not expose a fake Calculate action
+Linear Interpolation,AdigunTokenCalculator,TOOL_METHODS,y = y1 + (x−x1)(y2−y1)/(x2−x1),False,False,reference/dead-method review; do not expose a fake Calculate action
+Conduit Fill,AdigunTokenCalculator,TOOL_METHODS,Fill % = conductor area total / usable conduit area × 100,False,False,reference/dead-method review; do not expose a fake Calculate action
+Cable Tray Fill,AdigunTokenCalculator,TOOL_METHODS,Fill % = cable cross-sectional area total / usable tray area × 100,False,False,reference/dead-method review; do not expose a fake Calculate action
+Phase Balance,AdigunTokenCalculator,TOOL_METHODS,Imbalance % = deviation from average / average × 100,False,False,reference/dead-method review; do not expose a fake Calculate action
+Motor Starting Current,AdigunTokenCalculator,TOOL_METHODS,Istart ≈ multiplier × FLA,False,False,reference/dead-method review; do not expose a fake Calculate action
+PLC I/O Count,AdigunTokenCalculator,TOOL_METHODS,Required I/O = field devices + spare capacity,False,False,reference/dead-method review; do not expose a fake Calculate action
+Memory Address Space,AdigunTokenCalculator,TOOL_METHODS,Address space = 2^addressBits,False,False,reference/dead-method review; do not expose a fake Calculate action
+EEPROM Size,AdigunTokenCalculator,TOOL_METHODS,Memory bytes = number of addresses × bytes/address,False,False,reference/dead-method review; do not expose a fake Calculate action
+DAC Resolution,AdigunTokenCalculator,TOOL_METHODS,LSB ≈ Vref/(2^N−1),False,False,reference/dead-method review; do not expose a fake Calculate action
+Quantization Error,AdigunTokenCalculator,TOOL_METHODS,|error| ≤ 0.5 LSB (ideal rounding ADC),False,False,reference/dead-method review; do not expose a fake Calculate action
+555 Frequency,AdigunTokenCalculator,TOOL_METHODS,Astable: f ≈ 1.44/[(RA+2RB)C],False,False,reference/dead-method review; do not expose a fake Calculate action
+555 Duty Cycle,AdigunTokenCalculator,TOOL_METHODS,D ≈ (RA+RB)/(RA+2RB) × 100%,False,False,reference/dead-method review; do not expose a fake Calculate action
+Bit Mask,AdigunTokenCalculator,TOOL_METHODS,result = value AND mask,False,False,reference/dead-method review; do not expose a fake Calculate action
+Bit Shift,AdigunTokenCalculator,TOOL_METHODS,Left shift: x<<n = x×2^n; right shift: x>>n ≈ floor(x/2^n),False,False,reference/dead-method review; do not expose a fake Calculate action
+Parity Bit,AdigunTokenCalculator,TOOL_METHODS,Even parity: total number of 1 bits including parity is even,False,False,reference/dead-method review; do not expose a fake Calculate action
+Bayes Rule,AdigunTokenCalculator,TOOL_METHODS,P(A|B) = P(B|A)P(A)/P(B),False,False,reference/dead-method review; do not expose a fake Calculate action
+Conditional Probability,AdigunTokenCalculator,TOOL_METHODS,P(A|B) = P(A∩B)/P(B),False,False,reference/dead-method review; do not expose a fake Calculate action
+Expected Value,AdigunTokenCalculator,TOOL_METHODS,E[X] = ΣxP(x),False,False,reference/dead-method review; do not expose a fake Calculate action
+Geometric Mean,AdigunTokenCalculator,TOOL_METHODS,GM = (x1×x2×…×xn)^(1/n),False,False,reference/dead-method review; do not expose a fake Calculate action
+Harmonic Mean,AdigunTokenCalculator,TOOL_METHODS,HM = n/Σ(1/xi),False,False,reference/dead-method review; do not expose a fake Calculate action
+Cpk,AdigunTokenCalculator,TOOL_METHODS,"Cpk = min[(USL−μ)/(3σ),(μ−LSL)/(3σ)]",False,False,reference/dead-method review; do not expose a fake Calculate action
+Cp,AdigunTokenCalculator,TOOL_METHODS,Cp = (USL−LSL)/(6σ),False,False,reference/dead-method review; do not expose a fake Calculate action
+Six Sigma DPMO,AdigunTokenCalculator,TOOL_METHODS,"DPMO = defects/(units×opportunities per unit) × 1,000,000",False,False,reference/dead-method review; do not expose a fake Calculate action
+Standardization,AdigunTokenCalculator,TOOL_METHODS,z = (x−μ)/σ,False,False,reference/dead-method review; do not expose a fake Calculate action
+IQR,AdigunTokenCalculator,TOOL_METHODS,IQR = Q3 − Q1,False,False,reference/dead-method review; do not expose a fake Calculate action
+Outlier Fence,AdigunTokenCalculator,TOOL_METHODS,Lower = Q1−1.5IQR; Upper = Q3+1.5IQR,False,False,reference/dead-method review; do not expose a fake Calculate action
+Conversion Rate,AdigunTokenCalculator,TOOL_METHODS,Conversion rate = conversions/eligible population × 100%,False,False,reference/dead-method review; do not expose a fake Calculate action
+Churn Rate,AdigunTokenCalculator,TOOL_METHODS,Churn rate = customers lost during period/customers at start of period × 100%,False,False,reference/dead-method review; do not expose a fake Calculate action
+Retention Rate,AdigunTokenCalculator,TOOL_METHODS,Retention = retained customers / starting customers × 100%,False,False,reference/dead-method review; do not expose a fake Calculate action
+Average Order Value,AdigunTokenCalculator,TOOL_METHODS,AOV = revenue/orders,False,False,reference/dead-method review; do not expose a fake Calculate action
+Revenue per User,AdigunTokenCalculator,TOOL_METHODS,RPU = revenue/users,False,False,reference/dead-method review; do not expose a fake Calculate action
+Break Even,AdigunTokenCalculator,TOOL_METHODS,Break-even units = fixed costs/(price−variable cost per unit),False,False,reference/dead-method review; do not expose a fake Calculate action
+ROAS,AdigunTokenCalculator,TOOL_METHODS,ROAS = attributed revenue/ad spend,False,False,reference/dead-method review; do not expose a fake Calculate action
+Cost per Acquisition,AdigunTokenCalculator,TOOL_METHODS,CPA = acquisition cost/number of acquisitions,False,False,reference/dead-method review; do not expose a fake Calculate action
+Regex Tester,AdigunTokenCalculator,TOOL_METHODS,Method: pattern matching with a regular expression,False,False,reference/dead-method review; do not expose a fake Calculate action
+Regex Escape,AdigunTokenCalculator,TOOL_METHODS,Method: escape regex metacharacters,False,False,reference/dead-method review; do not expose a fake Calculate action
+JSON Formatter,AdigunTokenCalculator,TOOL_METHODS,"Method: JSON.parse → JSON.stringify(value, null, 2)",False,False,reference/dead-method review; do not expose a fake Calculate action
+JSON Minifier,AdigunTokenCalculator,TOOL_METHODS,Method: JSON.parse → JSON.stringify(value),False,False,reference/dead-method review; do not expose a fake Calculate action
+XML Formatter,AdigunTokenCalculator,TOOL_METHODS,Method: parse XML → serialize with indentation,False,False,reference/dead-method review; do not expose a fake Calculate action
+Text Diff,AdigunTokenCalculator,TOOL_METHODS,"Method: compare lines/tokens and report insertions, deletions and changes",False,False,reference/dead-method review; do not expose a fake Calculate action
+Character Frequency,AdigunTokenCalculator,TOOL_METHODS,frequency(c) = count of character c,False,False,reference/dead-method review; do not expose a fake Calculate action
+SQL Row Count,AdigunTokenCalculator,TOOL_METHODS,SELECT COUNT(*) FROM table;,False,False,reference/dead-method review; do not expose a fake Calculate action
+SQL Distinct Count,AdigunTokenCalculator,TOOL_METHODS,SELECT COUNT(DISTINCT column) FROM table;,False,False,reference/dead-method review; do not expose a fake Calculate action
+SQL Null Count,AdigunTokenCalculator,TOOL_METHODS,COUNT(*) − COUNT(column),False,False,reference/dead-method review; do not expose a fake Calculate action
+SQL Duplicate Check,AdigunTokenCalculator,TOOL_METHODS,GROUP BY key HAVING COUNT(*) > 1,False,False,reference/dead-method review; do not expose a fake Calculate action
+SQL Date Difference,AdigunTokenCalculator,TOOL_METHODS,Method: database-specific date difference function,False,False,reference/dead-method review; do not expose a fake Calculate action
+Pandas GroupBy Helper,AdigunTokenCalculator,TOOL_METHODS,df.groupby(keys)[column].agg(function),False,False,reference/dead-method review; do not expose a fake Calculate action
+Pandas Merge Notes,AdigunTokenCalculator,TOOL_METHODS,"df.merge(right, on=keys, how='left')",False,False,reference/dead-method review; do not expose a fake Calculate action
+Pandas Missing Values,AdigunTokenCalculator,TOOL_METHODS,missing rate = missing cells/total cells × 100%,False,False,reference/dead-method review; do not expose a fake Calculate action
+One Hot Encoding,AdigunTokenCalculator,TOOL_METHODS,k categories → k binary indicator columns (or k−1 with drop-first),False,False,reference/dead-method review; do not expose a fake Calculate action
+Feature Count,AdigunTokenCalculator,TOOL_METHODS,features = number of predictor columns,False,False,reference/dead-method review; do not expose a fake Calculate action
+Rows per Feature,AdigunTokenCalculator,TOOL_METHODS,ratio = rows/features,False,False,reference/dead-method review; do not expose a fake Calculate action
+Missing Value Rate,AdigunTokenCalculator,TOOL_METHODS,missing rate = missing values/total cells × 100%,False,False,reference/dead-method review; do not expose a fake Calculate action
+Entropy,AdigunTokenCalculator,TOOL_METHODS,H(X) = −Σ p(x)log2 p(x),False,False,reference/dead-method review; do not expose a fake Calculate action
+Information Gain,AdigunTokenCalculator,TOOL_METHODS,IG = H(parent) − Σ(weighted child entropy),False,False,reference/dead-method review; do not expose a fake Calculate action
+Gini Impurity,AdigunTokenCalculator,TOOL_METHODS,Gini = 1 − Σpᵢ²,False,False,reference/dead-method review; do not expose a fake Calculate action
+Cross Validation,AdigunTokenCalculator,TOOL_METHODS,Method: split data into k folds; train on k−1 and validate on the remaining fold,False,False,reference/dead-method review; do not expose a fake Calculate action
+K Fold Split,AdigunTokenCalculator,TOOL_METHODS,Method: partition observations into k approximately equal folds,False,False,reference/dead-method review; do not expose a fake Calculate action
+Train Test Split,AdigunTokenCalculator,TOOL_METHODS,Method: partition dataset into training and holdout sets,False,False,reference/dead-method review; do not expose a fake Calculate action
+SMOTE Planning,AdigunTokenCalculator,TOOL_METHODS,"Synthetic sample = xi + λ(xNN−xi), 0≤λ≤1",False,False,reference/dead-method review; do not expose a fake Calculate action
+Moving Average,AdigunTokenCalculator,TOOL_METHODS,MA = sum of last k observations/k,False,False,reference/dead-method review; do not expose a fake Calculate action
+Exponential Smoothing,AdigunTokenCalculator,TOOL_METHODS,St = αXt + (1−α)St−1,False,False,reference/dead-method review; do not expose a fake Calculate action
+Sample Size,AdigunTokenCalculator,TOOL_METHODS,n ≈ z²p(1−p)/E² for a large-population proportion estimate,False,False,reference/dead-method review; do not expose a fake Calculate action
+Margin of Error,AdigunTokenCalculator,TOOL_METHODS,MOE = critical value × standard error,False,False,reference/dead-method review; do not expose a fake Calculate action
+Confidence Interval,AdigunTokenCalculator,TOOL_METHODS,estimate ± critical value × standard error,False,False,reference/dead-method review; do not expose a fake Calculate action
+Percentage Difference,AdigunTokenCalculator,TOOL_METHODS,|A−B|/[(A+B)/2] × 100%,False,False,reference/dead-method review; do not expose a fake Calculate action
+Measurement Uncertainty,AdigunTokenCalculator,TOOL_METHODS,Combined standard uncertainty = √(u1²+u2²+…) for independent components,False,False,reference/dead-method review; do not expose a fake Calculate action
+Significant Figures,AdigunTokenCalculator,TOOL_METHODS,Method: retain the requested number of meaningful digits using the appropriate rounding rule,False,False,reference/dead-method review; do not expose a fake Calculate action
+Rounding Helper,AdigunTokenCalculator,TOOL_METHODS,Method: round to the selected decimal place or significant figures,False,False,reference/dead-method review; do not expose a fake Calculate action
+Trigonometry Sine,AdigunTokenCalculator,TOOL_METHODS,sin θ = opposite/hypotenuse,False,False,reference/dead-method review; do not expose a fake Calculate action
+Trigonometry Cosine,AdigunTokenCalculator,TOOL_METHODS,cos θ = adjacent/hypotenuse,False,False,reference/dead-method review; do not expose a fake Calculate action
+Trigonometry Tangent,AdigunTokenCalculator,TOOL_METHODS,tan θ = opposite/adjacent,False,False,reference/dead-method review; do not expose a fake Calculate action
+Vector Magnitude,AdigunTokenCalculator,TOOL_METHODS,|v| = √(vx²+vy²+vz²),False,False,reference/dead-method review; do not expose a fake Calculate action
+Vector Dot Product,AdigunTokenCalculator,TOOL_METHODS,a·b = Σai bi,False,False,reference/dead-method review; do not expose a fake Calculate action
+Vector Cross Product,AdigunTokenCalculator,TOOL_METHODS,a×b = determinant of component matrix,False,False,reference/dead-method review; do not expose a fake Calculate action
+Polar Cartesian,AdigunTokenCalculator,TOOL_METHODS,x = r cosθ; y = r sinθ,False,False,reference/dead-method review; do not expose a fake Calculate action
+Cartesian Polar,AdigunTokenCalculator,TOOL_METHODS,"r = √(x²+y²); θ = atan2(y,x)",False,False,reference/dead-method review; do not expose a fake Calculate action
+Quadratic Equation,AdigunTokenCalculator,TOOL_METHODS,x = (−b ± √(b²−4ac))/(2a),False,False,reference/dead-method review; do not expose a fake Calculate action
+Exponential Growth,AdigunTokenCalculator,TOOL_METHODS,A(t) = A0e^(kt),False,False,reference/dead-method review; do not expose a fake Calculate action
+Natural Log,AdigunTokenCalculator,TOOL_METHODS,ln(x) = loge(x),False,False,reference/dead-method review; do not expose a fake Calculate action
+Logarithm,AdigunTokenCalculator,TOOL_METHODS,log_b(x) = ln(x)/ln(b),False,False,reference/dead-method review; do not expose a fake Calculate action

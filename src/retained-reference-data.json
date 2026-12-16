@@ -6,16 +6,18 @@
       "title": "Figma",
       "category": "programming",
       "summary": "Collaborative design tool for UI/UX prototyping.",
-      "url": "https://figma.com",
-      "source": "cross-domain/legacy-source/tree-data.js"
+      "url": "https://www.figma.com/",
+      "source": "cross-domain/legacy-source/tree-data.js",
+      "legacyUrl": "https://figma.com"
     },
     {
       "id": "resource-kaggle",
       "title": "Kaggle",
       "category": "data",
       "summary": "Datasets, competitions, and ML notebooks.",
-      "url": "https://kaggle.com",
-      "source": "cross-domain/legacy-source/tree-data.js"
+      "url": "https://www.kaggle.com/",
+      "source": "cross-domain/legacy-source/tree-data.js",
+      "legacyUrl": "https://kaggle.com"
     },
     {
       "id": "resource-colab",
@@ -46,16 +48,18 @@
       "title": "Power BI",
       "category": "data",
       "summary": "Microsoft business analytics service.",
-      "url": "https://powerbi.microsoft.com",
-      "source": "cross-domain/legacy-source/tree-data.js"
+      "url": "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi",
+      "source": "cross-domain/legacy-source/tree-data.js",
+      "legacyUrl": "https://powerbi.microsoft.com"
     },
     {
       "id": "resource-database-star",
       "title": "Database Star",
       "category": "data",
       "summary": "Free datasets for data science projects.",
-      "url": "https://database.star",
-      "source": "cross-domain/legacy-source/tree-data.js"
+      "url": "https://www.databasestar.com/",
+      "source": "cross-domain/legacy-source/tree-data.js",
+      "legacyUrl": "https://database.star"
     },
     {
       "id": "resource-allaboutcircuits",
@@ -118,8 +122,9 @@
       "title": "FAA Resources",
       "category": "aviation",
       "summary": "Federal Aviation Administration resources.",
-      "url": "https://faa.gov",
-      "source": "cross-domain/legacy-source/tree-data.js"
+      "url": "https://www.faa.gov/",
+      "source": "cross-domain/legacy-source/tree-data.js",
+      "legacyUrl": "https://faa.gov"
     },
     {
       "id": "resource-skybrary",
