@@ -1,0 +1,2579 @@
+{
+  "DEFINITIONS": [
+    {
+      "name": "Ohm’s Law",
+      "formula": "V = I × R",
+      "fields": [
+        "Voltage V (V)",
+        "Current I (A)",
+        "Resistance R (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Power",
+      "formula": "P = V × I = I²R = V²/R",
+      "fields": [
+        "Voltage V (V)",
+        "Current I (A)",
+        "Resistance R (Ω)",
+        "Power P (W)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Power Law",
+      "formula": "P = V × I",
+      "fields": [
+        "Voltage V (V)",
+        "Current I (A)",
+        "Power P (W)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Voltage Divider",
+      "formula": "Vout = Vin × R2 / (R1 + R2)",
+      "fields": [
+        "Vin (V)",
+        "R1 (Ω)",
+        "R2 (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Current Divider",
+      "formula": "I1 = It × R2 / (R1 + R2)",
+      "fields": [
+        "Total current It (A)",
+        "R1 (Ω)",
+        "R2 (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Series Resistance",
+      "formula": "Rt = R1 + R2 + …",
+      "fields": [
+        "R1 (Ω)",
+        "R2 (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Parallel Resistance",
+      "formula": "1/Rt = 1/R1 + 1/R2",
+      "fields": [
+        "R1 (Ω)",
+        "R2 (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "RC Time Constant",
+      "formula": "τ = R × C",
+      "fields": [
+        "Resistance R (Ω)",
+        "Capacitance C (F)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "RL Time Constant",
+      "formula": "τ = L / R",
+      "fields": [
+        "Inductance L (H)",
+        "Resistance R (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Capacitor Energy",
+      "formula": "E = ½CV²",
+      "fields": [
+        "Capacitance C (F)",
+        "Voltage V (V)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Inductor Energy",
+      "formula": "E = ½LI²",
+      "fields": [
+        "Inductance L (H)",
+        "Current I (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Resonant Frequency",
+      "formula": "f = 1/(2π√LC)",
+      "fields": [
+        "Inductance L (H)",
+        "Capacitance C (F)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "LC Resonance",
+      "formula": "f = 1/(2π√LC)",
+      "fields": [
+        "Inductance L (H)",
+        "Capacitance C (F)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Frequency Period",
+      "formula": "f = 1/T",
+      "fields": [
+        "Frequency f (Hz)",
+        "Period T (s)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Frequency / Period",
+      "formula": "f = 1/T",
+      "fields": [
+        "Frequency f (Hz)",
+        "Period T (s)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Wavelength",
+      "formula": "λ = c/f",
+      "fields": [
+        "Frequency f (Hz)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Power Factor",
+      "formula": "PF = P / S",
+      "fields": [
+        "Real power P (W)",
+        "Apparent power S (VA)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Apparent Power",
+      "formula": "S = V × I",
+      "fields": [
+        "Voltage (V)",
+        "Current (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Reactive Power",
+      "formula": "Q = √(S² − P²)",
+      "fields": [
+        "Apparent power S (VA)",
+        "Real power P (W)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Three-Phase Power",
+      "formula": "P = √3 × V × I × PF",
+      "fields": [
+        "Line voltage V (V)",
+        "Line current I (A)",
+        "Power factor"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Three-Phase Current",
+      "formula": "I = P/(√3 × V × PF)",
+      "fields": [
+        "Power P (W)",
+        "Line voltage V (V)",
+        "Power factor"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Transformer Ratio",
+      "formula": "V1/V2 = N1/N2",
+      "fields": [
+        "V1 primary",
+        "V2 secondary",
+        "N1 primary turns"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Transformer Current",
+      "formula": "I2 ≈ I1 × V1/V2",
+      "fields": [
+        "I1 primary (A)",
+        "V1 primary (V)",
+        "V2 secondary (V)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "LED Resistor",
+      "formula": "R = (Vs − Vf) / I",
+      "fields": [
+        "Supply Vs (V)",
+        "LED Vf (V)",
+        "Current I (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Impedance",
+      "formula": "Z = √(R² + X²)",
+      "fields": [
+        "Resistance R (Ω)",
+        "Reactance X (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Gain dB",
+      "formula": "dB = 20 log10(Vout/Vin)",
+      "fields": [
+        "Output",
+        "Input"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Efficiency",
+      "formula": "η = output/input × 100",
+      "fields": [
+        "Output",
+        "Input"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Overall Efficiency",
+      "formula": "η = output/input × 100",
+      "fields": [
+        "Output",
+        "Input"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Electrical Efficiency",
+      "formula": "η = Pout/Pin × 100",
+      "fields": [
+        "Output power (W)",
+        "Input power (W)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Mechanical Efficiency",
+      "formula": "η = Pout/Pin × 100",
+      "fields": [
+        "Output power (W)",
+        "Input power (W)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Current Gain",
+      "formula": "Ai = Iout/Iin",
+      "fields": [
+        "Iout (A)",
+        "Iin (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Voltage Gain",
+      "formula": "Av = Vout/Vin",
+      "fields": [
+        "Vout (V)",
+        "Vin (V)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Power Gain",
+      "formula": "Ap = Pout/Pin",
+      "fields": [
+        "Pout (W)",
+        "Pin (W)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Motor Torque",
+      "formula": "τ = P/ω; ω = 2πn/60",
+      "fields": [
+        "Power P (W)",
+        "Speed n (RPM)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Motor Input Power",
+      "formula": "Pin = Pout/η",
+      "fields": [
+        "Output power (W)",
+        "Efficiency (0–1)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Motor Output Power",
+      "formula": "Pout = Pin × η",
+      "fields": [
+        "Input power (W)",
+        "Efficiency (0–1)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Voltage Drop",
+      "formula": "Vdrop = I × R",
+      "fields": [
+        "Current I (A)",
+        "Resistance R (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Cable Voltage Drop",
+      "formula": "Vdrop = I × R",
+      "fields": [
+        "Current I (A)",
+        "Resistance R (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Voltage Drop Percent",
+      "formula": "%drop = Vdrop/Vs × 100",
+      "fields": [
+        "Voltage drop",
+        "Supply voltage"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Energy Consumption",
+      "formula": "E = P × t",
+      "fields": [
+        "Power (kW)",
+        "Time (h)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Energy Cost",
+      "formula": "Cost = energy × tariff",
+      "fields": [
+        "Energy (kWh)",
+        "Tariff (€/kWh)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Battery Runtime",
+      "formula": "Runtime ≈ capacity/load",
+      "fields": [
+        "Capacity (Ah)",
+        "Load (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Battery Charge Time",
+      "formula": "t ≈ capacity/current",
+      "fields": [
+        "Capacity (Ah)",
+        "Charge current (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Battery C-Rate",
+      "formula": "C-rate = current/capacity",
+      "fields": [
+        "Current (A)",
+        "Capacity (Ah)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Demand Factor",
+      "formula": "DF = maximum demand/connected load",
+      "fields": [
+        "Maximum demand",
+        "Connected load"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Pressure Head",
+      "formula": "h = p/(ρg)",
+      "fields": [
+        "Pressure p (Pa)",
+        "Density ρ (kg/m³)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Fluid Velocity",
+      "formula": "v = Q/A",
+      "fields": [
+        "Flow Q (m³/s)",
+        "Area A (m²)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Flow Rate",
+      "formula": "Q = v × A",
+      "fields": [
+        "Velocity v (m/s)",
+        "Area A (m²)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Reynolds Number",
+      "formula": "Re = ρvD/μ",
+      "fields": [
+        "Density ρ",
+        "Velocity v",
+        "Diameter D",
+        "Dynamic viscosity μ"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Stress",
+      "formula": "σ = F/A",
+      "fields": [
+        "Force F (N)",
+        "Area A (m²)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Strain",
+      "formula": "ε = ΔL/L",
+      "fields": [
+        "Change ΔL",
+        "Original length L"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Young Modulus",
+      "formula": "E = stress/strain",
+      "fields": [
+        "Stress (Pa)",
+        "Strain"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Absolute Error",
+      "formula": "|measured − true|",
+      "fields": [
+        "Measured",
+        "True"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Relative Error",
+      "formula": "|measured − true|/|true| × 100",
+      "fields": [
+        "Measured",
+        "True"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Tolerance Band",
+      "formula": "lower = nominal − tolerance; upper = nominal + tolerance",
+      "fields": [
+        "Nominal",
+        "Tolerance"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Percent Change",
+      "formula": "(new − old)/old × 100",
+      "fields": [
+        "New value",
+        "Old value"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Growth Rate",
+      "formula": "(new − old)/old × 100",
+      "fields": [
+        "New value",
+        "Old value"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "CAGR",
+      "formula": "(Ending/Beginning)^(1/n) − 1",
+      "fields": [
+        "Beginning",
+        "Ending",
+        "Years"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "ROI",
+      "formula": "(gain − cost)/cost × 100",
+      "fields": [
+        "Gain / return",
+        "Cost / investment"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Mean",
+      "formula": "mean = Σx/n",
+      "fields": [
+        "Values (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Median",
+      "formula": "middle value after sorting",
+      "fields": [
+        "Values (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Mode",
+      "formula": "most frequent value",
+      "fields": [
+        "Values (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Range",
+      "formula": "range = max − min",
+      "fields": [
+        "Values (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Variance",
+      "formula": "σ² = Σ(x−μ)²/n",
+      "fields": [
+        "Values (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Standard Deviation",
+      "formula": "σ = √variance",
+      "fields": [
+        "Values (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Coefficient of Variation",
+      "formula": "CV = σ/μ × 100",
+      "fields": [
+        "Values (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Z Score",
+      "formula": "z = (x−μ)/σ",
+      "fields": [
+        "x",
+        "Mean μ",
+        "Std dev σ"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Precision",
+      "formula": "TP/(TP+FP)",
+      "fields": [
+        "TP",
+        "FP"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Recall",
+      "formula": "TP/(TP+FN)",
+      "fields": [
+        "TP",
+        "FN"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "F1 Score",
+      "formula": "2PR/(P+R)",
+      "fields": [
+        "Precision (0–1)",
+        "Recall (0–1)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Accuracy",
+      "formula": "(TP+TN)/(TP+TN+FP+FN)",
+      "fields": [
+        "TP",
+        "TN",
+        "FP",
+        "FN"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "IPv4 CIDR",
+      "formula": "network + broadcast + usable hosts from prefix",
+      "fields": [
+        "IPv4 address",
+        "Prefix 0–32"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "CIDR IPv4",
+      "formula": "network + broadcast + usable hosts from prefix",
+      "fields": [
+        "IPv4 address",
+        "Prefix 0–32"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "IPv4 Usable Hosts",
+      "formula": "2^(32−prefix) − 2",
+      "fields": [
+        "Prefix 0–32"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Subnet Hosts",
+      "formula": "2^hostBits − 2",
+      "fields": [
+        "Host bits"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Private IP Check",
+      "formula": "RFC1918: 10/8 · 172.16/12 · 192.168/16",
+      "fields": [
+        "IPv4 address"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Port Number Range",
+      "formula": "TCP/UDP ports: 0–65535",
+      "fields": [
+        "Port"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Decimal to Binary",
+      "formula": "base-10 → base-2",
+      "fields": [
+        "Decimal value"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Binary to Decimal",
+      "formula": "Σ(bit × 2^position)",
+      "fields": [
+        "Binary value"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Decimal to Hex",
+      "formula": "base-10 → base-16",
+      "fields": [
+        "Decimal value"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Hex to Decimal",
+      "formula": "Σ(hex digit × 16^position)",
+      "fields": [
+        "Hex value"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Bytes → KB / MB",
+      "formula": "KB = bytes/1024; MB = bytes/1,048,576",
+      "fields": [
+        "Bytes"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Celsius → Fahrenheit",
+      "formula": "F = C × 9/5 + 32",
+      "fields": [
+        "Celsius °C"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Celsius Fahrenheit",
+      "formula": "F = C × 9/5 + 32",
+      "fields": [
+        "Celsius °C"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Fahrenheit Celsius",
+      "formula": "C = (F − 32) × 5/9",
+      "fields": [
+        "Fahrenheit °F"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Kelvin Celsius",
+      "formula": "C = K − 273.15",
+      "fields": [
+        "Kelvin K"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "kW HP",
+      "formula": "hp = kW × 1.34102",
+      "fields": [
+        "Power kW"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "HP kW",
+      "formula": "kW = hp × 0.7457",
+      "fields": [
+        "Power hp"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Bar PSI",
+      "formula": "psi = bar × 14.5038",
+      "fields": [
+        "Pressure bar"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "PSI Bar",
+      "formula": "bar = psi/14.5038",
+      "fields": [
+        "Pressure psi"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "RPM to Hz",
+      "formula": "Hz = RPM/60",
+      "fields": [
+        "RPM"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Hz to RPM",
+      "formula": "RPM = Hz × 60",
+      "fields": [
+        "Hz"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "m/s to km/h",
+      "formula": "km/h = m/s × 3.6",
+      "fields": [
+        "m/s"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "km/h to m/s",
+      "formula": "m/s = km/h/3.6",
+      "fields": [
+        "km/h"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Nm lb-ft",
+      "formula": "lb-ft = Nm × 0.737562",
+      "fields": [
+        "Torque Nm"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "lb-ft Nm",
+      "formula": "Nm = lb-ft × 1.355818",
+      "fields": [
+        "Torque lb-ft"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "N lbf",
+      "formula": "lbf = N × 0.224809",
+      "fields": [
+        "Force N"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "lbf N",
+      "formula": "N = lbf × 4.44822",
+      "fields": [
+        "Force lbf"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "J Wh",
+      "formula": "Wh = J/3600",
+      "fields": [
+        "Energy J"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Wh J",
+      "formula": "J = Wh × 3600",
+      "fields": [
+        "Energy Wh"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Aspect Ratio",
+      "formula": "ratio = width : height",
+      "fields": [
+        "Width",
+        "Height"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Pythagorean Theorem",
+      "formula": "c = √(a² + b²)",
+      "fields": [
+        "Side a",
+        "Side b"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Circle Area",
+      "formula": "A = πr²",
+      "fields": [
+        "Radius r"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Triangle Area",
+      "formula": "A = ½bh",
+      "fields": [
+        "Base b",
+        "Height h"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Cylinder Volume",
+      "formula": "V = πr²h",
+      "fields": [
+        "Radius r",
+        "Height h"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Sphere Volume",
+      "formula": "V = 4/3πr³",
+      "fields": [
+        "Radius r"
+      ],
+      "implemented": true
+    }
+  ],
+  "EXTRA_DEFINITIONS": [
+    {
+      "name": "Electrical Work",
+      "formula": "W = P × t",
+      "fields": [
+        "Power P (W)",
+        "Time t (s)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Electrical Power",
+      "formula": "P = W / t",
+      "fields": [
+        "Work W (J)",
+        "Time t (s)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Reactance",
+      "formula": "XL = 2πfL; XC = 1/(2πfC)",
+      "fields": [
+        "Frequency f (Hz)",
+        "Inductance L (H)",
+        "Capacitance C (F)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "LED Power",
+      "formula": "P = Vf × I",
+      "fields": [
+        "Forward voltage Vf (V)",
+        "Current I (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Diode Power",
+      "formula": "P = Vf × I",
+      "fields": [
+        "Forward voltage Vf (V)",
+        "Current I (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Zener Resistor",
+      "formula": "R = (Vs − Vz) / Iz",
+      "fields": [
+        "Supply Vs (V)",
+        "Zener voltage Vz (V)",
+        "Zener current Iz (A)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Battery Energy",
+      "formula": "E = V × Ah",
+      "fields": [
+        "Battery voltage V (V)",
+        "Capacity (Ah)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Battery Capacity",
+      "formula": "Ah = I × t",
+      "fields": [
+        "Load current I (A)",
+        "Runtime t (h)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Coulomb Charge",
+      "formula": "Q = I × t",
+      "fields": [
+        "Current I (A)",
+        "Time t (s)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Duty Cycle",
+      "formula": "D = ton / T × 100",
+      "fields": [
+        "On time ton (s)",
+        "Period T (s)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "PWM Average Voltage",
+      "formula": "Vavg = D × Vs",
+      "fields": [
+        "Duty cycle D (0–1)",
+        "Supply voltage Vs (V)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "ADC Resolution",
+      "formula": "Resolution = Vref / (2^N − 1)",
+      "fields": [
+        "Reference voltage Vref (V)",
+        "ADC bits N"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Conductor Resistance",
+      "formula": "R = ρL/A",
+      "fields": [
+        "Resistivity ρ (Ω·m)",
+        "Length L (m)",
+        "Area A (m²)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Mechanical Power",
+      "formula": "P = τω; ω = 2πn/60",
+      "fields": [
+        "Torque τ (N·m)",
+        "Speed n (RPM)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Motor Speed",
+      "formula": "n = 60P/(2πτ)",
+      "fields": [
+        "Power P (W)",
+        "Torque τ (N·m)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Gear Ratio",
+      "formula": "GR = Nin / Nout",
+      "fields": [
+        "Input speed (RPM)",
+        "Output speed (RPM)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Generator Frequency",
+      "formula": "f = PN/120",
+      "fields": [
+        "Poles P",
+        "Speed N (RPM)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Relay Coil Current",
+      "formula": "I = V/R",
+      "fields": [
+        "Coil voltage V (V)",
+        "Coil resistance R (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Relay Power",
+      "formula": "P = V²/R",
+      "fields": [
+        "Coil voltage V (V)",
+        "Coil resistance R (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Solar Panel Power",
+      "formula": "P = G × A × η",
+      "fields": [
+        "Irradiance G (W/m²)",
+        "Area A (m²)",
+        "Efficiency η (0–1)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Series Capacitor",
+      "formula": "1/Ct = 1/C1 + 1/C2",
+      "fields": [
+        "C1 (F)",
+        "C2 (F)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Parallel Capacitor",
+      "formula": "Ct = C1 + C2",
+      "fields": [
+        "C1 (F)",
+        "C2 (F)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Series Inductor",
+      "formula": "Lt = L1 + L2",
+      "fields": [
+        "L1 (H)",
+        "L2 (H)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Parallel Inductor",
+      "formula": "1/Lt = 1/L1 + 1/L2",
+      "fields": [
+        "L1 (H)",
+        "L2 (H)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "RC Filter Cutoff",
+      "formula": "fc = 1/(2πRC)",
+      "fields": [
+        "R (Ω)",
+        "C (F)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "RL Filter Cutoff",
+      "formula": "fc = R/(2πL)",
+      "fields": [
+        "R (Ω)",
+        "L (H)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Non-Inverting Gain",
+      "formula": "Av = 1 + Rf/Rg",
+      "fields": [
+        "Feedback Rf (Ω)",
+        "Ground Rg (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Inverting Gain",
+      "formula": "Av = −Rf/Rin",
+      "fields": [
+        "Feedback Rf (Ω)",
+        "Input Rin (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "IPv4 Subnet Mask",
+      "formula": "mask = 32-bit prefix mask",
+      "fields": [
+        "Prefix 0–32"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "IPv4 Wildcard Mask",
+      "formula": "wildcard = 255.255.255.255 − subnet mask",
+      "fields": [
+        "Prefix 0–32"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "IPv4 Network Address",
+      "formula": "network = IP AND subnet mask",
+      "fields": [
+        "IPv4 address",
+        "Prefix 0–32"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "IPv4 Broadcast",
+      "formula": "broadcast = network OR inverted mask",
+      "fields": [
+        "IPv4 address",
+        "Prefix 0–32"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Transfer Time",
+      "formula": "t = data size / throughput",
+      "fields": [
+        "Data size (Mb)",
+        "Throughput (Mb/s)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Bandwidth Delay Product",
+      "formula": "BDP = bandwidth × RTT",
+      "fields": [
+        "Bandwidth (bit/s)",
+        "RTT (s)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Uptime Percentage",
+      "formula": "availability = uptime/(uptime+downtime) × 100",
+      "fields": [
+        "Uptime (h)",
+        "Downtime (h)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "ASCII Converter",
+      "formula": "ASCII code ↔ character; valid range 0–127",
+      "fields": [
+        "ASCII code 0–127"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Unicode Code Point",
+      "formula": "U+code point ↔ character",
+      "fields": [
+        "Code point"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "String Length",
+      "formula": "length = number of characters",
+      "fields": [
+        "Text"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Line Count",
+      "formula": "count newline-separated lines",
+      "fields": [
+        "Text"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Word Count",
+      "formula": "count whitespace-separated tokens",
+      "fields": [
+        "Text"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "UTF-8 Byte Count",
+      "formula": "bytes = TextEncoder(text).length",
+      "fields": [
+        "Text"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "URL Encoder",
+      "formula": "encodeURIComponent(text)",
+      "fields": [
+        "Text"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "URL Decoder",
+      "formula": "decodeURIComponent(text)",
+      "fields": [
+        "Encoded text"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Base64 Encoder",
+      "formula": "UTF-8 bytes → Base64",
+      "fields": [
+        "Text"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Base64 Decoder",
+      "formula": "Base64 → UTF-8 text",
+      "fields": [
+        "Base64"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Hex Encoder",
+      "formula": "UTF-8 bytes → hexadecimal",
+      "fields": [
+        "Text"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Hex Decoder",
+      "formula": "hexadecimal → UTF-8 bytes",
+      "fields": [
+        "Hex"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Unix Timestamp",
+      "formula": "Unix timestamp = seconds since 1970-01-01T00:00:00Z",
+      "fields": [
+        "Timestamp seconds"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "File Size",
+      "formula": "KiB = bytes/1024; MiB = bytes/1024²; GiB = bytes/1024³",
+      "fields": [
+        "Bytes"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Disk Space",
+      "formula": "used% = used/total × 100",
+      "fields": [
+        "Used space (GB)",
+        "Total space (GB)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Inode Usage",
+      "formula": "used% = used inodes/total inodes × 100",
+      "fields": [
+        "Used inodes",
+        "Total inodes"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "CPU Utilization",
+      "formula": "CPU% = busy time/total time × 100",
+      "fields": [
+        "Busy time",
+        "Total time"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Memory Utilization",
+      "formula": "used% = used memory/total memory × 100",
+      "fields": [
+        "Used memory (GB)",
+        "Total memory (GB)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Swap Usage",
+      "formula": "used% = used swap/total swap × 100",
+      "fields": [
+        "Used swap (GB)",
+        "Total swap (GB)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Load Average",
+      "formula": "load per core = load average/CPU cores",
+      "fields": [
+        "Load average",
+        "CPU cores"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Open File Count",
+      "formula": "usage% = open descriptors/limit × 100",
+      "fields": [
+        "Open descriptors",
+        "Descriptor limit"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "File Descriptor Limit",
+      "formula": "usage% = used/maximum × 100; remaining = maximum − used",
+      "fields": [
+        "Used descriptors",
+        "Maximum descriptors"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "chmod Calculator",
+      "formula": "permission = r(4) + w(2) + x(1)",
+      "fields": [
+        "Owner 0–7",
+        "Group 0–7",
+        "Other 0–7"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Unix Permissions",
+      "formula": "r=4, w=2, x=1; mode = owner/group/other",
+      "fields": [
+        "Owner 0–7",
+        "Group 0–7",
+        "Other 0–7"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "File Permission Calculator",
+      "formula": "permission bits: r=4, w=2, x=1",
+      "fields": [
+        "Owner 0–7",
+        "Group 0–7",
+        "Other 0–7"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "umask Calculator",
+      "formula": "created mode = base mode with umask bits removed; files 666, directories 777",
+      "fields": [
+        "umask octal"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "umask Helper",
+      "formula": "created mode = base mode with umask bits removed",
+      "fields": [
+        "umask octal"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "chown Helper",
+      "formula": "syntax = chown [options] user[:group] path",
+      "fields": [
+        "User",
+        "Group"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Cron Expression",
+      "formula": "five fields = minute hour day-of-month month day-of-week",
+      "fields": [
+        "Cron expression"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Systemd Timer",
+      "formula": "OnCalendar / OnUnitActiveSec schedules a systemd service",
+      "fields": [
+        "Schedule expression"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Markdown Table",
+      "formula": "header + separator + rows",
+      "fields": [
+        "Columns comma separated"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Markdown Link",
+      "formula": "[label](URL)",
+      "fields": [
+        "Label",
+        "URL"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Color Hex Parser",
+      "formula": "#RRGGBB → RGB channels",
+      "fields": [
+        "Hex color"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "RGB to Hex",
+      "formula": "hex = RRGGBB",
+      "fields": [
+        "R 0–255",
+        "G 0–255",
+        "B 0–255"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Hex to RGB",
+      "formula": "#RRGGBB → RGB",
+      "fields": [
+        "Hex color"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Null Rate",
+      "formula": "null rate = null values/total rows × 100",
+      "fields": [
+        "Null values",
+        "Total rows"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Duplicate Rate",
+      "formula": "duplicate rate = duplicate rows/total rows × 100",
+      "fields": [
+        "Duplicate rows",
+        "Total rows"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Unique Rate",
+      "formula": "unique rate = unique values/total rows × 100",
+      "fields": [
+        "Unique values",
+        "Total rows"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Weighted Average",
+      "formula": "μw = Σ(wx) / Σw",
+      "fields": [
+        "Values x (comma separated)",
+        "Weights w (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Min Max Scaling",
+      "formula": "x′ = (x − min)/(max − min)",
+      "fields": [
+        "x",
+        "Minimum",
+        "Maximum"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "MAE",
+      "formula": "MAE = Σ|yi − ŷi| / n",
+      "fields": [
+        "Actual values",
+        "Predicted values"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "MSE",
+      "formula": "MSE = Σ(yi − ŷi)² / n",
+      "fields": [
+        "Actual values",
+        "Predicted values"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "RMSE",
+      "formula": "RMSE = √MSE",
+      "fields": [
+        "Actual values",
+        "Predicted values"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "MAPE",
+      "formula": "MAPE = mean(|actual−predicted|/|actual|) × 100",
+      "fields": [
+        "Actual values",
+        "Predicted values"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Correlation",
+      "formula": "r = Σ[(x−x̄)(y−ȳ)] / √[Σ(x−x̄)²Σ(y−ȳ)²]",
+      "fields": [
+        "X values (comma separated)",
+        "Y values (comma separated)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "R Squared",
+      "formula": "R² = 1 − SSE/SST",
+      "fields": [
+        "SSE",
+        "SST"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Probability",
+      "formula": "P(A) = favorable outcomes/total outcomes",
+      "fields": [
+        "Favorable outcomes",
+        "Total outcomes"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Factorial",
+      "formula": "n! = n × (n−1) × … × 1",
+      "fields": [
+        "n"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Combinations",
+      "formula": "C(n,r) = n!/[r!(n−r)!]",
+      "fields": [
+        "n",
+        "r"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Permutations",
+      "formula": "P(n,r) = n!/(n−r)!",
+      "fields": [
+        "n",
+        "r"
+      ],
+      "implemented": true
+    }
+  ],
+  "TOOL_METHODS": [
+    {
+      "name": "Pull-Down Resistor",
+      "formula": "Rpd(max) ≈ VIL(max) / Ileak(max); Iclosed ≈ VCC / Rpd",
+      "fields": [
+        "VCC (V)",
+        "VIL(max) (V)",
+        "Ileak(max) (µA)",
+        "Chosen Rpd (Ω)"
+      ],
+      "implemented": true
+    },
+    {
+      "name": "Pull-Up Resistor",
+      "formula": "Rpu(max) ≈ (VCC − VIH(min)) / Ileak(max); Iclosed ≈ VCC / Rpu",
+      "fields": "Use the input datasheet's minimum HIGH-level voltage VIH(min) and worst-case leakage current to estimate the maximum pull-up resistance. Then choose a standard value that balances logic margin, noise immunity, rise time and closed-state current.",
+      "implemented": false
+    },
+    {
+      "name": "DHCP Pool",
+      "formula": "No universal equation",
+      "fields": "1. Define the subnet. 2. Reserve gateway, servers and fixed devices. 3. Choose the dynamic address range inside the subnet. 4. Configure lease time, gateway and DNS. 5. Test that a client receives an address in the intended range.",
+      "implemented": false
+    },
+    {
+      "name": "DHCP Scope",
+      "formula": "Pool range = first usable address … last usable address",
+      "fields": "Choose a subnet, calculate its usable range, exclude reserved addresses, then define the remaining dynamic range.",
+      "implemented": false
+    },
+    {
+      "name": "Subnet Mask",
+      "formula": "IPv4 mask = first prefix bits set to 1",
+      "fields": "Enter a CIDR prefix such as /24. The tool converts the prefix into dotted-decimal notation and identifies network/host bits.",
+      "implemented": false
+    },
+    {
+      "name": "Network Address",
+      "formula": "Network = IP AND subnet mask",
+      "fields": "Enter an IPv4 address and CIDR prefix. Apply a bitwise AND between the address and mask.",
+      "implemented": false
+    },
+    {
+      "name": "Broadcast Address",
+      "formula": "Broadcast = Network OR inverted mask",
+      "fields": "Enter IPv4 + prefix. Find the network address first, then set all host bits to 1.",
+      "implemented": false
+    },
+    {
+      "name": "Host Count",
+      "formula": "Usable hosts = 2^hostBits − 2",
+      "fields": "Calculate host bits as 32 − prefix. Subtract network and broadcast addresses for ordinary IPv4 subnets.",
+      "implemented": false
+    },
+    {
+      "name": "Star Delta Voltage",
+      "formula": "Vphase(star) = Vline/√3; Vline(delta) = Vphase",
+      "fields": "Enter line voltage. Use the star relationship for phase voltage or the delta relationship for phase voltage.",
+      "implemented": false
+    },
+    {
+      "name": "Star Delta Current",
+      "formula": "Iline(star) = Iphase; Iline(delta) = √3 × Iphase",
+      "fields": "Determine the connection first, then apply the corresponding line/phase current relationship.",
+      "implemented": false
+    },
+    {
+      "name": "Transformer VA",
+      "formula": "S = V × I",
+      "fields": "Multiply the rated winding voltage by its rated current to obtain apparent power in VA.",
+      "implemented": false
+    },
+    {
+      "name": "Cable Loss",
+      "formula": "Ploss = I²R",
+      "fields": "Enter current and conductor resistance. For a complete cable circuit, include the resistance of the full current path.",
+      "implemented": false
+    },
+    {
+      "name": "Fuse Current",
+      "formula": "I = P/V",
+      "fields": "For a simple resistive load, divide load power by supply voltage; select protection using the applicable installation standard and manufacturer data.",
+      "implemented": false
+    },
+    {
+      "name": "Thermal Power",
+      "formula": "Pthermal = I²R or P = V²/R",
+      "fields": "Use the form that matches the available electrical values. The result is heat dissipation in watts.",
+      "implemented": false
+    },
+    {
+      "name": "Temperature Coefficient",
+      "formula": "R(T) = R0[1 + α(T − T0)]",
+      "fields": "Enter reference resistance, temperature coefficient and temperature change. This linear model is an approximation over the stated operating range.",
+      "implemented": false
+    },
+    {
+      "name": "Heat Sink Estimate",
+      "formula": "ΔT = P × Rθ; Tj = Ta + P × RθJA",
+      "fields": "Enter dissipated power and the relevant thermal resistance. Check the component and heatsink datasheets before selecting hardware.",
+      "implemented": false
+    },
+    {
+      "name": "Cable Sizing",
+      "formula": "Iload = P/(V×PF) for single-phase; Iload = P/(√3×V×PF) for balanced three-phase",
+      "fields": "Determine load current, installation method, conductor material, ambient temperature, grouping, voltage-drop limit and protective device before selecting conductor size.",
+      "implemented": false
+    },
+    {
+      "name": "Conductor Ampacity",
+      "formula": "Allowable current = base ampacity × applicable correction factors",
+      "fields": "Start from the conductor's rated ampacity and apply the correction/derating factors required by the applicable standard.",
+      "implemented": false
+    },
+    {
+      "name": "Voltage Tolerance",
+      "formula": "Tolerance % = |actual − nominal|/nominal × 100",
+      "fields": "Enter nominal and measured voltage, then compare the percentage deviation with the permitted equipment or installation tolerance.",
+      "implemented": false
+    },
+    {
+      "name": "Loop Impedance",
+      "formula": "Zs = Ze + (R1 + R2)",
+      "fields": "Use measured/declared external loop impedance plus the circuit protective and phase conductor impedances. Verify against the applicable disconnection requirement.",
+      "implemented": false
+    },
+    {
+      "name": "Earth Fault Loop",
+      "formula": "If ≈ U0/Zs",
+      "fields": "Divide nominal line-to-earth voltage by earth fault loop impedance for a prospective fault-current estimate.",
+      "implemented": false
+    },
+    {
+      "name": "Power Factor Correction",
+      "formula": "Qc = P(tanφ1 − tanφ2)",
+      "fields": "Enter real power and the present and target power factors. Use the angle relation to estimate required capacitive reactive power.",
+      "implemented": false
+    },
+    {
+      "name": "Capacitor kVAR",
+      "formula": "Qc = 2πfCV²",
+      "fields": "For a capacitor bank, use the correct single/three-phase connection voltage and total capacitance.",
+      "implemented": false
+    },
+    {
+      "name": "Generator Sizing",
+      "formula": "S(kVA) ≈ P(kW)/PF",
+      "fields": "Estimate required apparent power from real load and power factor, then account for starting/inrush loads and required design margin.",
+      "implemented": false
+    },
+    {
+      "name": "UPS Sizing",
+      "formula": "S(kVA) ≥ required load VA/1000",
+      "fields": "Add the connected load, consider power factor, battery runtime, surge/inrush and manufacturer derating.",
+      "implemented": false
+    },
+    {
+      "name": "Battery Bank",
+      "formula": "Series voltage = Nseries×V; parallel capacity = Nparallel×Ah",
+      "fields": "Choose series count for required voltage and parallel count for required capacity/current. Respect battery chemistry, BMS and manufacturer limits.",
+      "implemented": false
+    },
+    {
+      "name": "PLC Scan Time",
+      "formula": "Tscan = Tinput + Tlogic + Toutput + Tcommunication + overhead",
+      "fields": "Measure or estimate each execution component. Actual values depend on PLC model, program size and communication load.",
+      "implemented": false
+    },
+    {
+      "name": "4-20mA Scaling",
+      "formula": "PV = PVmin + (I−4)/16 × (PVmax−PVmin)",
+      "fields": "Enter current and engineering range. 4 mA represents the lower range and 20 mA the upper range.",
+      "implemented": false
+    },
+    {
+      "name": "0-10V Scaling",
+      "formula": "PV = PVmin + V/10 × (PVmax−PVmin)",
+      "fields": "Map the measured 0–10 V signal linearly onto the engineering range.",
+      "implemented": false
+    },
+    {
+      "name": "Linear Interpolation",
+      "formula": "y = y1 + (x−x1)(y2−y1)/(x2−x1)",
+      "fields": "Enter two known points and the new x value. The result assumes a linear relationship between the points.",
+      "implemented": false
+    },
+    {
+      "name": "Mechanical Power",
+      "formula": "P = τω; ω = 2πn/60",
+      "fields": "Convert RPM to angular velocity, then multiply torque by angular velocity.",
+      "implemented": false
+    },
+    {
+      "name": "Motor Speed",
+      "formula": "n = 60P/(2πτ)",
+      "fields": "Enter mechanical power and torque. This ideal relationship ignores losses unless power is explicitly output power.",
+      "implemented": false
+    },
+    {
+      "name": "Gear Ratio",
+      "formula": "GR = Nin/Nout = Nout_speed/Nin_speed",
+      "fields": "Define which shaft is input and output before calculating the ratio.",
+      "implemented": false
+    },
+    {
+      "name": "Generator Frequency",
+      "formula": "f = PN/120",
+      "fields": "Enter pole count P and rotational speed N in RPM.",
+      "implemented": false
+    },
+    {
+      "name": "Conduit Fill",
+      "formula": "Fill % = conductor area total / usable conduit area × 100",
+      "fields": "Count conductors, use their actual cross-sectional areas and compare the total against the permitted fill percentage.",
+      "implemented": false
+    },
+    {
+      "name": "Cable Tray Fill",
+      "formula": "Fill % = cable cross-sectional area total / usable tray area × 100",
+      "fields": "Add cable occupied area and compare it with the permitted tray fill and spacing requirements.",
+      "implemented": false
+    },
+    {
+      "name": "Phase Balance",
+      "formula": "Imbalance % = deviation from average / average × 100",
+      "fields": "Measure all phase currents or voltages, calculate the average, then compare each phase's deviation.",
+      "implemented": false
+    },
+    {
+      "name": "Motor Starting Current",
+      "formula": "Istart ≈ multiplier × FLA",
+      "fields": "Use the motor manufacturer's locked-rotor/starting-current data rather than assuming a universal multiplier.",
+      "implemented": false
+    },
+    {
+      "name": "PLC I/O Count",
+      "formula": "Required I/O = field devices + spare capacity",
+      "fields": "Count every required digital/analog input and output separately, then add the planned spare percentage.",
+      "implemented": false
+    },
+    {
+      "name": "Memory Address Space",
+      "formula": "Address space = 2^addressBits",
+      "fields": "Enter address width in bits. The result is the number of unique addressable locations.",
+      "implemented": false
+    },
+    {
+      "name": "EEPROM Size",
+      "formula": "Memory bytes = number of addresses × bytes/address",
+      "fields": "Use the device's address width and data width from its datasheet.",
+      "implemented": false
+    },
+    {
+      "name": "ADC Resolution",
+      "formula": "LSB ≈ Vref/(2^N−1)",
+      "fields": "Enter reference voltage and ADC bit depth. Smaller LSB means finer nominal voltage resolution.",
+      "implemented": false
+    },
+    {
+      "name": "DAC Resolution",
+      "formula": "LSB ≈ Vref/(2^N−1)",
+      "fields": "Enter reference/full-scale voltage and bit depth.",
+      "implemented": false
+    },
+    {
+      "name": "Quantization Error",
+      "formula": "|error| ≤ 0.5 LSB (ideal rounding ADC)",
+      "fields": "For an ideal uniformly quantized converter, the maximum rounding error is half an LSB.",
+      "implemented": false
+    },
+    {
+      "name": "555 Frequency",
+      "formula": "Astable: f ≈ 1.44/[(RA+2RB)C]",
+      "fields": "Enter RA, RB and C for the standard 555 astable configuration. Real devices vary with component tolerances.",
+      "implemented": false
+    },
+    {
+      "name": "555 Duty Cycle",
+      "formula": "D ≈ (RA+RB)/(RA+2RB) × 100%",
+      "fields": "Use the standard 555 astable formula and note that the basic circuit does not independently set a duty cycle below 50%.",
+      "implemented": false
+    },
+    {
+      "name": "Bit Mask",
+      "formula": "result = value AND mask",
+      "fields": "Enter the value and mask in a common base. AND preserves only bits enabled by the mask.",
+      "implemented": false
+    },
+    {
+      "name": "Bit Shift",
+      "formula": "Left shift: x<<n = x×2^n; right shift: x>>n ≈ floor(x/2^n)",
+      "fields": "Choose direction and shift count. Signed right shifts depend on the programming language.",
+      "implemented": false
+    },
+    {
+      "name": "Parity Bit",
+      "formula": "Even parity: total number of 1 bits including parity is even",
+      "fields": "Count the set bits and choose the parity bit according to the selected even/odd rule.",
+      "implemented": false
+    },
+    {
+      "name": "Memory Utilization",
+      "formula": "Used/total × 100%",
+      "fields": "Divide used memory by total memory and multiply by 100.",
+      "implemented": false
+    },
+    {
+      "name": "CPU Utilization",
+      "formula": "CPU usage % = busy time / total measured time × 100",
+      "fields": "Use an operating-system measurement interval rather than a single instantaneous reading.",
+      "implemented": false
+    },
+    {
+      "name": "Uptime Percentage",
+      "formula": "Uptime % = uptime/(uptime + downtime) × 100",
+      "fields": "Enter the same measurement period for both uptime and downtime.",
+      "implemented": false
+    },
+    {
+      "name": "MAE",
+      "formula": "MAE = Σ|yi−ŷi|/n",
+      "fields": "Enter actual and predicted values with matching lengths.",
+      "implemented": false
+    },
+    {
+      "name": "MSE",
+      "formula": "MSE = Σ(yi−ŷi)²/n",
+      "fields": "Square each prediction error, average the squared errors.",
+      "implemented": false
+    },
+    {
+      "name": "RMSE",
+      "formula": "RMSE = √MSE",
+      "fields": "Calculate MSE first, then take its square root.",
+      "implemented": false
+    },
+    {
+      "name": "MAPE",
+      "formula": "MAPE = 100/n × Σ|((yi−ŷi)/yi)|",
+      "fields": "Do not use ordinary MAPE where actual values are zero; use an appropriate alternative.",
+      "implemented": false
+    },
+    {
+      "name": "Correlation",
+      "formula": "r = cov(X,Y)/(σXσY)",
+      "fields": "Use paired observations and check that both variables have non-zero standard deviation.",
+      "implemented": false
+    },
+    {
+      "name": "R Squared",
+      "formula": "R² = 1 − SSE/SST",
+      "fields": "Compare residual sum of squares with total sum of squares.",
+      "implemented": false
+    },
+    {
+      "name": "Bayes Rule",
+      "formula": "P(A|B) = P(B|A)P(A)/P(B)",
+      "fields": "Enter the prior, likelihood and evidence probability.",
+      "implemented": false
+    },
+    {
+      "name": "Conditional Probability",
+      "formula": "P(A|B) = P(A∩B)/P(B)",
+      "fields": "The condition B must have non-zero probability.",
+      "implemented": false
+    },
+    {
+      "name": "Expected Value",
+      "formula": "E[X] = ΣxP(x)",
+      "fields": "Multiply each possible value by its probability and sum.",
+      "implemented": false
+    },
+    {
+      "name": "Geometric Mean",
+      "formula": "GM = (x1×x2×…×xn)^(1/n)",
+      "fields": "Use positive values for the ordinary real-valued geometric mean.",
+      "implemented": false
+    },
+    {
+      "name": "Harmonic Mean",
+      "formula": "HM = n/Σ(1/xi)",
+      "fields": "Use non-zero values; this is useful for rates such as speeds under suitable conditions.",
+      "implemented": false
+    },
+    {
+      "name": "Cpk",
+      "formula": "Cpk = min[(USL−μ)/(3σ),(μ−LSL)/(3σ)]",
+      "fields": "Enter upper/lower specification limits, process mean and standard deviation.",
+      "implemented": false
+    },
+    {
+      "name": "Cp",
+      "formula": "Cp = (USL−LSL)/(6σ)",
+      "fields": "This measures potential capability assuming the process is centered.",
+      "implemented": false
+    },
+    {
+      "name": "Six Sigma DPMO",
+      "formula": "DPMO = defects/(units×opportunities per unit) × 1,000,000",
+      "fields": "Define the number of defect opportunities consistently before calculating.",
+      "implemented": false
+    },
+    {
+      "name": "Min Max Scaling",
+      "formula": "x' = (x−xmin)/(xmax−xmin)",
+      "fields": "Maps a value into 0–1 when the standard min-max transformation is used.",
+      "implemented": false
+    },
+    {
+      "name": "Standardization",
+      "formula": "z = (x−μ)/σ",
+      "fields": "Subtract the mean and divide by standard deviation.",
+      "implemented": false
+    },
+    {
+      "name": "IQR",
+      "formula": "IQR = Q3 − Q1",
+      "fields": "Sort the data, determine first and third quartiles using the selected quartile convention, then subtract.",
+      "implemented": false
+    },
+    {
+      "name": "Outlier Fence",
+      "formula": "Lower = Q1−1.5IQR; Upper = Q3+1.5IQR",
+      "fields": "Values outside these fences are flagged by the common Tukey rule.",
+      "implemented": false
+    },
+    {
+      "name": "Precision",
+      "formula": "Precision = TP/(TP+FP)",
+      "fields": "Of predicted positives, calculate the fraction that are actually positive.",
+      "implemented": false
+    },
+    {
+      "name": "Recall",
+      "formula": "Recall = TP/(TP+FN)",
+      "fields": "Of actual positives, calculate the fraction correctly identified.",
+      "implemented": false
+    },
+    {
+      "name": "F1 Score",
+      "formula": "F1 = 2PR/(P+R)",
+      "fields": "Use precision and recall on the same evaluation set.",
+      "implemented": false
+    },
+    {
+      "name": "Accuracy",
+      "formula": "Accuracy = (TP+TN)/(TP+TN+FP+FN)",
+      "fields": "Use all four confusion-matrix counts.",
+      "implemented": false
+    },
+    {
+      "name": "Conversion Rate",
+      "formula": "Conversion rate = conversions/eligible population × 100%",
+      "fields": "Define the denominator before calculating.",
+      "implemented": false
+    },
+    {
+      "name": "Churn Rate",
+      "formula": "Churn rate = customers lost during period/customers at start of period × 100%",
+      "fields": "Keep the measurement window and population definition consistent.",
+      "implemented": false
+    },
+    {
+      "name": "Retention Rate",
+      "formula": "Retention = retained customers / starting customers × 100%",
+      "fields": "State whether new customers are excluded from the denominator.",
+      "implemented": false
+    },
+    {
+      "name": "Average Order Value",
+      "formula": "AOV = revenue/orders",
+      "fields": "Use the same period and order population for numerator and denominator.",
+      "implemented": false
+    },
+    {
+      "name": "Revenue per User",
+      "formula": "RPU = revenue/users",
+      "fields": "Use a clearly defined active or paying user population.",
+      "implemented": false
+    },
+    {
+      "name": "Break Even",
+      "formula": "Break-even units = fixed costs/(price−variable cost per unit)",
+      "fields": "Contribution margin per unit must be positive.",
+      "implemented": false
+    },
+    {
+      "name": "ROAS",
+      "formula": "ROAS = attributed revenue/ad spend",
+      "fields": "Define attribution window and revenue consistently.",
+      "implemented": false
+    },
+    {
+      "name": "Cost per Acquisition",
+      "formula": "CPA = acquisition cost/number of acquisitions",
+      "fields": "Use the same campaign and attribution window.",
+      "implemented": false
+    },
+    {
+      "name": "Markdown Table",
+      "formula": "Method: header row + separator row + aligned data rows",
+      "fields": "Enter columns and rows; the tool formats them into Markdown table syntax.",
+      "implemented": false
+    },
+    {
+      "name": "Markdown Link",
+      "formula": "[label](URL)",
+      "fields": "Enter link text and a valid URL.",
+      "implemented": false
+    },
+    {
+      "name": "Regex Tester",
+      "formula": "Method: pattern matching with a regular expression",
+      "fields": "Enter pattern, flags and test text. The tool compiles the pattern and reports matches or syntax errors.",
+      "implemented": false
+    },
+    {
+      "name": "Regex Escape",
+      "formula": "Method: escape regex metacharacters",
+      "fields": "Enter literal text; special regex characters are prefixed so they are treated literally.",
+      "implemented": false
+    },
+    {
+      "name": "JSON Formatter",
+      "formula": "Method: JSON.parse → JSON.stringify(value, null, 2)",
+      "fields": "Paste valid JSON. The tool parses it and re-serializes it with indentation.",
+      "implemented": false
+    },
+    {
+      "name": "JSON Minifier",
+      "formula": "Method: JSON.parse → JSON.stringify(value)",
+      "fields": "Paste valid JSON to validate and remove unnecessary whitespace.",
+      "implemented": false
+    },
+    {
+      "name": "XML Formatter",
+      "formula": "Method: parse XML → serialize with indentation",
+      "fields": "Paste well-formed XML. Formatting does not repair invalid XML.",
+      "implemented": false
+    },
+    {
+      "name": "Text Diff",
+      "formula": "Method: compare lines/tokens and report insertions, deletions and changes",
+      "fields": "Enter the two texts and inspect the changed regions.",
+      "implemented": false
+    },
+    {
+      "name": "Character Frequency",
+      "formula": "frequency(c) = count of character c",
+      "fields": "Enter text; count occurrences for each character.",
+      "implemented": false
+    },
+    {
+      "name": "Word Count",
+      "formula": "count = number of whitespace-delimited tokens",
+      "fields": "Paste text and count words using the tool's tokenization rule.",
+      "implemented": false
+    },
+    {
+      "name": "Line Count",
+      "formula": "count = number of line breaks + 1 for non-empty text",
+      "fields": "Paste text; empty input returns zero.",
+      "implemented": false
+    },
+    {
+      "name": "UTF-8 Byte Count",
+      "formula": "bytes = UTF-8 encoded length",
+      "fields": "Enter text; multi-byte Unicode characters can occupy more than one byte.",
+      "implemented": false
+    },
+    {
+      "name": "URL Encoder",
+      "formula": "Method: encodeURIComponent(text)",
+      "fields": "Enter text to make it safe for use as a URL component.",
+      "implemented": false
+    },
+    {
+      "name": "URL Decoder",
+      "formula": "Method: decodeURIComponent(text)",
+      "fields": "Paste an encoded URL component and decode percent escapes.",
+      "implemented": false
+    },
+    {
+      "name": "Base64 Encoder",
+      "formula": "Method: binary/text → Base64 representation",
+      "fields": "Enter text; the tool encodes its byte representation.",
+      "implemented": false
+    },
+    {
+      "name": "Base64 Decoder",
+      "formula": "Method: Base64 representation → bytes/text",
+      "fields": "Paste valid Base64 and decode it.",
+      "implemented": false
+    },
+    {
+      "name": "Unix Timestamp",
+      "formula": "Unix time = seconds since 1970-01-01T00:00:00Z",
+      "fields": "Enter a date/time and convert using UTC.",
+      "implemented": false
+    },
+    {
+      "name": "Cron Expression",
+      "formula": "Method: minute hour day-of-month month day-of-week",
+      "fields": "Enter a five-field cron expression and check each field against its schedule position.",
+      "implemented": false
+    },
+    {
+      "name": "Systemd Timer",
+      "formula": "Method: OnCalendar / OnBootSec / OnUnitActiveSec scheduling rules",
+      "fields": "Enter the desired systemd timer directive and validate its intended schedule.",
+      "implemented": false
+    },
+    {
+      "name": "chmod Calculator",
+      "formula": "Permission value = user + group + other; r=4,w=2,x=1",
+      "fields": "Add permission bits for each owner class, e.g. 7 = rwx.",
+      "implemented": false
+    },
+    {
+      "name": "umask Calculator",
+      "formula": "effective permissions = requested permissions masked by umask",
+      "fields": "Enter requested mode and umask; subtract/clear the masked permission bits.",
+      "implemented": false
+    },
+    {
+      "name": "chown Helper",
+      "formula": "Method: owner:group file",
+      "fields": "Enter the target owner, group and path; apply the command only where you have authorization.",
+      "implemented": false
+    },
+    {
+      "name": "SQL Row Count",
+      "formula": "SELECT COUNT(*) FROM table;",
+      "fields": "Choose the table and count rows, optionally adding a WHERE clause for a subset.",
+      "implemented": false
+    },
+    {
+      "name": "SQL Distinct Count",
+      "formula": "SELECT COUNT(DISTINCT column) FROM table;",
+      "fields": "Choose the column whose unique non-duplicate values you want to count.",
+      "implemented": false
+    },
+    {
+      "name": "SQL Null Count",
+      "formula": "COUNT(*) − COUNT(column)",
+      "fields": "Count all rows and subtract rows where the selected column is non-NULL.",
+      "implemented": false
+    },
+    {
+      "name": "SQL Duplicate Check",
+      "formula": "GROUP BY key HAVING COUNT(*) > 1",
+      "fields": "Choose the columns that define a duplicate and group by them.",
+      "implemented": false
+    },
+    {
+      "name": "SQL Date Difference",
+      "formula": "Method: database-specific date difference function",
+      "fields": "Specify database engine because DATE_DIFF/DATEDIFF syntax differs between PostgreSQL, MySQL, SQL Server and others.",
+      "implemented": false
+    },
+    {
+      "name": "Pandas GroupBy Helper",
+      "formula": "df.groupby(keys)[column].agg(function)",
+      "fields": "Choose grouping columns and an aggregation such as sum, mean or count.",
+      "implemented": false
+    },
+    {
+      "name": "Pandas Merge Notes",
+      "formula": "df.merge(right, on=keys, how='left')",
+      "fields": "Define join keys and choose the correct join type before merging.",
+      "implemented": false
+    },
+    {
+      "name": "Pandas Missing Values",
+      "formula": "missing rate = missing cells/total cells × 100%",
+      "fields": "Inspect isna().sum() and decide whether to remove, impute or preserve missingness.",
+      "implemented": false
+    },
+    {
+      "name": "One Hot Encoding",
+      "formula": "k categories → k binary indicator columns (or k−1 with drop-first)",
+      "fields": "Fit the encoder on training data and apply the same learned categories to validation/test data.",
+      "implemented": false
+    },
+    {
+      "name": "Feature Count",
+      "formula": "features = number of predictor columns",
+      "fields": "Exclude the target and non-feature identifiers according to the modeling design.",
+      "implemented": false
+    },
+    {
+      "name": "Rows per Feature",
+      "formula": "ratio = rows/features",
+      "fields": "Use the training-row count and predictor-feature count.",
+      "implemented": false
+    },
+    {
+      "name": "Missing Value Rate",
+      "formula": "missing rate = missing values/total cells × 100%",
+      "fields": "Count missing cells across the chosen data scope.",
+      "implemented": false
+    },
+    {
+      "name": "Duplicate Rate",
+      "formula": "duplicate rate = duplicate rows/total rows × 100%",
+      "fields": "Define whether the first occurrence is treated as the retained record.",
+      "implemented": false
+    },
+    {
+      "name": "Unique Rate",
+      "formula": "unique rate = unique values/rows × 100%",
+      "fields": "Use this to describe cardinality relative to row count.",
+      "implemented": false
+    },
+    {
+      "name": "Entropy",
+      "formula": "H(X) = −Σ p(x)log2 p(x)",
+      "fields": "Calculate category probabilities from observed frequencies.",
+      "implemented": false
+    },
+    {
+      "name": "Information Gain",
+      "formula": "IG = H(parent) − Σ(weighted child entropy)",
+      "fields": "Compare parent impurity with the weighted impurity after the split.",
+      "implemented": false
+    },
+    {
+      "name": "Gini Impurity",
+      "formula": "Gini = 1 − Σpᵢ²",
+      "fields": "Calculate class proportions at a node.",
+      "implemented": false
+    },
+    {
+      "name": "Cross Validation",
+      "formula": "Method: split data into k folds; train on k−1 and validate on the remaining fold",
+      "fields": "Rotate the validation fold and average the evaluation metric.",
+      "implemented": false
+    },
+    {
+      "name": "K Fold Split",
+      "formula": "Method: partition observations into k approximately equal folds",
+      "fields": "Choose k, keep folds disjoint, and use each fold once as validation.",
+      "implemented": false
+    },
+    {
+      "name": "Train Test Split",
+      "formula": "Method: partition dataset into training and holdout sets",
+      "fields": "Split before model fitting and keep the test set isolated until final evaluation.",
+      "implemented": false
+    },
+    {
+      "name": "SMOTE Planning",
+      "formula": "Synthetic sample = xi + λ(xNN−xi), 0≤λ≤1",
+      "fields": "Apply SMOTE only to the training portion after splitting; never synthesize validation/test observations.",
+      "implemented": false
+    },
+    {
+      "name": "Moving Average",
+      "formula": "MA = sum of last k observations/k",
+      "fields": "Choose the window length k and average the observations in each window.",
+      "implemented": false
+    },
+    {
+      "name": "Exponential Smoothing",
+      "formula": "St = αXt + (1−α)St−1",
+      "fields": "Choose α between 0 and 1 and define the initial smoothed value.",
+      "implemented": false
+    },
+    {
+      "name": "Sample Size",
+      "formula": "n ≈ z²p(1−p)/E² for a large-population proportion estimate",
+      "fields": "Choose confidence level z, expected proportion p and margin of error E; finite-population correction may be required.",
+      "implemented": false
+    },
+    {
+      "name": "Margin of Error",
+      "formula": "MOE = critical value × standard error",
+      "fields": "Choose the confidence level and the correct standard error for the statistic.",
+      "implemented": false
+    },
+    {
+      "name": "Confidence Interval",
+      "formula": "estimate ± critical value × standard error",
+      "fields": "Use the distribution and degrees of freedom appropriate to the estimator.",
+      "implemented": false
+    },
+    {
+      "name": "Percentage Difference",
+      "formula": "|A−B|/[(A+B)/2] × 100%",
+      "fields": "Use when neither value is designated as the reference/baseline.",
+      "implemented": false
+    },
+    {
+      "name": "Measurement Uncertainty",
+      "formula": "Combined standard uncertainty = √(u1²+u2²+…) for independent components",
+      "fields": "Combine independent standard uncertainties by root-sum-square; correlated components require covariance terms.",
+      "implemented": false
+    },
+    {
+      "name": "Significant Figures",
+      "formula": "Method: retain the requested number of meaningful digits using the appropriate rounding rule",
+      "fields": "Enter a value and desired significant-figure count.",
+      "implemented": false
+    },
+    {
+      "name": "Rounding Helper",
+      "formula": "Method: round to the selected decimal place or significant figures",
+      "fields": "Choose the rounding precision and verify units before reporting.",
+      "implemented": false
+    },
+    {
+      "name": "Pythagorean Theorem",
+      "formula": "c = √(a²+b²)",
+      "fields": "Enter the two perpendicular sides of a right triangle.",
+      "implemented": false
+    },
+    {
+      "name": "Trigonometry Sine",
+      "formula": "sin θ = opposite/hypotenuse",
+      "fields": "Enter the known sides or angle according to the selected mode.",
+      "implemented": false
+    },
+    {
+      "name": "Trigonometry Cosine",
+      "formula": "cos θ = adjacent/hypotenuse",
+      "fields": "Enter the known sides or angle according to the selected mode.",
+      "implemented": false
+    },
+    {
+      "name": "Trigonometry Tangent",
+      "formula": "tan θ = opposite/adjacent",
+      "fields": "Use the two perpendicular side lengths or solve for the angle.",
+      "implemented": false
+    },
+    {
+      "name": "Vector Magnitude",
+      "formula": "|v| = √(vx²+vy²+vz²)",
+      "fields": "Enter vector components.",
+      "implemented": false
+    },
+    {
+      "name": "Vector Dot Product",
+      "formula": "a·b = Σai bi",
+      "fields": "Multiply corresponding components and sum.",
+      "implemented": false
+    },
+    {
+      "name": "Vector Cross Product",
+      "formula": "a×b = determinant of component matrix",
+      "fields": "Enter two 3D vectors; the result is perpendicular to both.",
+      "implemented": false
+    },
+    {
+      "name": "Polar Cartesian",
+      "formula": "x = r cosθ; y = r sinθ",
+      "fields": "Enter radius and angle.",
+      "implemented": false
+    },
+    {
+      "name": "Cartesian Polar",
+      "formula": "r = √(x²+y²); θ = atan2(y,x)",
+      "fields": "Enter x and y coordinates.",
+      "implemented": false
+    },
+    {
+      "name": "Quadratic Equation",
+      "formula": "x = (−b ± √(b²−4ac))/(2a)",
+      "fields": "Enter coefficients a, b and c with a ≠ 0.",
+      "implemented": false
+    },
+    {
+      "name": "Exponential Growth",
+      "formula": "A(t) = A0e^(kt)",
+      "fields": "Enter initial value and growth constant; for discrete compounding use the appropriate discrete model.",
+      "implemented": false
+    },
+    {
+      "name": "Natural Log",
+      "formula": "ln(x) = loge(x)",
+      "fields": "Enter a positive x value.",
+      "implemented": false
+    },
+    {
+      "name": "Logarithm",
+      "formula": "log_b(x) = ln(x)/ln(b)",
+      "fields": "Enter positive x and a positive base other than 1.",
+      "implemented": false
+    }
+  ]
+}

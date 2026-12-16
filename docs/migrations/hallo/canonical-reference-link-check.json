@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.figma.com/",
+    "result": "000 https://www.figma.com/",
+    "error": "curl: (56) CONNECT tunnel failed, response 403\n",
+    "exit": 56
+  },
+  {
+    "url": "https://www.kaggle.com/",
+    "result": "200 https://www.kaggle.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "url": "https://colab.research.google.com/",
+    "result": "200 https://colab.research.google.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi",
+    "result": "206 https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "url": "https://www.databasestar.com/",
+    "result": "206 https://www.databasestar.com/",
+    "error": "",
+    "exit": 0
+  },
+  {
+    "url": "https://www.faa.gov/",
+    "result": "200 https://www.faa.gov/",
+    "error": "",
+    "exit": 0
+  }
+]
