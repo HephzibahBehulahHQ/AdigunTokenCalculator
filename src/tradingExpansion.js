@@ -3,7 +3,7 @@ import {field, requireField} from "./calculator-fields.js";
 export const tradingExpansion = {
   "cagr-return": {
     category: "Trading",
-    title: "Compound annual growth|Jährliche Wachstumsrate|Ìdàgbàsókè ọdọọdún|Compound yearly growth",
+    title: "Period return and compound growth|Periodenrendite und zusammengesetztes Wachstum|Return àkókò kan àti compound growth|Period return and compound growth",
     description: "Annualize a change in value over a chosen period without cash flows.|Wertänderung ohne Zahlungsströme auf ein Jahr umrechnen.|Ṣírò ìyípadà iye lọ́dún láìka owó tó wọlé.|Find yearly growth without deposits or withdrawals.",
     fields: [
       field("growthStart", "Starting value|Anfangswert|Iye ìbẹ̀rẹ̀|Starting value", 0.000001, 1000000000000, false),

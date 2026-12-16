@@ -196,7 +196,7 @@ export const practicalTools = {
     ], (distance, elapsed, finish) => [elapsed / distance, distance / elapsed * 60, elapsed / distance * finish]),
 
   "print-resolution": tool("Conversion",
-    "Image print resolution|Bildauflösung für den Druck|Ìpinnu àwòrán títẹ̀|Image print resolution",
+    "Image aspect ratio and print resolution|Bildseitenverhältnis und Druckauflösung|Ìpín image àti print resolution|Image aspect ratio and print resolution",
     "Find pixels per inch on each axis and the largest uncropped print size at your chosen density.|Pixel pro Zoll je Achse und die maximale unbeschnittene Druckgröße bei gewählter Dichte berechnen.|Ṣírò píkísẹ́lì fún ínṣì ní apá méjèèjì àti ìwọ̀n títẹ̀ tó pọ̀ jù láìgé àwòrán.|Find pixels per inch for width and height, plus the biggest print at the density you choose without cropping.",
     [
       whole("imageWidthPx","Image width (px)|Bildbreite (px)|Ìbú àwòrán (px)|Image width (px)"),
@@ -244,7 +244,7 @@ export const practicalTools = {
     }),
 
   "ramp-geometry": tool("Home & Construction",
-    "Ramp geometry|Rampengeometrie|Ìwọ̀n ọ̀nà òkè|Ramp geometry",
+    "Ramp geometry and right triangles|Rampengeometrie und rechtwinklige Dreiecke|Geometry ramp àti triangle right-angle|Ramp geometry and right triangles",
     "Calculate incline and ramp length from a rise and horizontal run.|Steigung und Rampenlänge aus Höhe und horizontaler Strecke berechnen.|Ṣírò ìtẹ̀sí àti gígùn ọ̀nà òkè láti inú gíga àti jíjìn lórí ilẹ̀.|Work out the slope and ramp length from the rise and the flat distance.",
     [
       number("rampRiseCm","Vertical rise (cm)|Höhenunterschied (cm)|Ìgòkè (cm)|Vertical rise (cm)"),
@@ -510,7 +510,7 @@ export const practicalTools = {
     }),
 
   "ai-dataset-split": tool("Token & AI",
-    "AI dataset split sizes|Größen der KI-Datensatzaufteilung|Ìpín àkójọpọ̀ dátà AI|AI dataset split sizes",
+    "Dataset splits and standardisation|Datensatzaufteilung und Standardisierung|Pípín dataset àti standardisation|Dataset splits and standardisation",
     "Allocate whole records to training, validation and test sets. Training gets the remaining share after the two holdouts.|Ganze Datensätze auf Training, Validierung und Test verteilen. Training erhält den Rest nach den beiden zurückgehaltenen Teilen.|Pín àkọsílẹ̀ odidi sí ìdánilẹ́kọ̀ọ́, àyẹ̀wò àti ìdánwò. Ìdánilẹ́kọ̀ọ́ gba ìpín tó kù.|Share whole records between training, validation and test sets. Training gets the share wey remain.",
     [
       whole("datasetRecordCount","Total records|Datensätze insgesamt|Àpapọ̀ àkọsílẹ̀|Total records"),
@@ -843,7 +843,7 @@ export const practicalTools = {
     }),
 
   "loaded-voltage-divider": tool("Electronics & Automation",
-    "Loaded voltage divider|Belasteter Spannungsteiler|Olùpín foliteji pẹ̀lú ẹrù|Loaded voltage divider",
+    "Voltage divider and input pull-down|Spannungsteiler und Eingangs-Pull-down|Voltage divider àti input pull-down|Voltage divider and input pull-down",
     "Compare the divider output before and after you connect a resistive load across the lower resistor.|Teilerausgang ohne Last und mit einem Lastwiderstand parallel zum unteren Widerstand vergleichen.|Fi foliteji olùpín wé ṣáájú àti lẹ́yìn fífi ẹrù so mọ́ resístọ̀ ìsàlẹ̀.|Compare output before and after you put a resistive load across the bottom resistor.",
     [
       positive("dividerInputVoltage","DC input (V)|Gleichspannung am Eingang (V)|Foliteji ìwọlé DC (V)|DC input (V)"),

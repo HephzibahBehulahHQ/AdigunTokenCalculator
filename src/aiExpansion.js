@@ -233,7 +233,7 @@ export const aiExpansion = {
 
   "ai-dataset-dedup-yield": {
     category: "Token & AI",
-    title: "Dataset deduplication yield|Verbleib nach Deduplizierung|Iye dátà lẹ́yìn yíyọ àdàkọ|Dataset deduplication yield",
+    title: "Dataset quality rates and deduplication|Datenqualitätsraten und Deduplizierung|Rate didara dataset àti deduplication|Dataset quality rates and deduplication",
     description: "Estimate records and storage after removing duplicate and rejected records as disjoint counts.|Datensätze und Speicher nach Abzug disjunkter Duplikat- und Ausschlussmengen schätzen.|Ṣírò àkọsílẹ̀ àti ibi ìpamọ́ lẹ́yìn yíyọ àdàkọ àti ohun tí a kọ̀.|Estimate records and storage after removing separate duplicate and rejected counts.",
     fields: [
       field("dedupSourceRecords", "Source records|Quelldatensätze|Àkọsílẹ̀ orísun|Source records", 1, 1000000000000, true),
