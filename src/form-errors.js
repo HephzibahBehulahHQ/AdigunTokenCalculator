@@ -1,3 +1,4 @@
+import {TEMPERATURE_MODELS} from './temperature-model.js';
 import {days,gradeBreakdown,demographics} from "./calculators.js";
 import {normalizeHexColor} from "./colors.js";
 
@@ -84,7 +85,7 @@ export function errorFields(tool,error,data={}){
   }
   return [];
  }
- if(tool==="temp"&&code==="absolute"&&["c","f"].includes(data.direction)&&has(data,"value"))return !numeric(data.value)||Number(data.value)<(data.direction==="c"?-273.15:-459.67)?["value"]:[];
+ if(tool==="temp"&&code==="absolute"&&Object.hasOwn(TEMPERATURE_MODELS,data.direction)&&has(data,"value"))return !numeric(data.value)||Number(data.value)<TEMPERATURE_MODELS[data.direction].min?["value"]:[];
  if(tool==="qibla"&&code==="coordinates")return ["lat","lon"].filter(key=>has(data,key)&&(!numeric(data[key])||Math.abs(Number(data[key]))>(key==="lat"?90:180)));
  if(tool==="morse"&&code==="morse"&&["text","morse"].includes(data.direction))return ["text"];
  if(tool==="roman"&&code==="number"&&["toRoman","fromRoman"].includes(data.mode))return ["value"];

@@ -73,7 +73,7 @@ export const practicalExamples = [
   ["vfd-synchronous-speed",{"motorSupplyFrequency":50,"motorPoleCount":4,"measuredRotorRpm":1440},[1500,4]],
   ["ac-power-triangle",{"acLineVoltage":100,"acLineCurrent":10,"acPowerFactorPct":80},[1000,800,600]],
   ["digital-sampling-rate",{"waveSampleRate":48000,"waveFrequency":1000},[48,24000]],
-  ["adc-code-step",{"adcTopVoltage":4.096,"adcBits":12,"adcInputVoltage":2.048},[1,2048]],
+  ["adc-code-step",{"adcTopVoltage":4.096,"adcBits":12,"adcInputVoltage":2.048},[1,2048,1.0002442002442002]],
   ["uart-frame-transmission",{"uartBaud":9600,"uartFrameBits":10,"uartFrameCount":96},[960,100]],
   ["thermal-resistance-rise",{"thermalPowerLoss":2,"thermalPathResistance":12,"ambientTemperatureC":25},[24,49]],
   ["hydraulic-cylinder-force",{"cylinderPressureBar":100,"cylinderBoreMm":40,"cylinderRodMm":20},[12.566370614359172,9.42477796076938]],

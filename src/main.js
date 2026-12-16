@@ -1,3 +1,5 @@
+import {TEMPERATURE_MODELS,TEMPERATURE_DIRECTIONS} from './temperature-model.js';
+import {TEMPERATURE_COPY,mountTemperatureControls} from './temperature-controls.js';
 import {mountPassiveNetwork} from './passive-network-ui.js';
 import {UNIT_GROUPS} from './unit-definitions.js';
 import {UNIT_COPY,mountUnitControls} from './unit-controls.js';
@@ -55,7 +57,7 @@ const schema={
  token:[["text","textarea"],["encoding","select",encodings]],
  math:[["a","number"],["b","number"],["op","select",[["add","Add"],["subtract","Subtract"],["multiply","Multiply"],["divide","Divide"],["power","Power"],["percentOf","p% of x"],["modulo","Remainder"],["sqrt","Square root"],["sin","Sine (degrees)"],["cos","Cosine (degrees)"],["tan","Tangent (degrees)"],["log","Base-10 logarithm"],["ln","Natural logarithm"],["factorial","Factorial"]]]],
  text:[["text","textarea"]],
- temp:[["value","number"],["direction","select",[["c","Celsius to Fahrenheit"],["f","Fahrenheit to Celsius"]]]],
+ temp:[["value","number"],["direction","select",TEMPERATURE_DIRECTIONS.map(direction=>[direction,TEMPERATURE_COPY.en.options[direction]])]],
  age:[["birth","date"]],
  bmi:[["unit","select",[["metric","Metric (kg, m)"],["imperial","Imperial (lb, in)"]]],["weight","number"],["height","number"]],
  percent:[["mode","select",[["of","X percent of Y"],["as","X as percent of Y"],["change","Percentage change"]]],["a","number"],["b","number"]],
@@ -155,7 +157,7 @@ async function execute(k,d,isCurrent){
  }
  case"math":{const v=c.engineering(d.a,d.b,d.op);rows=[["Result",fmt(v,8)]];note=(N.math||"")+(d.op==="percentOf"?" "+resultText(lang,"engineeringPercentNotice"):"");break;}
  case"text":{if(!d.text)throw Error("empty");const r=c.stats(d.text);rows=[["Words",r.words],["Characters (Unicode code points)",r.chars],["Characters excluding whitespace",r.noSpace],["Sentences (estimate)",r.sentences],["Paragraphs",r.paragraphs],["Reading time at 200 wpm",fmt(r.words/200)+" min"]];note=T.textAssumption||"Sentence and reading-time counts are estimates; reading speed is 200 words per minute.";break;}
- case"temp":rows=[["Result",fmt(c.temperature(d.value,d.direction),4)+(d.direction==="c"?" °F":" °C")]];break;
+ case"temp":rows=[["Result",fmt(c.temperature(d.value,d.direction),4,true)+(" "+TEMPERATURE_MODELS[d.direction].to)]];break;
  case"age":{const today=new Date(),r=c.age(d.birth,today),reference=[String(today.getFullYear()).padStart(4,"0"),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");rows=[["Years",r.years],["Months",r.months],["Days",r.days],["AgeReferenceDate",reference]];note=resultText(lang,"ageReferenceNotice");break;}
  case"bmi":rows=[["BMI",fmt(c.bmi(d.weight,d.height,d.unit))]];note=N.bmi;break;
  case"percent":rows=[["Result",fmt(c.percent(d.mode,d.a,d.b))+(d.mode==="of"?"":"%")]];note=d.mode==="of"?resultText(lang,"engineeringPercentNotice"):d.mode==="as"?resultText(lang,"percentageRatioNotice"):(T.percentageAssumption||"Percentage change is signed: increases are positive and decreases are negative.");break;
@@ -300,6 +302,7 @@ function renderTool(){
  }
  if(k==="bmi"){const refresh=()=>{const imp=inputs.unit.value==="imperial";inputs.weight.closest(".field").querySelector(".field-label").textContent=imp?tr().fields.weightImperial:tr().fields.weight;inputs.height.closest(".field").querySelector(".field-label").textContent=imp?tr().fields.heightImperial:tr().fields.height;};inputs.unit.addEventListener("change",refresh);refresh();}
  if(k==="units")mountUnitControls(form,inputs,lang);
+ if(k==="temp")mountTemperatureControls(form,inputs,lang);
  if(k==="fuel"){const refresh=()=>{const imperial=inputs.mode.value==="imperial";inputs.mpgType.closest(".field").hidden=!imperial;inputs.mpgType.disabled=!imperial;inputs.distance.closest(".field").querySelector(".field-label").textContent=imperial?(tr().fields.distanceMiles||"Distance (miles)"):(tr().fields.distance||"Distance (km)");inputs.efficiency.closest(".field").querySelector(".field-label").textContent=imperial?(tr().fields.mpg||"Fuel economy (mpg)"):(tr().fields.efficiency||"Fuel use (L/100 km)");inputs.price.closest(".field").querySelector(".field-label").textContent=imperial?(tr().fields.priceGallon||"Price per gallon"):(tr().fields.price||"Price per litre");};inputs.mode.addEventListener("change",refresh);refresh();}
  if(k==="qibla"){const geo=el("div","actions");addAction(geo,tr().useLocation||"Use my location",()=>{if(!navigator.geolocation){errorResult(Error("geo"));return;}const request=++calculationRequest,isCurrent=()=>request===calculationRequest&&form.isConnected;navigator.geolocation.getCurrentPosition(p=>{if(!isCurrent())return;inputs.lat.value=p.coords.latitude.toFixed(6);inputs.lon.value=p.coords.longitude.toFixed(6);clearFormError(form);},()=>{if(isCurrent())errorResult(Error("geo"));});});form.append(geo);}
  if(k==="dates"){const refresh=()=>{const annual=inputs.mode.value==="annual";inputs.start.closest(".field").hidden=annual;inputs.start.required=!annual;inputs.start.disabled=annual;};inputs.mode.addEventListener("change",refresh);refresh();}

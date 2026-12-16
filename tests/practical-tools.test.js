@@ -78,7 +78,7 @@ test("rejects invalid domains and handles real boundary conditions", () => {
 test("new track tools handle exact thresholds and reject inconsistent totals", () => {
   const run=(key, data)=>calculatePracticalTool(key,data).map(([,value])=>value);
   assert.throws(()=>run("rc-charge-time",{rcResistor:10,rcCapacitor:100,rcTarget:100}),{field:"rcTarget"});
-  assert.deepEqual(run("adc-code-step",{adcTopVoltage:4.096,adcBits:12,adcInputVoltage:4.096}),[1,4095]);
+  assert.deepEqual(run("adc-code-step",{adcTopVoltage:4.096,adcBits:12,adcInputVoltage:4.096}),[1,4095,1.0002442002442002]);
   assert.throws(()=>run("target-margin-price",{marginProductCost:40,marginTargetPct:70,marginSaleFeePct:30}),{field:"marginSaleFeePct"});
   assert.deepEqual(run("trade-bond-price",{bondFaceValue:1000,bondAnnualCouponRate:5,bondRequiredYield:0,bondRemainingYears:3}),[50,1150]);
   assert.deepEqual(run("ai-retrieval-window-count",{documentTotalTokens:48,windowChunkCapacity:64,windowOverlapTokens:16}),[1,48,48]);
