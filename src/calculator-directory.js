@@ -1,3 +1,4 @@
+import {ELECTRICAL_INVERSE_ROUTES,ELECTRICAL_INVERSE_MODELS} from './electrical-inverse-models.js';
 const languages = ["en", "de", "yo", "pcm"];
 const textFor = (values, language) => values.split("|")[Math.max(0, languages.indexOf(language))];
 
@@ -143,7 +144,8 @@ export function normalizeDirectorySearch(value){
 export function calculatorSearchIndex({key,title,description,alternates,fields}){
   const place=directoryLocation(key);
   const titles=normalizeDirectorySearch([title,...alternates].join(" "));
-  const keywords=normalizeDirectorySearch([key,aliases[key]||"",...fields].join(" "));
+  const inverseTerms=(Object.hasOwn(ELECTRICAL_INVERSE_ROUTES,key)?ELECTRICAL_INVERSE_ROUTES[key]:[]).flatMap(id=>[id,ELECTRICAL_INVERSE_MODELS[id].title,...ELECTRICAL_INVERSE_MODELS[id].fields.map(field=>field.label)]);
+  const keywords=normalizeDirectorySearch([key,aliases[key]||"",...fields,...inverseTerms].join(" "));
   const details=normalizeDirectorySearch([description,place.track.label,place.group.label].join(" "));
   return {title:normalizeDirectorySearch(title),titles:titles.split(" "),keywords:keywords.split(" "),details:details.split(" ")};
 }

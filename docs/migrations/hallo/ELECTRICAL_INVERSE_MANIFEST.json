@@ -1,0 +1,85 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "sourcePath": "cross-domain/legacy-source/mega-tools.js",
+  "scope": "Thirteen typed modes in eight existing workbenches; no duplicate cards. See model/UI scope for physical magnitude and numeric limits.",
+  "records": [
+    {
+      "sourceName": "Transformer Ratio",
+      "nativeToolId": "transformer-turns",
+      "modelId": "transformer-secondary-turns",
+      "outputKey": "secondaryTurns"
+    },
+    {
+      "sourceName": "Transformer Current",
+      "nativeToolId": "transformer-turns",
+      "modelId": "transformer-secondary-current",
+      "outputKey": "secondaryCurrent"
+    },
+    {
+      "sourceName": "Three-Phase Current",
+      "nativeToolId": "fundamentals-three-phase-power",
+      "modelId": "three-phase-line-current",
+      "outputKey": "lineCurrent"
+    },
+    {
+      "sourceName": "Motor Input Power",
+      "nativeToolId": "fundamentals-mechanical-efficiency",
+      "modelId": "motor-input-power",
+      "outputKey": "inputPower"
+    },
+    {
+      "sourceName": "Motor Output Power",
+      "nativeToolId": "fundamentals-mechanical-efficiency",
+      "modelId": "motor-output-power",
+      "outputKey": "outputPower"
+    },
+    {
+      "sourceName": "Electrical Work",
+      "nativeToolId": "fundamentals-energy-cost",
+      "modelId": "electrical-work",
+      "outputKey": "energyJoules"
+    },
+    {
+      "sourceName": "Electrical Power",
+      "nativeToolId": "fundamentals-energy-cost",
+      "modelId": "electrical-power",
+      "outputKey": "powerWatts"
+    },
+    {
+      "sourceName": "Battery Capacity",
+      "nativeToolId": "engineering-plus-electric-charge",
+      "modelId": "battery-capacity",
+      "outputKey": "capacityAh"
+    },
+    {
+      "sourceName": "Battery C-Rate",
+      "nativeToolId": "engineering-plus-current-runtime",
+      "modelId": "battery-c-rate",
+      "outputKey": "cRate"
+    },
+    {
+      "sourceName": "Battery Charge Time",
+      "nativeToolId": "engineering-plus-current-runtime",
+      "modelId": "battery-charge-time",
+      "outputKey": "durationHours"
+    },
+    {
+      "sourceName": "Fluid Velocity",
+      "nativeToolId": "hydraulics-pipe-flow",
+      "modelId": "fluid-velocity",
+      "outputKey": "speedMS"
+    },
+    {
+      "sourceName": "Flow Rate",
+      "nativeToolId": "hydraulics-pipe-flow",
+      "modelId": "flow-rate",
+      "outputKey": "flowM3S"
+    },
+    {
+      "sourceName": "Reactive Power",
+      "nativeToolId": "ac-power-triangle",
+      "modelId": "reactive-power",
+      "outputKey": "reactivePower"
+    }
+  ]
+}
