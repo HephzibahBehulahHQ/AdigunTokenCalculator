@@ -1,3 +1,4 @@
+import {mountFrequencyPeriod} from "./frequency-period.js";
 import {canonicalCalculatorKey} from "./calculator-aliases.js";
 import {I} from "./i18n.js";
 import "./copy.js";
@@ -305,6 +306,7 @@ function renderTool(){
  const edited=e=>{calculationRequest++;clearFormError(form,e.target.name);setBusy(false);if(k==="json")cancelJsonWork();};form.addEventListener("input",edited);form.addEventListener("change",edited);
  form.addEventListener("submit",async e=>{e.preventDefault();if(k==="bac"&&form.dataset.bacApproved!=="true")return;clearFormError(form);if(!form.reportValidity())return;const request=++calculationRequest,isCurrent=()=>request===calculationRequest&&form.isConnected;const data=Object.fromEntries(new FormData(form));panel.querySelector(".result")?.remove();setBusy(true);try{await execute(k,data,isCurrent);}catch(err){if(err.name!=="AbortError"&&isCurrent())errorResult(err,{form,tool:k,data});}finally{if(isCurrent())setBusy(false);}});
  form.addEventListener("reset",e=>{e.preventDefault();if(k==="math")memoryValue=0;renderTool();if(!panel.querySelector("dialog[open]"))panel.querySelector('button[type="reset"]')?.focus();});
+ if(k==="engineering-plus-frequency-period")mountFrequencyPeriod(form,inputs.frequency_period_f,lang);
  panel.append(form);
  if(k==="token"){
   const placeholder=el("div","token-placeholder");
