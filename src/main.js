@@ -1,3 +1,4 @@
+import {mountPassiveNetwork} from './passive-network-ui.js';
 import {UNIT_GROUPS} from './unit-definitions.js';
 import {UNIT_COPY,mountUnitControls} from './unit-controls.js';
 import {mountDCCircuit} from "./dc-circuit-ui.js";
@@ -317,6 +318,7 @@ function renderTool(){
  if(k==="engineering-plus-frequency-period")mountFrequencyPeriod(form,inputs.frequency_period_f,lang);
  panel.append(form);
  mountDCCircuit(panel,{language:lang,tool:k,form,inputs});
+ mountPassiveNetwork(panel,{language:lang,tool:k,form,inputs});
  if(k==="digital-sampling-rate")disposeSignal=mountSignalWorkbench(panel,{language:lang,form,inputs});
  if(k==="token"){
   const placeholder=el("div","token-placeholder");

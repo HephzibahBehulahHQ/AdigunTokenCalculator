@@ -4,7 +4,7 @@ export const electronicsExpansion = {
   "ohms-law-series": {
     category: "Electronics & Automation",
     title: "Series circuit current|Strom im Reihenschaltkreis|Ìṣàn iná ní tẹ̀léra|Series circuit current",
-    description: "Calculate current and voltage drops across two series resistors.|Strom und Spannungsabfälle an zwei Reihenwiderständen berechnen.|Ṣírò ìṣàn àti ìdínkù foliteji fún resístọ̀ méjì ní tẹ̀léra.|Work out current and voltage drop for two series resistors.",
+    description: "Calculate current and voltage drops across two series resistors. Also combine resistor, capacitor and uncoupled inductor networks in the R/C/L workbench.|Strom und Spannungsabfälle an zwei Reihenwiderständen berechnen. Im R/C/L-Werkzeug auch Widerstands-, Kondensator- und ungekoppelte Induktivitätsnetzwerke kombinieren.|Ṣírò ìṣàn àti ìdínkù foliteji fún resístọ̀ méjì ní tẹ̀léra. Tún ṣírò nẹ́tíwọ́ọ̀kì resístọ̀, kapasítọ̀ àti inductor tí kò ní coupling nínú irinṣẹ́ R/C/L.|Work out current and voltage drop for two series resistors. You fit also combine resistor, capacitor and uncoupled inductor networks for the R/C/L workbench.",
     fields: [
       field("seriesSupply", "Supply (V)|Versorgung (V)|Ìpèsè (V)|Supply (V)", 0.000001, 1000000000000, false),
       field("seriesFirst", "First resistor (Ω)|Erster Widerstand (Ω)|Resístọ̀ àkọ́kọ́ (Ω)|First resistor (Ω)", 0.000001, 1000000000000, false),
