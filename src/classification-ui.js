@@ -1,0 +1,30 @@
+import {COUNT_FIELDS,classificationMetrics,f1FromRates}from'./classification-model.js';
+import{classificationCopy}from'./classification-copy.js';
+import{formatNumber}from'./format.js';
+import{clearFormError}from'./form-errors.js';
+import'./classification.css';
+let saved;
+const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+export function mountClassification(panel,{language='en',tool,form,inputs,renderCounts}){
+ if(tool!=='classification-metrics')return;
+ const copy=classificationCopy(language);
+ if(!saved)saved={mode:'counts',counts:Object.fromEntries(COUNT_FIELDS.map(key=>[key,inputs[key].value])),rates:{precisionPercent:'',recallPercent:''},reports:{counts:null,rates:null},example:false};
+ const state=saved;for(const key of COUNT_FIELDS)inputs[key].value=state.counts[key];
+ const tabs=node('div'),countsTab=node('button',copy.counts),ratesTab=node('button',copy.rates),root=node('section'),fields=node('div'),eq=node('p','F1(%) = 2P(%)R(%) / (P(%) + R(%))'),note=node('p',copy.ratesNote),status=node('p'),output=node('dl'),actions=node('div'),run=node('button',copy.calculate),clear=node('button',copy.clear),example=node('button',copy.example),download=node('button',copy.export),countEquation=node('p','P(%)=100TP/(TP+FP); R(%)=100TP/(TP+FN); TNR(%)=100TN/(TN+FP); F1(%)=200TP/(2TP+FP+FN); ACC(%)=100(TP+TN)/N.');
+ tabs.className='classification-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label',copy.rates);root.className='classification-rates';root.setAttribute('aria-label',copy.rates);fields.className='classification-rate-fields';actions.className='classification-actions';output.className='classification-rate-result';eq.className=note.className=countEquation.className='notice';status.id='classification-rate-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ for(const button of[countsTab,ratesTab,run,clear,example,download])button.type='button';tabs.append(countsTab,ratesTab);panel.insertBefore(tabs,form);countEquation.classList.add('classification-equations');form.prepend(countEquation);
+ const rateInputs={};for(const[key,labelText]of[['precisionPercent',copy.precision],['recallPercent',copy.recall]]){const label=node('label',labelText),input=node('input');input.type='number';input.name=key;input.min='0';input.max='100';input.step='any';input.required=true;input.value=state.rates[key];input.setAttribute('aria-describedby',status.id);label.append(input);fields.append(label);rateInputs[key]=input;}
+ actions.append(run,clear,example);root.append(fields,eq,actions,status,output,note);panel.append(root,download);download.className='classification-export';
+ function updateExport(){download.disabled=!state.reports[state.mode];}
+ function removeCountResult(){panel.querySelector('.result')?.remove();}
+ function showRates(){output.replaceChildren();const report=state.reports.rates;status.setAttribute('role','status');status.textContent=report?(state.example?copy.exampleData:copy.userData):copy.waiting;if(report){const group=node('div');group.append(node('dt',copy.f1),node('dd',formatNumber(report.f1Percent,language,3,true)+' %'));output.append(group);if(report.zeroConvention)output.append(node('p',copy.zero));}}
+ function clearRateResult(){state.reports.rates=null;for(const input of Object.values(rateInputs))input.removeAttribute('aria-invalid');showRates();updateExport();}
+ function visibility(){for(const input of Object.values(rateInputs))input.removeAttribute('aria-invalid');const counts=state.mode==='counts';form.hidden=!counts;root.hidden=counts;countsTab.setAttribute('aria-pressed',String(counts));ratesTab.setAttribute('aria-pressed',String(!counts));clearFormError(form);removeCountResult();if(counts&&state.reports.counts)renderCounts(state.reports.counts);showRates();updateExport();}
+ function runRates(){clearRateResult();try{const values={};for(const[key,input]of Object.entries(rateInputs)){if(!input.checkValidity()||input.value.trim()==='')throw Object.assign(Error('classification-rates'),{field:key});values[key]=Number(input.value);}state.reports.rates=f1FromRates(values.precisionPercent,values.recallPercent);showRates();updateExport();}catch(error){status.setAttribute('role','alert');status.textContent=copy.invalid;const input=rateInputs[error.field];input?.setAttribute('aria-invalid','true');input?.focus();}}
+ for(const[key,input]of Object.entries(rateInputs)){input.oninput=()=>{state.rates[key]=input.value;state.example=false;clearRateResult();};input.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();runRates();}};}
+ countsTab.onclick=()=>{state.mode='counts';visibility();};ratesTab.onclick=()=>{state.mode='rates';visibility();};run.onclick=runRates;clear.onclick=()=>{state.rates={precisionPercent:'',recallPercent:''};for(const input of Object.values(rateInputs))input.value='';state.example=false;clearRateResult();};example.onclick=()=>{state.rates={precisionPercent:'80',recallPercent:'90'};for(const[key,input]of Object.entries(rateInputs))input.value=state.rates[key];state.example=true;runRates();};
+ form.addEventListener('input',()=>{for(const key of COUNT_FIELDS)state.counts[key]=inputs[key].value;state.reports.counts=null;removeCountResult();updateExport();});
+ form.addEventListener('submit',()=>{state.reports.counts=null;if(!form.checkValidity()){updateExport();return;}try{state.reports.counts=classificationMetrics(Object.fromEntries(COUNT_FIELDS.map(key=>[key,Number(inputs[key].value)])));}catch{}updateExport();});
+ form.addEventListener('reset',()=>{saved=undefined;},{capture:true});
+ download.onclick=()=>{const report=state.reports[state.mode];if(!report)return;const{values,...data}=report;const url=URL.createObjectURL(new Blob([JSON.stringify({...data,source:state.mode==='rates'&&state.example?'example':'user-input'},null,2)],{type:'application/json'})),link=node('a');link.href=url;link.download='hb-classification-report.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};visibility();
+}

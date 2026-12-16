@@ -1,3 +1,4 @@
+import {classificationValues} from './classification-model.js';
 import {engineeringCompletion} from "./engineering-completion.js";
 import {electricalFoundations} from "./electrical-foundations.js";
 import {halloEngineeringExpansion} from "./hallo-engineering.js";
@@ -883,22 +884,19 @@ export const practicalTools = {
 
   "classification-metrics": tool("Token & AI",
     "Binary classification metrics|Metriken für binäre Klassifikation|Ìwọ̀n ìpín sí ẹ̀ka méjì|Binary classification metrics",
-    "Calculate precision, recall, specificity and F1 from your confusion matrix. A dash indicates a metric with no denominator.|Präzision, Sensitivität, Spezifität und F1 aus der Konfusionsmatrix berechnen. Ein Strich kennzeichnet eine undefinierte Metrik.|Ṣírò ìpéye, ìrántí, ìdánimọ̀ odi àti F1 láti inú àbájáde ẹ̀ka. Àmì gígùn túmọ̀ sí pé kò sí iye láti fi pín.|Work out precision, recall, specificity and F1 from the confusion matrix. A dash means the metric no get denominator.",
+    "Calculate precision, recall, specificity, F1 and overall accuracy from actual TP/FP/TN/FN counts, or use the separate F1 rates mode. Undefined metrics receive an explanation.|Präzision, Sensitivität, Spezifität, F1 und Gesamtgenauigkeit aus TP/FP/TN/FN berechnen oder den separaten F1-Ratenmodus nutzen. Undefinierte Werte werden erklärt.|Ṣírò precision, recall, specificity, F1 àti ìpéye lápapọ̀ láti TP/FP/TN/FN, tàbí lo àpẹẹrẹ rate F1. A ṣàlàyé iye tí kò ṣeé pinnu.|Calculate precision, recall, specificity, F1 and overall accuracy from TP/FP/TN/FN, or use separate F1 rates mode. Undefined metrics get explanation.",
     [
-      whole("truePositiveCount","True positives|Richtig Positive|Rere tó tọ́|True positives",0),
-      whole("falsePositiveCount","False positives|Falsch Positive|Rere tí kò tọ́|False positives",0),
-      whole("trueNegativeCount","True negatives|Richtig Negative|Odi tó tọ́|True negatives",0),
-      whole("falseNegativeCount","False negatives|Falsch Negative|Odi tí kò tọ́|False negatives",0),
+      whole("truePositiveCount","True positives TP (count)|Richtig Positive TP (Anzahl)|Rere tó tọ́ TP (iye)|True positives TP (count)",0),
+      whole("falsePositiveCount","False positives FP (count)|Falsch Positive FP (Anzahl)|Rere tí kò tọ́ FP (iye)|False positives FP (count)",0),
+      whole("trueNegativeCount","True negatives TN (count)|Richtig Negative TN (Anzahl)|Odi tó tọ́ TN (iye)|True negatives TN (count)",0),
+      whole("falseNegativeCount","False negatives FN (count)|Falsch Negative FN (Anzahl)|Odi tí kò tọ́ FN (iye)|False negatives FN (count)",0),
     ],[
       "Precision (%)|Präzision (%)|Ìpéye (%)|Precision (%)",
       "Recall (%)|Sensitivität (%)|Ìrántí (%)|Recall (%)",
       "Specificity (%)|Spezifität (%)|Ìdánimọ̀ odi (%)|Specificity (%)",
       "F1 score (%)|F1-Wert (%)|Ìwọ̀n F1 (%)|F1 score (%)",
-    ],(tp,fp,tn,fn)=>{
-      above(tp+fp+tn+fn>0,"truePositiveCount");
-      const ratio=(top,bottom)=>bottom?100*top/bottom:null;
-      return [ratio(tp,tp+fp),ratio(tp,tp+fn),ratio(tn,tn+fp),ratio(2*tp,2*tp+fp+fn)];
-    }),
+      "Overall accuracy (%)|Gesamtgenauigkeit (%)|Ìpéye lápapọ̀ (%)|Overall accuracy (%)",
+    ],classificationValues),
 
   "food-relief-parcels": tool("Faith & Outreach",
     "Food relief parcel capacity|Kapazität für Lebensmittelpakete|Iye àpò oúnjẹ ìrànlọ́wọ́|Food relief parcel capacity",
