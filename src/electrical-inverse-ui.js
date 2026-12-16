@@ -12,7 +12,10 @@ const sessions=new Map(),make=(tag,text)=>{const n=document.createElement(tag);i
 export function mountElectricalInverses(panel,{language='en',tool,form,inputs}){
  if(!Object.hasOwn(routes,tool))return;const copy=words[language]||words.en,pick=text=>text.split('|')[Math.max(0,locales.indexOf(language))];
  if(!sessions.has(tool))sessions.set(tool,{mode:'forward',forward:null,drafts:{}});const state=sessions.get(tool);
- if(state.forward)for(const[key,value]of Object.entries(state.forward))if(inputs[key])inputs[key].value=value;
+ if(state.forward){for(const[key,value]of Object.entries(state.forward))if(inputs[key])inputs[key].value=value;
+  // Scientific fields derive their labels/required state from the restored operation.
+  if(tool==='math'&&inputs.op)inputs.op.dispatchEvent(new Event('change',{bubbles:true}));
+ }
  const saveForward=()=>{state.forward=Object.fromEntries(new FormData(form));};form.addEventListener('input',saveForward);form.addEventListener('change',saveForward);
  // Reset must clear session data before the main form's existing reset renderer runs.
  form.addEventListener('reset',()=>sessions.delete(tool),{capture:true});

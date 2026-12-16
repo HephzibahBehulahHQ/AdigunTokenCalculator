@@ -1,0 +1,11 @@
+import test from'node:test';import assert from'node:assert/strict';import{existsSync}from'node:fs';import{createServer}from'vite';import{chromium}from'playwright-core';
+const executablePath=process.env.PRODUCT_TEST_CHROMIUM||chromium.executablePath();
+test('original scientific unary and binary controls restore correctly after model and language switching',{skip:!existsSync(executablePath),timeout:30000},async()=>{
+ const server=await createServer({logLevel:'silent',server:{host:'127.0.0.1',port:0}});let browser;
+ try{await server.listen();browser=await chromium.launch({executablePath,headless:true});const page=await browser.newPage();await page.goto(server.resolvedUrls.local[0]+'#/math');
+ const op=page.locator('[name=op]'),a=page.locator('[name=a]'),b=page.locator('[name=b]'),mode=page.locator('#electrical-inverse-mode');
+ await op.selectOption('sqrt');await a.fill('9');assert.equal(await b.isDisabled(),true);await mode.selectOption('exact-combinations');await page.locator('#language').selectOption('de');await mode.selectOption('forward');assert.equal(await op.inputValue(),'sqrt');assert.equal(await a.inputValue(),'9');assert.equal(await b.isDisabled(),true);assert.equal(await b.isVisible(),false);await page.locator('#panel button[type=submit]').click();await page.locator('.result-row strong').waitFor();assert.equal(await page.locator('.result-row strong').first().innerText(),'3');
+ await op.selectOption('add');await a.fill('2');await b.fill('3');await mode.selectOption('equal-outcome-probability');await page.locator('#language').selectOption('yo');await mode.selectOption('forward');assert.equal(await op.inputValue(),'add');assert.equal(await a.inputValue(),'2');assert.equal(await b.inputValue(),'3');assert.equal(await b.isDisabled(),false);assert.equal(await b.isVisible(),true);await a.press('Enter');await page.locator('.result-row strong').waitFor();assert.equal(await page.locator('.result-row strong').first().innerText(),'5');
+ await page.locator('#panel button[type=reset]').click();await mode.selectOption('exact-combinations');assert.equal(await page.locator('#inverse-populationCount').inputValue(),'');assert.equal(await page.locator('#inverse-selectionCount').inputValue(),'');
+ }finally{await browser?.close();await server.close();}
+});
