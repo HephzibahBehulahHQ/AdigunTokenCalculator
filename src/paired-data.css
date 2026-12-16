@@ -1,0 +1,11 @@
+.paired-tabs,.paired-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}
+.paired-tabs button[aria-pressed=true]{border-color:var(--violet);color:var(--violet)}
+.paired-editor .paired-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.paired-editor label,.paired-editor textarea,.paired-editor input{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+.paired-editor label{display:grid;gap:.4rem}
+.paired-editor [hidden],.paired-editor[hidden]{display:none!important}
+.paired-editor textarea{resize:vertical;min-height:6rem;max-height:18rem}
+.paired-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem}
+.paired-results>div{border:1px solid var(--violet);border-radius:.5rem;padding:.75rem;overflow-wrap:anywhere}
+.paired-results dd{margin:.5rem 0 0;font-weight:700}
+.paired-results>p{grid-column:1/-1}

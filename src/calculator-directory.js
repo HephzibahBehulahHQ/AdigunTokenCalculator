@@ -82,6 +82,7 @@ const aliases = {
   "color":"WCAG accessibility contrast ratio hex RGB HSL",
   "electrical-load":"electricity consumption home appliances kWh energy bill power",
   "rc-charge-time":"capacitor resistor time constant charging",
+  "ai-model-error-change":"MAE MSE RMSE MAPE Pearson correlation R squared R² paired observed predicted SSE SST Regression Modellfehler ìbáṣepọ̀ àsọtẹ́lẹ̀",
   "dc-cable-voltage-drop":"wire resistance cable length volts",
   "ac-power-triangle":"power factor kVA kvar RMS apparent reactive",
   "vfd-synchronous-speed":"induction motor VFD rpm pole slip",
