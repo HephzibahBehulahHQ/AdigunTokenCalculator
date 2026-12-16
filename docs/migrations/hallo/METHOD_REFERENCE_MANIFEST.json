@@ -1,0 +1,760 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "sourcePath": "cross-domain/legacy-source/mega-tools.js",
+  "table": "TOOL_METHODS",
+  "callableEntriesIncluded": 0,
+  "records": [
+    {
+      "sourceName": "Pull-Up Resistor",
+      "targetRecord": "method-pull-up-resistor",
+      "mergedIntoExistingReference": false,
+      "formula": "Rpu(max) ≈ (VCC − VIH(min)) / Ileak(max); Iclosed ≈ VCC / Rpu",
+      "note": "Use the input datasheet's minimum HIGH-level voltage VIH(min) and worst-case leakage current to estimate the maximum pull-up resistance. Then choose a standard value that balances logic margin, noise immunity, rise time and closed-state current.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Star Delta Voltage",
+      "targetRecord": "method-star-delta-voltage",
+      "mergedIntoExistingReference": false,
+      "formula": "Vphase(star) = Vline/√3; Vline(delta) = Vphase",
+      "note": "Enter line voltage. Use the star relationship for phase voltage or the delta relationship for phase voltage.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Star Delta Current",
+      "targetRecord": "method-star-delta-current",
+      "mergedIntoExistingReference": false,
+      "formula": "Iline(star) = Iphase; Iline(delta) = √3 × Iphase",
+      "note": "Determine the connection first, then apply the corresponding line/phase current relationship.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Transformer VA",
+      "targetRecord": "method-transformer-va",
+      "mergedIntoExistingReference": false,
+      "formula": "S = V × I",
+      "note": "Multiply the rated winding voltage by its rated current to obtain apparent power in VA.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Cable Loss",
+      "targetRecord": "method-cable-loss",
+      "mergedIntoExistingReference": false,
+      "formula": "Ploss = I²R",
+      "note": "Enter current and conductor resistance. For a complete cable circuit, include the resistance of the full current path.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Fuse Current",
+      "targetRecord": "method-fuse-current",
+      "mergedIntoExistingReference": false,
+      "formula": "I = P/V",
+      "note": "For a simple resistive load, divide load power by supply voltage; select protection using the applicable installation standard and manufacturer data.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Thermal Power",
+      "targetRecord": "method-thermal-power",
+      "mergedIntoExistingReference": false,
+      "formula": "Pthermal = I²R or P = V²/R",
+      "note": "Use the form that matches the available electrical values. The result is heat dissipation in watts.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Temperature Coefficient",
+      "targetRecord": "method-temperature-coefficient",
+      "mergedIntoExistingReference": false,
+      "formula": "R(T) = R0[1 + α(T − T0)]",
+      "note": "Enter reference resistance, temperature coefficient and temperature change. This linear model is an approximation over the stated operating range.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Heat Sink Estimate",
+      "targetRecord": "method-heat-sink-estimate",
+      "mergedIntoExistingReference": false,
+      "formula": "ΔT = P × Rθ; Tj = Ta + P × RθJA",
+      "note": "Enter dissipated power and the relevant thermal resistance. Check the component and heatsink datasheets before selecting hardware.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Cable Sizing",
+      "targetRecord": "method-cable-sizing",
+      "mergedIntoExistingReference": false,
+      "formula": "Iload = P/(V×PF) for single-phase; Iload = P/(√3×V×PF) for balanced three-phase",
+      "note": "Determine load current, installation method, conductor material, ambient temperature, grouping, voltage-drop limit and protective device before selecting conductor size.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Conductor Ampacity",
+      "targetRecord": "method-conductor-ampacity",
+      "mergedIntoExistingReference": false,
+      "formula": "Allowable current = base ampacity × applicable correction factors",
+      "note": "Start from the conductor's rated ampacity and apply the correction/derating factors required by the applicable standard.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Voltage Tolerance",
+      "targetRecord": "method-voltage-tolerance",
+      "mergedIntoExistingReference": false,
+      "formula": "Tolerance % = |actual − nominal|/nominal × 100",
+      "note": "Enter nominal and measured voltage, then compare the percentage deviation with the permitted equipment or installation tolerance.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Loop Impedance",
+      "targetRecord": "topic-loop-impedance",
+      "mergedIntoExistingReference": true,
+      "formula": "Zs = Ze + (R1 + R2)",
+      "note": "Use measured/declared external loop impedance plus the circuit protective and phase conductor impedances. Verify against the applicable disconnection requirement.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Earth Fault Loop",
+      "targetRecord": "method-earth-fault-loop",
+      "mergedIntoExistingReference": false,
+      "formula": "If ≈ U0/Zs",
+      "note": "Divide nominal line-to-earth voltage by earth fault loop impedance for a prospective fault-current estimate.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Power Factor Correction",
+      "targetRecord": "method-power-factor-correction",
+      "mergedIntoExistingReference": false,
+      "formula": "Qc = P(tanφ1 − tanφ2)",
+      "note": "Enter real power and the present and target power factors. Use the angle relation to estimate required capacitive reactive power.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Capacitor kVAR",
+      "targetRecord": "method-capacitor-kvar",
+      "mergedIntoExistingReference": false,
+      "formula": "Qc = 2πfCV²",
+      "note": "For a capacitor bank, use the correct single/three-phase connection voltage and total capacitance.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Generator Sizing",
+      "targetRecord": "method-generator-sizing",
+      "mergedIntoExistingReference": false,
+      "formula": "S(kVA) ≈ P(kW)/PF",
+      "note": "Estimate required apparent power from real load and power factor, then account for starting/inrush loads and required design margin.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "UPS Sizing",
+      "targetRecord": "method-ups-sizing",
+      "mergedIntoExistingReference": false,
+      "formula": "S(kVA) ≥ required load VA/1000",
+      "note": "Add the connected load, consider power factor, battery runtime, surge/inrush and manufacturer derating.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Battery Bank",
+      "targetRecord": "method-battery-bank",
+      "mergedIntoExistingReference": false,
+      "formula": "Series voltage = Nseries×V; parallel capacity = Nparallel×Ah",
+      "note": "Choose series count for required voltage and parallel count for required capacity/current. Respect battery chemistry, BMS and manufacturer limits.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "PLC Scan Time",
+      "targetRecord": "method-plc-scan-time",
+      "mergedIntoExistingReference": false,
+      "formula": "Tscan = Tinput + Tlogic + Toutput + Tcommunication + overhead",
+      "note": "Measure or estimate each execution component. Actual values depend on PLC model, program size and communication load.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "4-20mA Scaling",
+      "targetRecord": "method-4-20ma-scaling",
+      "mergedIntoExistingReference": false,
+      "formula": "PV = PVmin + (I−4)/16 × (PVmax−PVmin)",
+      "note": "Enter current and engineering range. 4 mA represents the lower range and 20 mA the upper range.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "0-10V Scaling",
+      "targetRecord": "method-0-10v-scaling",
+      "mergedIntoExistingReference": false,
+      "formula": "PV = PVmin + V/10 × (PVmax−PVmin)",
+      "note": "Map the measured 0–10 V signal linearly onto the engineering range.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Linear Interpolation",
+      "targetRecord": "method-linear-interpolation",
+      "mergedIntoExistingReference": false,
+      "formula": "y = y1 + (x−x1)(y2−y1)/(x2−x1)",
+      "note": "Enter two known points and the new x value. The result assumes a linear relationship between the points.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Conduit Fill",
+      "targetRecord": "method-conduit-fill",
+      "mergedIntoExistingReference": false,
+      "formula": "Fill % = conductor area total / usable conduit area × 100",
+      "note": "Count conductors, use their actual cross-sectional areas and compare the total against the permitted fill percentage.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Cable Tray Fill",
+      "targetRecord": "method-cable-tray-fill",
+      "mergedIntoExistingReference": false,
+      "formula": "Fill % = cable cross-sectional area total / usable tray area × 100",
+      "note": "Add cable occupied area and compare it with the permitted tray fill and spacing requirements.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Phase Balance",
+      "targetRecord": "method-phase-balance",
+      "mergedIntoExistingReference": false,
+      "formula": "Imbalance % = deviation from average / average × 100",
+      "note": "Measure all phase currents or voltages, calculate the average, then compare each phase's deviation.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Motor Starting Current",
+      "targetRecord": "method-motor-starting-current",
+      "mergedIntoExistingReference": false,
+      "formula": "Istart ≈ multiplier × FLA",
+      "note": "Use the motor manufacturer's locked-rotor/starting-current data rather than assuming a universal multiplier.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "PLC I/O Count",
+      "targetRecord": "method-plc-i-o-count",
+      "mergedIntoExistingReference": false,
+      "formula": "Required I/O = field devices + spare capacity",
+      "note": "Count every required digital/analog input and output separately, then add the planned spare percentage.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Memory Address Space",
+      "targetRecord": "method-memory-address-space",
+      "mergedIntoExistingReference": false,
+      "formula": "Address space = 2^addressBits",
+      "note": "Enter address width in bits. The result is the number of unique addressable locations.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "EEPROM Size",
+      "targetRecord": "method-eeprom-size",
+      "mergedIntoExistingReference": false,
+      "formula": "Memory bytes = number of addresses × bytes/address",
+      "note": "Use the device's address width and data width from its datasheet.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "DAC Resolution",
+      "targetRecord": "method-dac-resolution",
+      "mergedIntoExistingReference": false,
+      "formula": "LSB ≈ Vref/(2^N−1)",
+      "note": "Enter reference/full-scale voltage and bit depth.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Quantization Error",
+      "targetRecord": "method-quantization-error",
+      "mergedIntoExistingReference": false,
+      "formula": "|error| ≤ 0.5 LSB (ideal rounding ADC)",
+      "note": "For an ideal uniformly quantized converter, the maximum rounding error is half an LSB.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "555 Frequency",
+      "targetRecord": "method-555-frequency",
+      "mergedIntoExistingReference": false,
+      "formula": "Astable: f ≈ 1.44/[(RA+2RB)C]",
+      "note": "Enter RA, RB and C for the standard 555 astable configuration. Real devices vary with component tolerances.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "555 Duty Cycle",
+      "targetRecord": "method-555-duty-cycle",
+      "mergedIntoExistingReference": false,
+      "formula": "D ≈ (RA+RB)/(RA+2RB) × 100%",
+      "note": "Use the standard 555 astable formula and note that the basic circuit does not independently set a duty cycle below 50%.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Bit Mask",
+      "targetRecord": "method-bit-mask",
+      "mergedIntoExistingReference": false,
+      "formula": "result = value AND mask",
+      "note": "Enter the value and mask in a common base. AND preserves only bits enabled by the mask.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Bit Shift",
+      "targetRecord": "method-bit-shift",
+      "mergedIntoExistingReference": false,
+      "formula": "Left shift: x<<n = x×2^n; right shift: x>>n ≈ floor(x/2^n)",
+      "note": "Choose direction and shift count. Signed right shifts depend on the programming language.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Parity Bit",
+      "targetRecord": "method-parity-bit",
+      "mergedIntoExistingReference": false,
+      "formula": "Even parity: total number of 1 bits including parity is even",
+      "note": "Count the set bits and choose the parity bit according to the selected even/odd rule.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Bayes Rule",
+      "targetRecord": "method-bayes-rule",
+      "mergedIntoExistingReference": false,
+      "formula": "P(A|B) = P(B|A)P(A)/P(B)",
+      "note": "Enter the prior, likelihood and evidence probability.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Conditional Probability",
+      "targetRecord": "method-conditional-probability",
+      "mergedIntoExistingReference": false,
+      "formula": "P(A|B) = P(A∩B)/P(B)",
+      "note": "The condition B must have non-zero probability.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Expected Value",
+      "targetRecord": "method-expected-value",
+      "mergedIntoExistingReference": false,
+      "formula": "E[X] = ΣxP(x)",
+      "note": "Multiply each possible value by its probability and sum.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Geometric Mean",
+      "targetRecord": "method-geometric-mean",
+      "mergedIntoExistingReference": false,
+      "formula": "GM = (x1×x2×…×xn)^(1/n)",
+      "note": "Use positive values for the ordinary real-valued geometric mean.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Harmonic Mean",
+      "targetRecord": "method-harmonic-mean",
+      "mergedIntoExistingReference": false,
+      "formula": "HM = n/Σ(1/xi)",
+      "note": "Use non-zero values; this is useful for rates such as speeds under suitable conditions.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Cpk",
+      "targetRecord": "method-cpk",
+      "mergedIntoExistingReference": false,
+      "formula": "Cpk = min[(USL−μ)/(3σ),(μ−LSL)/(3σ)]",
+      "note": "Enter upper/lower specification limits, process mean and standard deviation.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Cp",
+      "targetRecord": "method-cp",
+      "mergedIntoExistingReference": false,
+      "formula": "Cp = (USL−LSL)/(6σ)",
+      "note": "This measures potential capability assuming the process is centered.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Six Sigma DPMO",
+      "targetRecord": "method-six-sigma-dpmo",
+      "mergedIntoExistingReference": false,
+      "formula": "DPMO = defects/(units×opportunities per unit) × 1,000,000",
+      "note": "Define the number of defect opportunities consistently before calculating.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Standardization",
+      "targetRecord": "method-standardization",
+      "mergedIntoExistingReference": false,
+      "formula": "z = (x−μ)/σ",
+      "note": "Subtract the mean and divide by standard deviation.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Outlier Fence",
+      "targetRecord": "method-outlier-fence",
+      "mergedIntoExistingReference": false,
+      "formula": "Lower = Q1−1.5IQR; Upper = Q3+1.5IQR",
+      "note": "Values outside these fences are flagged by the common Tukey rule.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Conversion Rate",
+      "targetRecord": "method-conversion-rate",
+      "mergedIntoExistingReference": false,
+      "formula": "Conversion rate = conversions/eligible population × 100%",
+      "note": "Define the denominator before calculating.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Churn Rate",
+      "targetRecord": "method-churn-rate",
+      "mergedIntoExistingReference": false,
+      "formula": "Churn rate = customers lost during period/customers at start of period × 100%",
+      "note": "Keep the measurement window and population definition consistent.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Retention Rate",
+      "targetRecord": "method-retention-rate",
+      "mergedIntoExistingReference": false,
+      "formula": "Retention = retained customers / starting customers × 100%",
+      "note": "State whether new customers are excluded from the denominator.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Average Order Value",
+      "targetRecord": "method-average-order-value",
+      "mergedIntoExistingReference": false,
+      "formula": "AOV = revenue/orders",
+      "note": "Use the same period and order population for numerator and denominator.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Revenue per User",
+      "targetRecord": "method-revenue-per-user",
+      "mergedIntoExistingReference": false,
+      "formula": "RPU = revenue/users",
+      "note": "Use a clearly defined active or paying user population.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Break Even",
+      "targetRecord": "method-break-even",
+      "mergedIntoExistingReference": false,
+      "formula": "Break-even units = fixed costs/(price−variable cost per unit)",
+      "note": "Contribution margin per unit must be positive.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "ROAS",
+      "targetRecord": "method-roas",
+      "mergedIntoExistingReference": false,
+      "formula": "ROAS = attributed revenue/ad spend",
+      "note": "Define attribution window and revenue consistently.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Cost per Acquisition",
+      "targetRecord": "method-cost-per-acquisition",
+      "mergedIntoExistingReference": false,
+      "formula": "CPA = acquisition cost/number of acquisitions",
+      "note": "Use the same campaign and attribution window.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Regex Tester",
+      "targetRecord": "method-regex-tester",
+      "mergedIntoExistingReference": false,
+      "formula": "Method: pattern matching with a regular expression",
+      "note": "Enter pattern, flags and test text. The tool compiles the pattern and reports matches or syntax errors.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Regex Escape",
+      "targetRecord": "method-regex-escape",
+      "mergedIntoExistingReference": false,
+      "formula": "Method: escape regex metacharacters",
+      "note": "Enter literal text; special regex characters are prefixed so they are treated literally.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "XML Formatter",
+      "targetRecord": "method-xml-formatter",
+      "mergedIntoExistingReference": false,
+      "formula": "Method: parse XML → serialize with indentation",
+      "note": "Paste well-formed XML. Formatting does not repair invalid XML.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Text Diff",
+      "targetRecord": "method-text-diff",
+      "mergedIntoExistingReference": false,
+      "formula": "Method: compare lines/tokens and report insertions, deletions and changes",
+      "note": "Enter the two texts and inspect the changed regions.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Character Frequency",
+      "targetRecord": "method-character-frequency",
+      "mergedIntoExistingReference": false,
+      "formula": "frequency(c) = count of character c",
+      "note": "Enter text; count occurrences for each character.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "SQL Row Count",
+      "targetRecord": "method-sql-row-count",
+      "mergedIntoExistingReference": false,
+      "formula": "SELECT COUNT(*) FROM table;",
+      "note": "Choose the table and count rows, optionally adding a WHERE clause for a subset.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "SQL Distinct Count",
+      "targetRecord": "method-sql-distinct-count",
+      "mergedIntoExistingReference": false,
+      "formula": "SELECT COUNT(DISTINCT column) FROM table;",
+      "note": "Choose the column whose unique non-duplicate values you want to count.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "SQL Null Count",
+      "targetRecord": "method-sql-null-count",
+      "mergedIntoExistingReference": false,
+      "formula": "COUNT(*) − COUNT(column)",
+      "note": "Count all rows and subtract rows where the selected column is non-NULL.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "SQL Duplicate Check",
+      "targetRecord": "method-sql-duplicate-check",
+      "mergedIntoExistingReference": false,
+      "formula": "GROUP BY key HAVING COUNT(*) > 1",
+      "note": "Choose the columns that define a duplicate and group by them.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "SQL Date Difference",
+      "targetRecord": "method-sql-date-difference",
+      "mergedIntoExistingReference": false,
+      "formula": "Method: database-specific date difference function",
+      "note": "Specify database engine because DATE_DIFF/DATEDIFF syntax differs between PostgreSQL, MySQL, SQL Server and others.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Pandas GroupBy Helper",
+      "targetRecord": "method-pandas-groupby-helper",
+      "mergedIntoExistingReference": false,
+      "formula": "df.groupby(keys)[column].agg(function)",
+      "note": "Choose grouping columns and an aggregation such as sum, mean or count.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Pandas Merge Notes",
+      "targetRecord": "method-pandas-merge-notes",
+      "mergedIntoExistingReference": false,
+      "formula": "df.merge(right, on=keys, how='left')",
+      "note": "Define join keys and choose the correct join type before merging.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Pandas Missing Values",
+      "targetRecord": "method-pandas-missing-values",
+      "mergedIntoExistingReference": false,
+      "formula": "missing rate = missing cells/total cells × 100%",
+      "note": "Inspect isna().sum() and decide whether to remove, impute or preserve missingness.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "One Hot Encoding",
+      "targetRecord": "method-one-hot-encoding",
+      "mergedIntoExistingReference": false,
+      "formula": "k categories → k binary indicator columns (or k−1 with drop-first)",
+      "note": "Fit the encoder on training data and apply the same learned categories to validation/test data.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Feature Count",
+      "targetRecord": "method-feature-count",
+      "mergedIntoExistingReference": false,
+      "formula": "features = number of predictor columns",
+      "note": "Exclude the target and non-feature identifiers according to the modeling design.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Rows per Feature",
+      "targetRecord": "method-rows-per-feature",
+      "mergedIntoExistingReference": false,
+      "formula": "ratio = rows/features",
+      "note": "Use the training-row count and predictor-feature count.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Missing Value Rate",
+      "targetRecord": "method-missing-value-rate",
+      "mergedIntoExistingReference": false,
+      "formula": "missing rate = missing values/total cells × 100%",
+      "note": "Count missing cells across the chosen data scope.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Entropy",
+      "targetRecord": "method-entropy",
+      "mergedIntoExistingReference": false,
+      "formula": "H(X) = −Σ p(x)log2 p(x)",
+      "note": "Calculate category probabilities from observed frequencies.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Information Gain",
+      "targetRecord": "method-information-gain",
+      "mergedIntoExistingReference": false,
+      "formula": "IG = H(parent) − Σ(weighted child entropy)",
+      "note": "Compare parent impurity with the weighted impurity after the split.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Gini Impurity",
+      "targetRecord": "method-gini-impurity",
+      "mergedIntoExistingReference": false,
+      "formula": "Gini = 1 − Σpᵢ²",
+      "note": "Calculate class proportions at a node.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "K Fold Split",
+      "targetRecord": "method-k-fold-split",
+      "mergedIntoExistingReference": false,
+      "formula": "Method: partition observations into k approximately equal folds",
+      "note": "Choose k, keep folds disjoint, and use each fold once as validation.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "SMOTE Planning",
+      "targetRecord": "method-smote-planning",
+      "mergedIntoExistingReference": false,
+      "formula": "Synthetic sample = xi + λ(xNN−xi), 0≤λ≤1",
+      "note": "Apply SMOTE only to the training portion after splitting; never synthesize validation/test observations.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Moving Average",
+      "targetRecord": "method-moving-average",
+      "mergedIntoExistingReference": false,
+      "formula": "MA = sum of last k observations/k",
+      "note": "Choose the window length k and average the observations in each window.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Exponential Smoothing",
+      "targetRecord": "method-exponential-smoothing",
+      "mergedIntoExistingReference": false,
+      "formula": "St = αXt + (1−α)St−1",
+      "note": "Choose α between 0 and 1 and define the initial smoothed value.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Sample Size",
+      "targetRecord": "method-sample-size",
+      "mergedIntoExistingReference": false,
+      "formula": "n ≈ z²p(1−p)/E² for a large-population proportion estimate",
+      "note": "Choose confidence level z, expected proportion p and margin of error E; finite-population correction may be required.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Margin of Error",
+      "targetRecord": "method-margin-of-error",
+      "mergedIntoExistingReference": false,
+      "formula": "MOE = critical value × standard error",
+      "note": "Choose the confidence level and the correct standard error for the statistic.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Confidence Interval",
+      "targetRecord": "method-confidence-interval",
+      "mergedIntoExistingReference": false,
+      "formula": "estimate ± critical value × standard error",
+      "note": "Use the distribution and degrees of freedom appropriate to the estimator.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Percentage Difference",
+      "targetRecord": "method-percentage-difference",
+      "mergedIntoExistingReference": false,
+      "formula": "|A−B|/[(A+B)/2] × 100%",
+      "note": "Use when neither value is designated as the reference/baseline.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Measurement Uncertainty",
+      "targetRecord": "method-measurement-uncertainty",
+      "mergedIntoExistingReference": false,
+      "formula": "Combined standard uncertainty = √(u1²+u2²+…) for independent components",
+      "note": "Combine independent standard uncertainties by root-sum-square; correlated components require covariance terms.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Significant Figures",
+      "targetRecord": "method-significant-figures",
+      "mergedIntoExistingReference": false,
+      "formula": "Method: retain the requested number of meaningful digits using the appropriate rounding rule",
+      "note": "Enter a value and desired significant-figure count.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Rounding Helper",
+      "targetRecord": "method-rounding-helper",
+      "mergedIntoExistingReference": false,
+      "formula": "Method: round to the selected decimal place or significant figures",
+      "note": "Choose the rounding precision and verify units before reporting.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Vector Magnitude",
+      "targetRecord": "method-vector-magnitude",
+      "mergedIntoExistingReference": false,
+      "formula": "|v| = √(vx²+vy²+vz²)",
+      "note": "Enter vector components.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Vector Dot Product",
+      "targetRecord": "method-vector-dot-product",
+      "mergedIntoExistingReference": false,
+      "formula": "a·b = Σai bi",
+      "note": "Multiply corresponding components and sum.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Vector Cross Product",
+      "targetRecord": "method-vector-cross-product",
+      "mergedIntoExistingReference": false,
+      "formula": "a×b = determinant of component matrix",
+      "note": "Enter two 3D vectors; the result is perpendicular to both.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Polar Cartesian",
+      "targetRecord": "method-polar-cartesian",
+      "mergedIntoExistingReference": false,
+      "formula": "x = r cosθ; y = r sinθ",
+      "note": "Enter radius and angle.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Cartesian Polar",
+      "targetRecord": "method-cartesian-polar",
+      "mergedIntoExistingReference": false,
+      "formula": "r = √(x²+y²); θ = atan2(y,x)",
+      "note": "Enter x and y coordinates.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Quadratic Equation",
+      "targetRecord": "method-quadratic-equation",
+      "mergedIntoExistingReference": false,
+      "formula": "x = (−b ± √(b²−4ac))/(2a)",
+      "note": "Enter coefficients a, b and c with a ≠ 0.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Exponential Growth",
+      "targetRecord": "method-exponential-growth",
+      "mergedIntoExistingReference": false,
+      "formula": "A(t) = A0e^(kt)",
+      "note": "Enter initial value and growth constant; for discrete compounding use the appropriate discrete model.",
+      "kind": "reference-only"
+    },
+    {
+      "sourceName": "Logarithm",
+      "targetRecord": "method-logarithm",
+      "mergedIntoExistingReference": false,
+      "formula": "log_b(x) = ln(x)/ln(b)",
+      "note": "Enter positive x and a positive base other than 1.",
+      "kind": "reference-only"
+    }
+  ]
+}

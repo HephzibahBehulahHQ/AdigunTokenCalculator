@@ -946,7 +946,18 @@
           "fault-current"
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedMethods": [
+        {
+          "title": "Loop Impedance",
+          "formula": "Zs = Ze + (R1 + R2)",
+          "note": "Use measured/declared external loop impedance plus the circuit protective and phase conductor impedances. Verify against the applicable disconnection requirement.",
+          "source": "cross-domain/legacy-source/mega-tools.js",
+          "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+          "table": "TOOL_METHODS",
+          "kind": "reference-only"
+        }
+      ]
     },
     {
       "id": "topic-short-circuit",
@@ -3476,6 +3487,936 @@
         "capacitor",
         "frequency"
       ]
+    },
+    {
+      "id": "method-pull-up-resistor",
+      "title": "Pull-Up Resistor",
+      "category": "engineering",
+      "summary": "Use the input datasheet's minimum HIGH-level voltage VIH(min) and worst-case leakage current to estimate the maximum pull-up resistance. Then choose a standard value that balances logic margin, noise immunity, rise time and closed-state current.",
+      "formula": "Rpu(max) ≈ (VCC − VIH(min)) / Ileak(max); Iclosed ≈ VCC / Rpu",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-star-delta-voltage",
+      "title": "Star Delta Voltage",
+      "category": "engineering",
+      "summary": "Enter line voltage. Use the star relationship for phase voltage or the delta relationship for phase voltage.",
+      "formula": "Vphase(star) = Vline/√3; Vline(delta) = Vphase",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-star-delta-current",
+      "title": "Star Delta Current",
+      "category": "engineering",
+      "summary": "Determine the connection first, then apply the corresponding line/phase current relationship.",
+      "formula": "Iline(star) = Iphase; Iline(delta) = √3 × Iphase",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-transformer-va",
+      "title": "Transformer VA",
+      "category": "engineering",
+      "summary": "Multiply the rated winding voltage by its rated current to obtain apparent power in VA.",
+      "formula": "S = V × I",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-cable-loss",
+      "title": "Cable Loss",
+      "category": "engineering",
+      "summary": "Enter current and conductor resistance. For a complete cable circuit, include the resistance of the full current path.",
+      "formula": "Ploss = I²R",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-fuse-current",
+      "title": "Fuse Current",
+      "category": "engineering",
+      "summary": "For a simple resistive load, divide load power by supply voltage; select protection using the applicable installation standard and manufacturer data.",
+      "formula": "I = P/V",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-thermal-power",
+      "title": "Thermal Power",
+      "category": "engineering",
+      "summary": "Use the form that matches the available electrical values. The result is heat dissipation in watts.",
+      "formula": "Pthermal = I²R or P = V²/R",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-temperature-coefficient",
+      "title": "Temperature Coefficient",
+      "category": "engineering",
+      "summary": "Enter reference resistance, temperature coefficient and temperature change. This linear model is an approximation over the stated operating range.",
+      "formula": "R(T) = R0[1 + α(T − T0)]",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-heat-sink-estimate",
+      "title": "Heat Sink Estimate",
+      "category": "engineering",
+      "summary": "Enter dissipated power and the relevant thermal resistance. Check the component and heatsink datasheets before selecting hardware.",
+      "formula": "ΔT = P × Rθ; Tj = Ta + P × RθJA",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-cable-sizing",
+      "title": "Cable Sizing",
+      "category": "engineering",
+      "summary": "Determine load current, installation method, conductor material, ambient temperature, grouping, voltage-drop limit and protective device before selecting conductor size.",
+      "formula": "Iload = P/(V×PF) for single-phase; Iload = P/(√3×V×PF) for balanced three-phase",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-conductor-ampacity",
+      "title": "Conductor Ampacity",
+      "category": "engineering",
+      "summary": "Start from the conductor's rated ampacity and apply the correction/derating factors required by the applicable standard.",
+      "formula": "Allowable current = base ampacity × applicable correction factors",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-voltage-tolerance",
+      "title": "Voltage Tolerance",
+      "category": "engineering",
+      "summary": "Enter nominal and measured voltage, then compare the percentage deviation with the permitted equipment or installation tolerance.",
+      "formula": "Tolerance % = |actual − nominal|/nominal × 100",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-earth-fault-loop",
+      "title": "Earth Fault Loop",
+      "category": "engineering",
+      "summary": "Divide nominal line-to-earth voltage by earth fault loop impedance for a prospective fault-current estimate.",
+      "formula": "If ≈ U0/Zs",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-power-factor-correction",
+      "title": "Power Factor Correction",
+      "category": "engineering",
+      "summary": "Enter real power and the present and target power factors. Use the angle relation to estimate required capacitive reactive power.",
+      "formula": "Qc = P(tanφ1 − tanφ2)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-capacitor-kvar",
+      "title": "Capacitor kVAR",
+      "category": "engineering",
+      "summary": "For a capacitor bank, use the correct single/three-phase connection voltage and total capacitance.",
+      "formula": "Qc = 2πfCV²",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-generator-sizing",
+      "title": "Generator Sizing",
+      "category": "engineering",
+      "summary": "Estimate required apparent power from real load and power factor, then account for starting/inrush loads and required design margin.",
+      "formula": "S(kVA) ≈ P(kW)/PF",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-ups-sizing",
+      "title": "UPS Sizing",
+      "category": "engineering",
+      "summary": "Add the connected load, consider power factor, battery runtime, surge/inrush and manufacturer derating.",
+      "formula": "S(kVA) ≥ required load VA/1000",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-battery-bank",
+      "title": "Battery Bank",
+      "category": "engineering",
+      "summary": "Choose series count for required voltage and parallel count for required capacity/current. Respect battery chemistry, BMS and manufacturer limits.",
+      "formula": "Series voltage = Nseries×V; parallel capacity = Nparallel×Ah",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-plc-scan-time",
+      "title": "PLC Scan Time",
+      "category": "engineering",
+      "summary": "Measure or estimate each execution component. Actual values depend on PLC model, program size and communication load.",
+      "formula": "Tscan = Tinput + Tlogic + Toutput + Tcommunication + overhead",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-4-20ma-scaling",
+      "title": "4-20mA Scaling",
+      "category": "engineering",
+      "summary": "Enter current and engineering range. 4 mA represents the lower range and 20 mA the upper range.",
+      "formula": "PV = PVmin + (I−4)/16 × (PVmax−PVmin)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-0-10v-scaling",
+      "title": "0-10V Scaling",
+      "category": "engineering",
+      "summary": "Map the measured 0–10 V signal linearly onto the engineering range.",
+      "formula": "PV = PVmin + V/10 × (PVmax−PVmin)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-linear-interpolation",
+      "title": "Linear Interpolation",
+      "category": "engineering",
+      "summary": "Enter two known points and the new x value. The result assumes a linear relationship between the points.",
+      "formula": "y = y1 + (x−x1)(y2−y1)/(x2−x1)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-conduit-fill",
+      "title": "Conduit Fill",
+      "category": "engineering",
+      "summary": "Count conductors, use their actual cross-sectional areas and compare the total against the permitted fill percentage.",
+      "formula": "Fill % = conductor area total / usable conduit area × 100",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-cable-tray-fill",
+      "title": "Cable Tray Fill",
+      "category": "engineering",
+      "summary": "Add cable occupied area and compare it with the permitted tray fill and spacing requirements.",
+      "formula": "Fill % = cable cross-sectional area total / usable tray area × 100",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-phase-balance",
+      "title": "Phase Balance",
+      "category": "engineering",
+      "summary": "Measure all phase currents or voltages, calculate the average, then compare each phase's deviation.",
+      "formula": "Imbalance % = deviation from average / average × 100",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-motor-starting-current",
+      "title": "Motor Starting Current",
+      "category": "engineering",
+      "summary": "Use the motor manufacturer's locked-rotor/starting-current data rather than assuming a universal multiplier.",
+      "formula": "Istart ≈ multiplier × FLA",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-plc-i-o-count",
+      "title": "PLC I/O Count",
+      "category": "engineering",
+      "summary": "Count every required digital/analog input and output separately, then add the planned spare percentage.",
+      "formula": "Required I/O = field devices + spare capacity",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-memory-address-space",
+      "title": "Memory Address Space",
+      "category": "engineering",
+      "summary": "Enter address width in bits. The result is the number of unique addressable locations.",
+      "formula": "Address space = 2^addressBits",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-eeprom-size",
+      "title": "EEPROM Size",
+      "category": "engineering",
+      "summary": "Use the device's address width and data width from its datasheet.",
+      "formula": "Memory bytes = number of addresses × bytes/address",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-dac-resolution",
+      "title": "DAC Resolution",
+      "category": "engineering",
+      "summary": "Enter reference/full-scale voltage and bit depth.",
+      "formula": "LSB ≈ Vref/(2^N−1)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-quantization-error",
+      "title": "Quantization Error",
+      "category": "engineering",
+      "summary": "For an ideal uniformly quantized converter, the maximum rounding error is half an LSB.",
+      "formula": "|error| ≤ 0.5 LSB (ideal rounding ADC)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-555-frequency",
+      "title": "555 Frequency",
+      "category": "engineering",
+      "summary": "Enter RA, RB and C for the standard 555 astable configuration. Real devices vary with component tolerances.",
+      "formula": "Astable: f ≈ 1.44/[(RA+2RB)C]",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-555-duty-cycle",
+      "title": "555 Duty Cycle",
+      "category": "engineering",
+      "summary": "Use the standard 555 astable formula and note that the basic circuit does not independently set a duty cycle below 50%.",
+      "formula": "D ≈ (RA+RB)/(RA+2RB) × 100%",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-bit-mask",
+      "title": "Bit Mask",
+      "category": "engineering",
+      "summary": "Enter the value and mask in a common base. AND preserves only bits enabled by the mask.",
+      "formula": "result = value AND mask",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-bit-shift",
+      "title": "Bit Shift",
+      "category": "engineering",
+      "summary": "Choose direction and shift count. Signed right shifts depend on the programming language.",
+      "formula": "Left shift: x<<n = x×2^n; right shift: x>>n ≈ floor(x/2^n)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-parity-bit",
+      "title": "Parity Bit",
+      "category": "engineering",
+      "summary": "Count the set bits and choose the parity bit according to the selected even/odd rule.",
+      "formula": "Even parity: total number of 1 bits including parity is even",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-bayes-rule",
+      "title": "Bayes Rule",
+      "category": "data",
+      "summary": "Enter the prior, likelihood and evidence probability.",
+      "formula": "P(A|B) = P(B|A)P(A)/P(B)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-conditional-probability",
+      "title": "Conditional Probability",
+      "category": "data",
+      "summary": "The condition B must have non-zero probability.",
+      "formula": "P(A|B) = P(A∩B)/P(B)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-expected-value",
+      "title": "Expected Value",
+      "category": "data",
+      "summary": "Multiply each possible value by its probability and sum.",
+      "formula": "E[X] = ΣxP(x)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-geometric-mean",
+      "title": "Geometric Mean",
+      "category": "data",
+      "summary": "Use positive values for the ordinary real-valued geometric mean.",
+      "formula": "GM = (x1×x2×…×xn)^(1/n)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-harmonic-mean",
+      "title": "Harmonic Mean",
+      "category": "data",
+      "summary": "Use non-zero values; this is useful for rates such as speeds under suitable conditions.",
+      "formula": "HM = n/Σ(1/xi)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-cpk",
+      "title": "Cpk",
+      "category": "data",
+      "summary": "Enter upper/lower specification limits, process mean and standard deviation.",
+      "formula": "Cpk = min[(USL−μ)/(3σ),(μ−LSL)/(3σ)]",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-cp",
+      "title": "Cp",
+      "category": "data",
+      "summary": "This measures potential capability assuming the process is centered.",
+      "formula": "Cp = (USL−LSL)/(6σ)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-six-sigma-dpmo",
+      "title": "Six Sigma DPMO",
+      "category": "data",
+      "summary": "Define the number of defect opportunities consistently before calculating.",
+      "formula": "DPMO = defects/(units×opportunities per unit) × 1,000,000",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-standardization",
+      "title": "Standardization",
+      "category": "data",
+      "summary": "Subtract the mean and divide by standard deviation.",
+      "formula": "z = (x−μ)/σ",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-outlier-fence",
+      "title": "Outlier Fence",
+      "category": "data",
+      "summary": "Values outside these fences are flagged by the common Tukey rule.",
+      "formula": "Lower = Q1−1.5IQR; Upper = Q3+1.5IQR",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-conversion-rate",
+      "title": "Conversion Rate",
+      "category": "finance",
+      "summary": "Define the denominator before calculating.",
+      "formula": "Conversion rate = conversions/eligible population × 100%",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-churn-rate",
+      "title": "Churn Rate",
+      "category": "finance",
+      "summary": "Keep the measurement window and population definition consistent.",
+      "formula": "Churn rate = customers lost during period/customers at start of period × 100%",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-retention-rate",
+      "title": "Retention Rate",
+      "category": "finance",
+      "summary": "State whether new customers are excluded from the denominator.",
+      "formula": "Retention = retained customers / starting customers × 100%",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-average-order-value",
+      "title": "Average Order Value",
+      "category": "finance",
+      "summary": "Use the same period and order population for numerator and denominator.",
+      "formula": "AOV = revenue/orders",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-revenue-per-user",
+      "title": "Revenue per User",
+      "category": "finance",
+      "summary": "Use a clearly defined active or paying user population.",
+      "formula": "RPU = revenue/users",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-break-even",
+      "title": "Break Even",
+      "category": "finance",
+      "summary": "Contribution margin per unit must be positive.",
+      "formula": "Break-even units = fixed costs/(price−variable cost per unit)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-roas",
+      "title": "ROAS",
+      "category": "finance",
+      "summary": "Define attribution window and revenue consistently.",
+      "formula": "ROAS = attributed revenue/ad spend",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-cost-per-acquisition",
+      "title": "Cost per Acquisition",
+      "category": "finance",
+      "summary": "Use the same campaign and attribution window.",
+      "formula": "CPA = acquisition cost/number of acquisitions",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-regex-tester",
+      "title": "Regex Tester",
+      "category": "programming",
+      "summary": "Enter pattern, flags and test text. The tool compiles the pattern and reports matches or syntax errors.",
+      "formula": "Method: pattern matching with a regular expression",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-regex-escape",
+      "title": "Regex Escape",
+      "category": "programming",
+      "summary": "Enter literal text; special regex characters are prefixed so they are treated literally.",
+      "formula": "Method: escape regex metacharacters",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-xml-formatter",
+      "title": "XML Formatter",
+      "category": "programming",
+      "summary": "Paste well-formed XML. Formatting does not repair invalid XML.",
+      "formula": "Method: parse XML → serialize with indentation",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-text-diff",
+      "title": "Text Diff",
+      "category": "programming",
+      "summary": "Enter the two texts and inspect the changed regions.",
+      "formula": "Method: compare lines/tokens and report insertions, deletions and changes",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-character-frequency",
+      "title": "Character Frequency",
+      "category": "programming",
+      "summary": "Enter text; count occurrences for each character.",
+      "formula": "frequency(c) = count of character c",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-sql-row-count",
+      "title": "SQL Row Count",
+      "category": "data",
+      "summary": "Choose the table and count rows, optionally adding a WHERE clause for a subset.",
+      "formula": "SELECT COUNT(*) FROM table;",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-sql-distinct-count",
+      "title": "SQL Distinct Count",
+      "category": "data",
+      "summary": "Choose the column whose unique non-duplicate values you want to count.",
+      "formula": "SELECT COUNT(DISTINCT column) FROM table;",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-sql-null-count",
+      "title": "SQL Null Count",
+      "category": "data",
+      "summary": "Count all rows and subtract rows where the selected column is non-NULL.",
+      "formula": "COUNT(*) − COUNT(column)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-sql-duplicate-check",
+      "title": "SQL Duplicate Check",
+      "category": "data",
+      "summary": "Choose the columns that define a duplicate and group by them.",
+      "formula": "GROUP BY key HAVING COUNT(*) > 1",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-sql-date-difference",
+      "title": "SQL Date Difference",
+      "category": "data",
+      "summary": "Specify database engine because DATE_DIFF/DATEDIFF syntax differs between PostgreSQL, MySQL, SQL Server and others.",
+      "formula": "Method: database-specific date difference function",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-pandas-groupby-helper",
+      "title": "Pandas GroupBy Helper",
+      "category": "data",
+      "summary": "Choose grouping columns and an aggregation such as sum, mean or count.",
+      "formula": "df.groupby(keys)[column].agg(function)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-pandas-merge-notes",
+      "title": "Pandas Merge Notes",
+      "category": "data",
+      "summary": "Define join keys and choose the correct join type before merging.",
+      "formula": "df.merge(right, on=keys, how='left')",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-pandas-missing-values",
+      "title": "Pandas Missing Values",
+      "category": "data",
+      "summary": "Inspect isna().sum() and decide whether to remove, impute or preserve missingness.",
+      "formula": "missing rate = missing cells/total cells × 100%",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-one-hot-encoding",
+      "title": "One Hot Encoding",
+      "category": "data",
+      "summary": "Fit the encoder on training data and apply the same learned categories to validation/test data.",
+      "formula": "k categories → k binary indicator columns (or k−1 with drop-first)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-feature-count",
+      "title": "Feature Count",
+      "category": "data",
+      "summary": "Exclude the target and non-feature identifiers according to the modeling design.",
+      "formula": "features = number of predictor columns",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-rows-per-feature",
+      "title": "Rows per Feature",
+      "category": "data",
+      "summary": "Use the training-row count and predictor-feature count.",
+      "formula": "ratio = rows/features",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-missing-value-rate",
+      "title": "Missing Value Rate",
+      "category": "data",
+      "summary": "Count missing cells across the chosen data scope.",
+      "formula": "missing rate = missing values/total cells × 100%",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-entropy",
+      "title": "Entropy",
+      "category": "data",
+      "summary": "Calculate category probabilities from observed frequencies.",
+      "formula": "H(X) = −Σ p(x)log2 p(x)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-information-gain",
+      "title": "Information Gain",
+      "category": "data",
+      "summary": "Compare parent impurity with the weighted impurity after the split.",
+      "formula": "IG = H(parent) − Σ(weighted child entropy)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-gini-impurity",
+      "title": "Gini Impurity",
+      "category": "data",
+      "summary": "Calculate class proportions at a node.",
+      "formula": "Gini = 1 − Σpᵢ²",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-k-fold-split",
+      "title": "K Fold Split",
+      "category": "data",
+      "summary": "Choose k, keep folds disjoint, and use each fold once as validation.",
+      "formula": "Method: partition observations into k approximately equal folds",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-smote-planning",
+      "title": "SMOTE Planning",
+      "category": "data",
+      "summary": "Apply SMOTE only to the training portion after splitting; never synthesize validation/test observations.",
+      "formula": "Synthetic sample = xi + λ(xNN−xi), 0≤λ≤1",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-moving-average",
+      "title": "Moving Average",
+      "category": "data",
+      "summary": "Choose the window length k and average the observations in each window.",
+      "formula": "MA = sum of last k observations/k",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-exponential-smoothing",
+      "title": "Exponential Smoothing",
+      "category": "data",
+      "summary": "Choose α between 0 and 1 and define the initial smoothed value.",
+      "formula": "St = αXt + (1−α)St−1",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-sample-size",
+      "title": "Sample Size",
+      "category": "data",
+      "summary": "Choose confidence level z, expected proportion p and margin of error E; finite-population correction may be required.",
+      "formula": "n ≈ z²p(1−p)/E² for a large-population proportion estimate",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-margin-of-error",
+      "title": "Margin of Error",
+      "category": "data",
+      "summary": "Choose the confidence level and the correct standard error for the statistic.",
+      "formula": "MOE = critical value × standard error",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-confidence-interval",
+      "title": "Confidence Interval",
+      "category": "data",
+      "summary": "Use the distribution and degrees of freedom appropriate to the estimator.",
+      "formula": "estimate ± critical value × standard error",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-percentage-difference",
+      "title": "Percentage Difference",
+      "category": "math",
+      "summary": "Use when neither value is designated as the reference/baseline.",
+      "formula": "|A−B|/[(A+B)/2] × 100%",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-measurement-uncertainty",
+      "title": "Measurement Uncertainty",
+      "category": "math",
+      "summary": "Combine independent standard uncertainties by root-sum-square; correlated components require covariance terms.",
+      "formula": "Combined standard uncertainty = √(u1²+u2²+…) for independent components",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-significant-figures",
+      "title": "Significant Figures",
+      "category": "math",
+      "summary": "Enter a value and desired significant-figure count.",
+      "formula": "Method: retain the requested number of meaningful digits using the appropriate rounding rule",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-rounding-helper",
+      "title": "Rounding Helper",
+      "category": "math",
+      "summary": "Choose the rounding precision and verify units before reporting.",
+      "formula": "Method: round to the selected decimal place or significant figures",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-vector-magnitude",
+      "title": "Vector Magnitude",
+      "category": "math",
+      "summary": "Enter vector components.",
+      "formula": "|v| = √(vx²+vy²+vz²)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-vector-dot-product",
+      "title": "Vector Dot Product",
+      "category": "math",
+      "summary": "Multiply corresponding components and sum.",
+      "formula": "a·b = Σai bi",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-vector-cross-product",
+      "title": "Vector Cross Product",
+      "category": "math",
+      "summary": "Enter two 3D vectors; the result is perpendicular to both.",
+      "formula": "a×b = determinant of component matrix",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-polar-cartesian",
+      "title": "Polar Cartesian",
+      "category": "math",
+      "summary": "Enter radius and angle.",
+      "formula": "x = r cosθ; y = r sinθ",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-cartesian-polar",
+      "title": "Cartesian Polar",
+      "category": "math",
+      "summary": "Enter x and y coordinates.",
+      "formula": "r = √(x²+y²); θ = atan2(y,x)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-quadratic-equation",
+      "title": "Quadratic Equation",
+      "category": "math",
+      "summary": "Enter coefficients a, b and c with a ≠ 0.",
+      "formula": "x = (−b ± √(b²−4ac))/(2a)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-exponential-growth",
+      "title": "Exponential Growth",
+      "category": "math",
+      "summary": "Enter initial value and growth constant; for discrete compounding use the appropriate discrete model.",
+      "formula": "A(t) = A0e^(kt)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "method-logarithm",
+      "title": "Logarithm",
+      "category": "math",
+      "summary": "Enter positive x and a positive base other than 1.",
+      "formula": "log_b(x) = ln(x)/ln(b)",
+      "source": "cross-domain/legacy-source/mega-tools.js",
+      "kind": "reference-only",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
     }
   ]
 }
