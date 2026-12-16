@@ -1,3 +1,4 @@
+import {offlineNetworkDiagnostics} from './offline-network-diagnostics.mjs';
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readdir,readFile} from "node:fs/promises";
@@ -67,23 +68,28 @@ async function verifyBytes(url,expected,label){
 }
 
 async function verifyArtifact(){
-  const files=await artifactFiles(artifact);
+  const files=await artifactFiles(artifact),expectedAssets=new Map();
   assert.ok(files.some(path=>relative(artifact,path)==="index.html"),"Artifact is missing index.html");
   let next=0;
   await Promise.all(Array.from({length:Math.min(6,files.length)},async()=>{
     while(next<files.length){
       const path=files[next++],name=relative(artifact,path).split(sep).join("/");
       const url=new URL(name.split("/").map(encodeURIComponent).join("/"),site);
-      await verifyBytes(url,digest(await readFile(path)),name);
+      const expected=digest(await readFile(path));expectedAssets.set(url.pathname,expected);
+      await verifyBytes(url,expected,name);
     }
   }));
   await verifyBytes(site,digest(await readFile(join(artifact,"index.html"))),"directory entry point");
   console.log(`PASS artifact: SHA-256 matches for all ${files.length} files and the directory entry point`);
+  expectedAssets.set(site.pathname,digest(await readFile(join(artifact,"index.html"))));return expectedAssets;
 }
 
-async function verifyBrowser(){
+async function verifyBrowser(expectedAssets){
   browser=await chromium.launch({executablePath:process.env.PRODUCT_TEST_CHROMIUM||chromium.executablePath(),headless:true});
   const context=await browser.newContext({locale:"en-US",timezoneId:"UTC",viewport:{width:375,height:812}});
+  const offlineNetwork=offlineNetworkDiagnostics(site.origin,expectedAssets);
+  context.on("response",response=>offlineNetwork.response(response));
+  context.on("requestfailed",request=>offlineNetwork.requestFailed(request));
   const page=await context.newPage(),errors=[],external=[],failed=[],completed=[],offlineConsole=[];
   page.setDefaultTimeout(8_000);page.setDefaultNavigationTimeout(20_000);
   page.on("pageerror",error=>errors.push(error.message));
@@ -95,7 +101,7 @@ async function verifyBrowser(){
         const registration=await navigator.serviceWorker.getRegistration().catch(()=>null);
         return {build:document.querySelector('meta[name="adigun-offline-build"]')?.content,state:document.querySelector('.offline-status')?.dataset.offlineState,notice:document.querySelector('.offline-status .notice')?.textContent,active:registration?.active?.state,waiting:registration?.waiting?.state,installing:registration?.installing?.state};
       });
-      throw new Error("Native offline preparation did not reach ready: "+JSON.stringify({...state,consoleErrors:offlineConsole}),{cause:error});
+      throw new Error("Native offline preparation did not reach ready: "+JSON.stringify({...state,consoleErrors:offlineConsole,assetNetwork:await offlineNetwork.snapshot(),assetFailures:failed.slice(-20)}),{cause:error});
     }
   };
   context.on("request",request=>{
@@ -140,7 +146,7 @@ async function verifyBrowser(){
   const expectedBuild=(await readFile(join(artifact,"index.html"),"utf8")).match(/name="adigun-offline-build" content="([^"]+)"/)?.[1];
   assert.ok(expectedBuild,"Artifact offline build identity is required");
   assert.equal(await page.locator('meta[name="adigun-offline-build"]').getAttribute("content"),expectedBuild,"Browser entry must match the verified artifact");
-  await offlineReady();
+  try{await offlineReady();}finally{offlineNetwork.stop();}
   // Only calculator reference dates are synthetic; asset installation already completed.
   await page.clock.setFixedTime(new Date("2026-11-05T12:00:00Z"));
   assert.equal(await page.locator(".hb-brands a").count(),5);
@@ -323,7 +329,7 @@ async function verifyBrowser(){
 }
 
 try{
-  await verifyArtifact();await verifyBrowser();
+  const expectedAssets=await verifyArtifact();await verifyBrowser(expectedAssets);
   console.log(`PASS deployment verification: ${site.href} (${Math.round((Date.now()-started)/1000)}s)`);
 }catch(error){console.error("FAIL deployment verification:",error);process.exitCode=1;}
 finally{await browser?.close();clearTimeout(watchdog);}
