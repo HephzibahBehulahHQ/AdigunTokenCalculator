@@ -26,7 +26,7 @@ Every model has dedicated equations, named quantities, units, bounds and output 
 
 ## Interaction and privacy
 
-Only the selected form is visible. Drafts are independent for each model and the original form, remain in tab memory, and survive mode/language navigation. Switching models/languages clears readouts until explicit calculation. Editing invalidates results and export. Clear affects only the selected inverse model; the original Reset clears that workbench's saved modes. Examples require the labelled action and are marked in JSON. Exports retain model identity, inputs/results, actual units, equation and scope. No server, Global import, telemetry or automatic saving is introduced.
+Only the selected form is visible. Drafts are independent for each model and the original form, remain in tab memory, and survive mode/language navigation. Switching models/languages clears readouts until explicit calculation. The Enter shortcut applies to quantity inputs only; focused action buttons retain their native Enter/Space activation. Editing invalidates results and export. Clear affects only the selected inverse model; the original Reset clears that workbench's saved modes. Examples require the labelled action and are marked in JSON. Exports retain model identity, inputs/results, actual units, equation and scope. No server, Global import, telemetry or automatic saving is introduced.
 
 ## Validation and source coverage
 
