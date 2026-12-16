@@ -1,3 +1,4 @@
+import {mountReferenceGuide} from "./reference-guide.js";
 import "./company-footer.css";
 
 const COPY={
@@ -26,8 +27,9 @@ export function mountCompanyFooter(){
   const copyright=document.createElement("span");copyright.className="corporate-footer-copyright";
   const brands=document.createElement("nav");brands.className="footer-brands";brands.setAttribute("aria-label","Our five brands");for(const [icon,name] of [["⚡","Elektroniker"],["📈","Trading"],["🤖","AI"],["✝️","Evangelist"],["🏛️","Politics"]]){const link=document.createElement("a");link.href="https://hephzibahbehulah.com/products?brand="+name;link.textContent=icon;link.title=name;link.setAttribute("aria-label",name);brands.append(link)}const disclosure=document.createElement("details");disclosure.className="company-disclosure";const summary=document.createElement("summary");disclosure.append(summary,nav);row.append(help,brands,disclosure,copyright);footer.append(row);
   const dialog=document.createElement("dialog");dialog.className="corporate-help-dialog";dialog.innerHTML=`<h2 data-title></h2><p data-copy></p><button type="button" data-close></button>`;document.body.append(dialog);
+  const references=mountReferenceGuide(dialog);
   const close=dialog.querySelector("[data-close]");help.addEventListener("click",()=>dialog.showModal());close.addEventListener("click",()=>dialog.close());
-  function update(locale){const text=COPY[locale]||COPY.en;help.textContent=text.help;help.setAttribute("aria-label",text.help);summary.textContent="HB · AI · "+text.links;nav.setAttribute("aria-label",text.links);nav.replaceChildren();for(const [key,url] of LINKS){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=text[key]||({contact:"Contact",about:"About",github:"GitHub"}[key]);a.setAttribute("aria-label",text[key]||({contact:"Contact",about:"About",github:"GitHub"}[key]));nav.append(a);}copyright.textContent=`© ${new Date().getFullYear()} ${text.copyright}`;dialog.querySelector("[data-title]").textContent=text.dialog;dialog.querySelector("[data-copy]").textContent=text.intro;close.textContent=text.close;}
+  function update(locale){references.setLocale(locale);const text=COPY[locale]||COPY.en;help.textContent=text.help;help.setAttribute("aria-label",text.help);summary.textContent="HB · AI · "+text.links;nav.setAttribute("aria-label",text.links);nav.replaceChildren();for(const [key,url] of LINKS){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=text[key]||({contact:"Contact",about:"About",github:"GitHub"}[key]);a.setAttribute("aria-label",text[key]||({contact:"Contact",about:"About",github:"GitHub"}[key]));nav.append(a);}copyright.textContent=`© ${new Date().getFullYear()} ${text.copyright}`;dialog.querySelector("[data-title]").textContent=text.dialog;dialog.querySelector("[data-copy]").textContent=text.intro;close.textContent=text.close;}
   update(document.querySelector("#language")?.value||"en");
   document.querySelector("#language")?.addEventListener("change",event=>update(event.target.value));
   return row;

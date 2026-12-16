@@ -1,0 +1,3419 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "records": [
+    {
+      "id": "resource-figma",
+      "title": "Figma",
+      "category": "programming",
+      "summary": "Collaborative design tool for UI/UX prototyping.",
+      "url": "https://figma.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-kaggle",
+      "title": "Kaggle",
+      "category": "data",
+      "summary": "Datasets, competitions, and ML notebooks.",
+      "url": "https://kaggle.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-colab",
+      "title": "Google Colab",
+      "category": "data",
+      "summary": "Free cloud-based Python notebooks with GPU.",
+      "url": "https://colab.research.google.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-bigquery",
+      "title": "BigQuery",
+      "category": "data",
+      "summary": "Serverless data warehouse from Google Cloud.",
+      "url": "https://cloud.google.com/bigquery",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-tableau",
+      "title": "Tableau",
+      "category": "data",
+      "summary": "Business intelligence and data visualization.",
+      "url": "https://tableau.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-powerbi",
+      "title": "Power BI",
+      "category": "data",
+      "summary": "Microsoft business analytics service.",
+      "url": "https://powerbi.microsoft.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-database-star",
+      "title": "Database Star",
+      "category": "data",
+      "summary": "Free datasets for data science projects.",
+      "url": "https://database.star",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-allaboutcircuits",
+      "title": "All About Circuits",
+      "category": "electrical",
+      "summary": "Free electrical engineering textbooks and resources.",
+      "url": "https://allaboutcircuits.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-electronics-tutorials",
+      "title": "Electronics Tutorials",
+      "category": "electrical",
+      "summary": "Electronics tutorials and circuit theory.",
+      "url": "https://electronics-tutorials.ws",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-circuitlab",
+      "title": "CircuitLab",
+      "category": "electrical",
+      "summary": "Online circuit simulator and schematic editor.",
+      "url": "https://circuitlab.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-ti",
+      "title": "Texas Instruments",
+      "category": "electrical",
+      "summary": "Electronic components and reference designs.",
+      "url": "https://ti.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-arduino",
+      "title": "Arduino",
+      "category": "electrical",
+      "summary": "Open-source electronics platform.",
+      "url": "https://arduino.cc",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-raspberrypi",
+      "title": "Raspberry Pi",
+      "category": "electrical",
+      "summary": "Single-board computers for projects.",
+      "url": "https://raspberrypi.org",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-airbus",
+      "title": "Airbus Official",
+      "category": "aviation",
+      "summary": "Airbus aircraft and aerospace technology.",
+      "url": "https://airbus.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-faa",
+      "title": "FAA Resources",
+      "category": "aviation",
+      "summary": "Federal Aviation Administration resources.",
+      "url": "https://faa.gov",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-skybrary",
+      "title": "SKYbrary",
+      "category": "aviation",
+      "summary": "Aviation safety knowledge base.",
+      "url": "https://skybrary.aero",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-flightglobal",
+      "title": "FlightGlobal",
+      "category": "aviation",
+      "summary": "Aviation news and industry insights.",
+      "url": "https://flightglobal.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-openlibrary",
+      "title": "Open Library",
+      "category": "learning",
+      "summary": "Millions of free eBooks from the Internet Archive.",
+      "url": "https://openlibrary.org",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-gutenberg",
+      "title": "Project Gutenberg",
+      "category": "learning",
+      "summary": "Over 60,000 free classic eBooks.",
+      "url": "https://gutenberg.org",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-genz-bible",
+      "title": "GenZ Bible",
+      "category": "learning",
+      "summary": "Modern Bible reading platform for youth.",
+      "url": "https://genz-bible.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-biblegateway",
+      "title": "Bible Gateway",
+      "category": "learning",
+      "summary": "Read and search the Bible in multiple versions.",
+      "url": "https://biblegateway.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-homeassistant",
+      "title": "Home Assistant",
+      "category": "iot",
+      "summary": "Open-source home automation platform.",
+      "url": "https://home-assistant.io",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-iotforall",
+      "title": "IoT For All",
+      "category": "iot",
+      "summary": "IoT news, articles, and resources.",
+      "url": "https://iotforall.com",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "resource-eclipse-iot",
+      "title": "Eclipse IoT",
+      "category": "iot",
+      "summary": "Open-source IoT projects and tools.",
+      "url": "https://eclipse.org",
+      "source": "cross-domain/legacy-source/tree-data.js"
+    },
+    {
+      "id": "topic-power-law",
+      "title": "power law",
+      "category": "engineering",
+      "summary": "Electrical power from voltage and current.",
+      "formula": "P = V × I",
+      "related": [
+        "energy",
+        "efficiency"
+      ],
+      "details": {
+        "id": "power-law",
+        "cat": "engineering",
+        "desc": "Electrical power from voltage and current.",
+        "formula": "P = V × I",
+        "related": [
+          "energy",
+          "efficiency"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-energy-law",
+      "title": "energy law",
+      "category": "engineering",
+      "summary": "Energy from power and time.",
+      "formula": "E = P × t",
+      "related": [
+        "power",
+        "kwh"
+      ],
+      "details": {
+        "id": "energy-law",
+        "cat": "engineering",
+        "desc": "Energy from power and time.",
+        "formula": "E = P × t",
+        "related": [
+          "power",
+          "kwh"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-capacitor",
+      "title": "capacitor",
+      "category": "engineering",
+      "summary": "Capacitance stores electrical energy in an electric field.",
+      "formula": "Q = C × V",
+      "related": [
+        "reactance",
+        "energy"
+      ],
+      "details": {
+        "id": "capacitor",
+        "cat": "engineering",
+        "desc": "Capacitance stores electrical energy in an electric field.",
+        "formula": "Q = C × V",
+        "related": [
+          "reactance",
+          "energy"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-inductor",
+      "title": "inductor",
+      "category": "engineering",
+      "summary": "Inductance stores energy in a magnetic field.",
+      "formula": "V = L × di/dt",
+      "related": [
+        "inductive-reactance"
+      ],
+      "details": {
+        "id": "inductor",
+        "cat": "engineering",
+        "desc": "Inductance stores energy in a magnetic field.",
+        "formula": "V = L × di/dt",
+        "related": [
+          "inductive-reactance"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-impedance",
+      "title": "impedance",
+      "category": "engineering",
+      "summary": "Combined resistance and reactance magnitude.",
+      "formula": "Z = √(R² + X²)",
+      "related": [
+        "reactance",
+        "resistance"
+      ],
+      "details": {
+        "id": "impedance",
+        "cat": "engineering",
+        "desc": "Combined resistance and reactance magnitude.",
+        "formula": "Z = √(R² + X²)",
+        "related": [
+          "reactance",
+          "resistance"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-admittance",
+      "title": "admittance",
+      "category": "engineering",
+      "summary": "Inverse of impedance magnitude in simple AC analysis.",
+      "formula": "Y = 1/Z",
+      "related": [
+        "impedance"
+      ],
+      "details": {
+        "id": "admittance",
+        "cat": "engineering",
+        "desc": "Inverse of impedance magnitude in simple AC analysis.",
+        "formula": "Y = 1/Z",
+        "related": [
+          "impedance"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-conductivity",
+      "title": "conductivity",
+      "category": "engineering",
+      "summary": "Inverse of resistivity.",
+      "formula": "σ = 1/ρ",
+      "related": [
+        "resistivity"
+      ],
+      "details": {
+        "id": "conductivity",
+        "cat": "engineering",
+        "desc": "Inverse of resistivity.",
+        "formula": "σ = 1/ρ",
+        "related": [
+          "resistivity"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-real-power",
+      "title": "real power",
+      "category": "engineering",
+      "summary": "Useful/average AC power.",
+      "formula": "P = V × I × PF",
+      "related": [
+        "apparent-power"
+      ],
+      "details": {
+        "id": "real-power",
+        "cat": "engineering",
+        "desc": "Useful/average AC power.",
+        "formula": "P = V × I × PF",
+        "related": [
+          "apparent-power"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-three-phase-power",
+      "title": "three phase power",
+      "category": "engineering",
+      "summary": "Balanced three-phase real power.",
+      "formula": "P = √3 × V × I × PF",
+      "related": [
+        "power-factor"
+      ],
+      "details": {
+        "id": "three-phase-power",
+        "cat": "engineering",
+        "desc": "Balanced three-phase real power.",
+        "formula": "P = √3 × V × I × PF",
+        "related": [
+          "power-factor"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-decibel",
+      "title": "decibel",
+      "category": "engineering",
+      "summary": "Logarithmic ratio used for signal gain/loss.",
+      "formula": "dB = 20log10(Vout/Vin)",
+      "related": [
+        "gain"
+      ],
+      "details": {
+        "id": "decibel",
+        "cat": "engineering",
+        "desc": "Logarithmic ratio used for signal gain/loss.",
+        "formula": "dB = 20log10(Vout/Vin)",
+        "related": [
+          "gain"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-gain",
+      "title": "gain",
+      "category": "engineering",
+      "summary": "Ratio of output to input.",
+      "formula": "Gain = output/input",
+      "related": [
+        "decibel"
+      ],
+      "details": {
+        "id": "gain",
+        "cat": "engineering",
+        "desc": "Ratio of output to input.",
+        "formula": "Gain = output/input",
+        "related": [
+          "decibel"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-pwm",
+      "title": "pwm",
+      "category": "engineering",
+      "summary": "Pulse-width modulation controls average delivered power.",
+      "formula": "Duty = Ton/T × 100%",
+      "related": [
+        "duty-cycle"
+      ],
+      "details": {
+        "id": "pwm",
+        "cat": "engineering",
+        "desc": "Pulse-width modulation controls average delivered power.",
+        "formula": "Duty = Ton/T × 100%",
+        "related": [
+          "duty-cycle"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-duty-cycle",
+      "title": "duty cycle",
+      "category": "engineering",
+      "summary": "Percentage of a period a signal is high/on.",
+      "formula": "D = Ton/T × 100%",
+      "related": [
+        "pwm"
+      ],
+      "details": {
+        "id": "duty-cycle",
+        "cat": "engineering",
+        "desc": "Percentage of a period a signal is high/on.",
+        "formula": "D = Ton/T × 100%",
+        "related": [
+          "pwm"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-sampling",
+      "title": "sampling",
+      "category": "engineering",
+      "summary": "Converting a continuous signal into discrete samples.",
+      "formula": "fs = samples/second",
+      "related": [
+        "nyquist"
+      ],
+      "details": {
+        "id": "sampling",
+        "cat": "engineering",
+        "desc": "Converting a continuous signal into discrete samples.",
+        "formula": "fs = samples/second",
+        "related": [
+          "nyquist"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-adc",
+      "title": "adc",
+      "category": "engineering",
+      "summary": "Analog-to-digital conversion concept.",
+      "formula": "LSB ≈ Vref/(2^N)",
+      "related": [
+        "dac"
+      ],
+      "details": {
+        "id": "adc",
+        "cat": "engineering",
+        "desc": "Analog-to-digital conversion concept.",
+        "formula": "LSB ≈ Vref/(2^N)",
+        "related": [
+          "dac"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-dac",
+      "title": "dac",
+      "category": "engineering",
+      "summary": "Digital-to-analog conversion concept.",
+      "formula": "Vout depends on code and reference",
+      "related": [
+        "adc"
+      ],
+      "details": {
+        "id": "dac",
+        "cat": "engineering",
+        "desc": "Digital-to-analog conversion concept.",
+        "formula": "Vout depends on code and reference",
+        "related": [
+          "adc"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-rc-circuit",
+      "title": "rc circuit",
+      "category": "engineering",
+      "summary": "Resistor-capacitor time response.",
+      "formula": "τ = R × C",
+      "related": [
+        "lowpass",
+        "capacitor"
+      ],
+      "details": {
+        "id": "rc-circuit",
+        "cat": "engineering",
+        "desc": "Resistor-capacitor time response.",
+        "formula": "τ = R × C",
+        "related": [
+          "lowpass",
+          "capacitor"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-rl-circuit",
+      "title": "rl circuit",
+      "category": "engineering",
+      "summary": "Resistor-inductor time response.",
+      "formula": "τ = L/R",
+      "related": [
+        "inductor"
+      ],
+      "details": {
+        "id": "rl-circuit",
+        "cat": "engineering",
+        "desc": "Resistor-inductor time response.",
+        "formula": "τ = L/R",
+        "related": [
+          "inductor"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-rlc-circuit",
+      "title": "rlc circuit",
+      "category": "engineering",
+      "summary": "Second-order circuit with R, L and C.",
+      "formula": "f0 = 1/(2π√LC)",
+      "related": [
+        "resonance"
+      ],
+      "details": {
+        "id": "rlc-circuit",
+        "cat": "engineering",
+        "desc": "Second-order circuit with R, L and C.",
+        "formula": "f0 = 1/(2π√LC)",
+        "related": [
+          "resonance"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-resonance",
+      "title": "resonance",
+      "category": "engineering",
+      "summary": "Frequency where reactive effects can cancel in an RLC system.",
+      "formula": "XL = XC",
+      "related": [
+        "rlc-circuit"
+      ],
+      "details": {
+        "id": "resonance",
+        "cat": "engineering",
+        "desc": "Frequency where reactive effects can cancel in an RLC system.",
+        "formula": "XL = XC",
+        "related": [
+          "rlc-circuit"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-lowpass",
+      "title": "lowpass",
+      "category": "engineering",
+      "summary": "Passes lower frequencies and attenuates higher ones.",
+      "formula": "fc = 1/(2πRC) for RC",
+      "related": [
+        "highpass"
+      ],
+      "details": {
+        "id": "lowpass",
+        "cat": "engineering",
+        "desc": "Passes lower frequencies and attenuates higher ones.",
+        "formula": "fc = 1/(2πRC) for RC",
+        "related": [
+          "highpass"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-highpass",
+      "title": "highpass",
+      "category": "engineering",
+      "summary": "Passes higher frequencies and attenuates lower ones.",
+      "formula": "fc = 1/(2πRC) for RC",
+      "related": [
+        "lowpass"
+      ],
+      "details": {
+        "id": "highpass",
+        "cat": "engineering",
+        "desc": "Passes higher frequencies and attenuates lower ones.",
+        "formula": "fc = 1/(2πRC) for RC",
+        "related": [
+          "lowpass"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-bandpass",
+      "title": "bandpass",
+      "category": "engineering",
+      "summary": "Passes a selected frequency band.",
+      "formula": "Bandwidth = fhigh − flow",
+      "related": [
+        "notch"
+      ],
+      "details": {
+        "id": "bandpass",
+        "cat": "engineering",
+        "desc": "Passes a selected frequency band.",
+        "formula": "Bandwidth = fhigh − flow",
+        "related": [
+          "notch"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-notch-filter",
+      "title": "notch filter",
+      "category": "engineering",
+      "summary": "Rejects a narrow frequency band.",
+      "formula": "f0 = center frequency",
+      "related": [
+        "bandpass"
+      ],
+      "details": {
+        "id": "notch-filter",
+        "cat": "engineering",
+        "desc": "Rejects a narrow frequency band.",
+        "formula": "f0 = center frequency",
+        "related": [
+          "bandpass"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-motor-torque",
+      "title": "motor torque",
+      "category": "engineering",
+      "summary": "Torque from mechanical power and speed.",
+      "formula": "τ = P/ω",
+      "related": [
+        "rpm",
+        "motor-power"
+      ],
+      "details": {
+        "id": "motor-torque",
+        "cat": "engineering",
+        "desc": "Torque from mechanical power and speed.",
+        "formula": "τ = P/ω",
+        "related": [
+          "rpm",
+          "motor-power"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-motor-speed",
+      "title": "motor speed",
+      "category": "engineering",
+      "summary": "Rotational speed concept.",
+      "formula": "rpm = 60ω/(2π)",
+      "related": [
+        "motor-torque"
+      ],
+      "details": {
+        "id": "motor-speed",
+        "cat": "engineering",
+        "desc": "Rotational speed concept.",
+        "formula": "rpm = 60ω/(2π)",
+        "related": [
+          "motor-torque"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-motor-power",
+      "title": "motor power",
+      "category": "engineering",
+      "summary": "Mechanical power from torque and angular speed.",
+      "formula": "P = τω",
+      "related": [
+        "motor-torque"
+      ],
+      "details": {
+        "id": "motor-power",
+        "cat": "engineering",
+        "desc": "Mechanical power from torque and angular speed.",
+        "formula": "P = τω",
+        "related": [
+          "motor-torque"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-rpm",
+      "title": "rpm",
+      "category": "engineering",
+      "summary": "Revolutions per minute conversion.",
+      "formula": "ω = 2πrpm/60",
+      "related": [
+        "motor-speed"
+      ],
+      "details": {
+        "id": "rpm",
+        "cat": "engineering",
+        "desc": "Revolutions per minute conversion.",
+        "formula": "ω = 2πrpm/60",
+        "related": [
+          "motor-speed"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-motor-slip",
+      "title": "motor slip",
+      "category": "engineering",
+      "summary": "Induction motor slip relative to synchronous speed.",
+      "formula": "s = (Ns − Nr)/Ns",
+      "related": [
+        "motor-speed"
+      ],
+      "details": {
+        "id": "motor-slip",
+        "cat": "engineering",
+        "desc": "Induction motor slip relative to synchronous speed.",
+        "formula": "s = (Ns − Nr)/Ns",
+        "related": [
+          "motor-speed"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-pole-count",
+      "title": "pole count",
+      "category": "engineering",
+      "summary": "Synchronous speed relation to frequency and poles.",
+      "formula": "Ns = 120f/P",
+      "related": [
+        "frequency-rpm"
+      ],
+      "details": {
+        "id": "pole-count",
+        "cat": "engineering",
+        "desc": "Synchronous speed relation to frequency and poles.",
+        "formula": "Ns = 120f/P",
+        "related": [
+          "frequency-rpm"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-frequency-rpm",
+      "title": "frequency rpm",
+      "category": "engineering",
+      "summary": "Frequency and synchronous speed relation.",
+      "formula": "f = NsP/120",
+      "related": [
+        "pole-count"
+      ],
+      "details": {
+        "id": "frequency-rpm",
+        "cat": "engineering",
+        "desc": "Frequency and synchronous speed relation.",
+        "formula": "f = NsP/120",
+        "related": [
+          "pole-count"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-motor-efficiency",
+      "title": "motor efficiency",
+      "category": "engineering",
+      "summary": "Motor output versus input power.",
+      "formula": "η = Pout/Pin × 100%",
+      "related": [
+        "motor-power"
+      ],
+      "details": {
+        "id": "motor-efficiency",
+        "cat": "engineering",
+        "desc": "Motor output versus input power.",
+        "formula": "η = Pout/Pin × 100%",
+        "related": [
+          "motor-power"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-starting-current",
+      "title": "starting current",
+      "category": "engineering",
+      "summary": "Motor starting current is commonly higher than running current.",
+      "formula": "Use nameplate/design data",
+      "related": [
+        "motor-power"
+      ],
+      "details": {
+        "id": "starting-current",
+        "cat": "engineering",
+        "desc": "Motor starting current is commonly higher than running current.",
+        "formula": "Use nameplate/design data",
+        "related": [
+          "motor-power"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-voltage-drop",
+      "title": "voltage drop",
+      "category": "engineering",
+      "summary": "Voltage lost across resistance.",
+      "formula": "Vdrop = I × R",
+      "related": [
+        "cable-size"
+      ],
+      "details": {
+        "id": "voltage-drop",
+        "cat": "engineering",
+        "desc": "Voltage lost across resistance.",
+        "formula": "Vdrop = I × R",
+        "related": [
+          "cable-size"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-fault-current",
+      "title": "fault current",
+      "category": "engineering",
+      "summary": "Current available during a fault depends on source and impedance.",
+      "formula": "Ifault ≈ V/Z",
+      "related": [
+        "short-circuit"
+      ],
+      "details": {
+        "id": "fault-current",
+        "cat": "engineering",
+        "desc": "Current available during a fault depends on source and impedance.",
+        "formula": "Ifault ≈ V/Z",
+        "related": [
+          "short-circuit"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-loop-impedance",
+      "title": "loop impedance",
+      "category": "engineering",
+      "summary": "Total impedance in a fault loop.",
+      "formula": "Zloop = V/I",
+      "related": [
+        "fault-current"
+      ],
+      "details": {
+        "id": "loop-impedance",
+        "cat": "engineering",
+        "desc": "Total impedance in a fault loop.",
+        "formula": "Zloop = V/I",
+        "related": [
+          "fault-current"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-short-circuit",
+      "title": "short circuit",
+      "category": "engineering",
+      "summary": "Low-impedance fault condition.",
+      "formula": "I ≈ V/Z",
+      "related": [
+        "fault-current"
+      ],
+      "details": {
+        "id": "short-circuit",
+        "cat": "engineering",
+        "desc": "Low-impedance fault condition.",
+        "formula": "I ≈ V/Z",
+        "related": [
+          "fault-current"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-diode",
+      "title": "diode",
+      "category": "engineering",
+      "summary": "One-way semiconductor device model.",
+      "formula": "Forward/reverse behavior",
+      "related": [
+        "rectifier",
+        "zener"
+      ],
+      "details": {
+        "id": "diode",
+        "cat": "engineering",
+        "desc": "One-way semiconductor device model.",
+        "formula": "Forward/reverse behavior",
+        "related": [
+          "rectifier",
+          "zener"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-zener-diode",
+      "title": "zener diode",
+      "category": "engineering",
+      "summary": "Diode commonly used for voltage regulation/reference.",
+      "formula": "Vz ≈ regulated voltage",
+      "related": [
+        "diode"
+      ],
+      "details": {
+        "id": "zener-diode",
+        "cat": "engineering",
+        "desc": "Diode commonly used for voltage regulation/reference.",
+        "formula": "Vz ≈ regulated voltage",
+        "related": [
+          "diode"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-rectifier",
+      "title": "rectifier",
+      "category": "engineering",
+      "summary": "Converts AC to pulsating DC.",
+      "formula": "Topology determines output",
+      "related": [
+        "diode",
+        "filter"
+      ],
+      "details": {
+        "id": "rectifier",
+        "cat": "engineering",
+        "desc": "Converts AC to pulsating DC.",
+        "formula": "Topology determines output",
+        "related": [
+          "diode",
+          "filter"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-transistor",
+      "title": "transistor",
+      "category": "engineering",
+      "summary": "Semiconductor switching/amplification concept.",
+      "formula": "Depends on device and bias",
+      "related": [
+        "bjt",
+        "mosfet"
+      ],
+      "details": {
+        "id": "transistor",
+        "cat": "engineering",
+        "desc": "Semiconductor switching/amplification concept.",
+        "formula": "Depends on device and bias",
+        "related": [
+          "bjt",
+          "mosfet"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-bjt",
+      "title": "bjt",
+      "category": "engineering",
+      "summary": "Current-controlled transistor family.",
+      "formula": "Ic ≈ βIb in simple active model",
+      "related": [
+        "transistor"
+      ],
+      "details": {
+        "id": "bjt",
+        "cat": "engineering",
+        "desc": "Current-controlled transistor family.",
+        "formula": "Ic ≈ βIb in simple active model",
+        "related": [
+          "transistor"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-mosfet",
+      "title": "mosfet",
+      "category": "engineering",
+      "summary": "Voltage-controlled field-effect transistor.",
+      "formula": "Gate controls channel",
+      "related": [
+        "transistor",
+        "pwm"
+      ],
+      "details": {
+        "id": "mosfet",
+        "cat": "engineering",
+        "desc": "Voltage-controlled field-effect transistor.",
+        "formula": "Gate controls channel",
+        "related": [
+          "transistor",
+          "pwm"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-relay",
+      "title": "relay",
+      "category": "engineering",
+      "summary": "Electrically controlled switch.",
+      "formula": "Coil energizes contacts",
+      "related": [
+        "contactor"
+      ],
+      "details": {
+        "id": "relay",
+        "cat": "engineering",
+        "desc": "Electrically controlled switch.",
+        "formula": "Coil energizes contacts",
+        "related": [
+          "contactor"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-contactor",
+      "title": "contactor",
+      "category": "engineering",
+      "summary": "Power switching device for larger loads.",
+      "formula": "Coil controls main contacts",
+      "related": [
+        "relay",
+        "motor"
+      ],
+      "details": {
+        "id": "contactor",
+        "cat": "engineering",
+        "desc": "Power switching device for larger loads.",
+        "formula": "Coil controls main contacts",
+        "related": [
+          "relay",
+          "motor"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-plc",
+      "title": "plc",
+      "category": "engineering",
+      "summary": "Industrial controller executing logic against inputs/outputs.",
+      "formula": "Scan = read → logic → write",
+      "related": [
+        "ladder"
+      ],
+      "details": {
+        "id": "plc",
+        "cat": "engineering",
+        "desc": "Industrial controller executing logic against inputs/outputs.",
+        "formula": "Scan = read → logic → write",
+        "related": [
+          "ladder"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-ladder-logic",
+      "title": "ladder logic",
+      "category": "engineering",
+      "summary": "Graphical PLC programming style.",
+      "formula": "Contacts/coils represent logic",
+      "related": [
+        "plc"
+      ],
+      "details": {
+        "id": "ladder-logic",
+        "cat": "engineering",
+        "desc": "Graphical PLC programming style.",
+        "formula": "Contacts/coils represent logic",
+        "related": [
+          "plc"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-sensor",
+      "title": "sensor",
+      "category": "engineering",
+      "summary": "Device that measures a physical quantity.",
+      "formula": "Input signal depends on sensor",
+      "related": [
+        "actuator"
+      ],
+      "details": {
+        "id": "sensor",
+        "cat": "engineering",
+        "desc": "Device that measures a physical quantity.",
+        "formula": "Input signal depends on sensor",
+        "related": [
+          "actuator"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-actuator",
+      "title": "actuator",
+      "category": "engineering",
+      "summary": "Device that converts control into physical action.",
+      "formula": "Output depends on actuator",
+      "related": [
+        "sensor"
+      ],
+      "details": {
+        "id": "actuator",
+        "cat": "engineering",
+        "desc": "Device that converts control into physical action.",
+        "formula": "Output depends on actuator",
+        "related": [
+          "sensor"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-pid",
+      "title": "pid",
+      "category": "engineering",
+      "summary": "Feedback controller using proportional, integral and derivative terms.",
+      "formula": "u = Kp e + Ki∫e dt + Kd de/dt",
+      "related": [
+        "pid-p",
+        "pid-i",
+        "pid-d"
+      ],
+      "details": {
+        "id": "pid",
+        "cat": "engineering",
+        "desc": "Feedback controller using proportional, integral and derivative terms.",
+        "formula": "u = Kp e + Ki∫e dt + Kd de/dt",
+        "related": [
+          "pid-p",
+          "pid-i",
+          "pid-d"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-setpoint",
+      "title": "setpoint",
+      "category": "engineering",
+      "summary": "Desired process value in feedback control.",
+      "formula": "SP = target",
+      "related": [
+        "process-value",
+        "control-error"
+      ],
+      "details": {
+        "id": "setpoint",
+        "cat": "engineering",
+        "desc": "Desired process value in feedback control.",
+        "formula": "SP = target",
+        "related": [
+          "process-value",
+          "control-error"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-process-value",
+      "title": "process value",
+      "category": "engineering",
+      "summary": "Measured current process value.",
+      "formula": "PV = measurement",
+      "related": [
+        "setpoint",
+        "control-error"
+      ],
+      "details": {
+        "id": "process-value",
+        "cat": "engineering",
+        "desc": "Measured current process value.",
+        "formula": "PV = measurement",
+        "related": [
+          "setpoint",
+          "control-error"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-control-error",
+      "title": "control error",
+      "category": "engineering",
+      "summary": "Difference between target and measured value.",
+      "formula": "e = SP − PV",
+      "related": [
+        "setpoint"
+      ],
+      "details": {
+        "id": "control-error",
+        "cat": "engineering",
+        "desc": "Difference between target and measured value.",
+        "formula": "e = SP − PV",
+        "related": [
+          "setpoint"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-pid-p",
+      "title": "pid p",
+      "category": "engineering",
+      "summary": "Proportional controller term.",
+      "formula": "Pterm = Kp × e",
+      "related": [
+        "pid"
+      ],
+      "details": {
+        "id": "pid-p",
+        "cat": "engineering",
+        "desc": "Proportional controller term.",
+        "formula": "Pterm = Kp × e",
+        "related": [
+          "pid"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-pid-i",
+      "title": "pid i",
+      "category": "engineering",
+      "summary": "Integral controller term.",
+      "formula": "Iterm = Ki∫e dt",
+      "related": [
+        "pid"
+      ],
+      "details": {
+        "id": "pid-i",
+        "cat": "engineering",
+        "desc": "Integral controller term.",
+        "formula": "Iterm = Ki∫e dt",
+        "related": [
+          "pid"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-pid-d",
+      "title": "pid d",
+      "category": "engineering",
+      "summary": "Derivative controller term.",
+      "formula": "Dterm = Kd de/dt",
+      "related": [
+        "pid"
+      ],
+      "details": {
+        "id": "pid-d",
+        "cat": "engineering",
+        "desc": "Derivative controller term.",
+        "formula": "Dterm = Kd de/dt",
+        "related": [
+          "pid"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-unit-conversion",
+      "title": "unit conversion",
+      "category": "engineering",
+      "summary": "Convert between compatible measurement units.",
+      "formula": "CONVERT value from to",
+      "related": [
+        "length",
+        "mass",
+        "time"
+      ],
+      "details": {
+        "id": "unit-conversion",
+        "cat": "engineering",
+        "desc": "Convert between compatible measurement units.",
+        "formula": "CONVERT value from to",
+        "related": [
+          "length",
+          "mass",
+          "time"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-length",
+      "title": "length",
+      "category": "engineering",
+      "summary": "Distance conversion family.",
+      "formula": "m,cm,mm,km,in,ft,yd,mi",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "length",
+        "cat": "engineering",
+        "desc": "Distance conversion family.",
+        "formula": "m,cm,mm,km,in,ft,yd,mi",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-mass",
+      "title": "mass",
+      "category": "engineering",
+      "summary": "Mass conversion family.",
+      "formula": "kg,g,mg,lb,oz",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "mass",
+        "cat": "engineering",
+        "desc": "Mass conversion family.",
+        "formula": "kg,g,mg,lb,oz",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-time",
+      "title": "time",
+      "category": "engineering",
+      "summary": "Time conversion family.",
+      "formula": "s,min,h,day,ms",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "time",
+        "cat": "engineering",
+        "desc": "Time conversion family.",
+        "formula": "s,min,h,day,ms",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-temperature",
+      "title": "temperature",
+      "category": "engineering",
+      "summary": "Temperature conversion family.",
+      "formula": "C,F,K",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "temperature",
+        "cat": "engineering",
+        "desc": "Temperature conversion family.",
+        "formula": "C,F,K",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-pressure",
+      "title": "pressure",
+      "category": "engineering",
+      "summary": "Pressure conversion family.",
+      "formula": "Pa,kPa,bar,psi",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "pressure",
+        "cat": "engineering",
+        "desc": "Pressure conversion family.",
+        "formula": "Pa,kPa,bar,psi",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-area",
+      "title": "area",
+      "category": "engineering",
+      "summary": "Area conversion family.",
+      "formula": "m2,cm2,ft2,in2",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "area",
+        "cat": "engineering",
+        "desc": "Area conversion family.",
+        "formula": "m2,cm2,ft2,in2",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-volume",
+      "title": "volume",
+      "category": "engineering",
+      "summary": "Volume conversion family.",
+      "formula": "L,mL,m3,gal",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "volume",
+        "cat": "engineering",
+        "desc": "Volume conversion family.",
+        "formula": "L,mL,m3,gal",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-speed",
+      "title": "speed",
+      "category": "engineering",
+      "summary": "Speed conversion family.",
+      "formula": "m/s,km/h,mph",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "speed",
+        "cat": "engineering",
+        "desc": "Speed conversion family.",
+        "formula": "m/s,km/h,mph",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-torque",
+      "title": "torque",
+      "category": "engineering",
+      "summary": "Torque conversion family.",
+      "formula": "Nm,lbft",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "torque",
+        "cat": "engineering",
+        "desc": "Torque conversion family.",
+        "formula": "Nm,lbft",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-frequency",
+      "title": "frequency",
+      "category": "engineering",
+      "summary": "Frequency conversion family.",
+      "formula": "Hz,kHz,MHz,GHz",
+      "related": [
+        "unit-conversion"
+      ],
+      "details": {
+        "id": "frequency",
+        "cat": "engineering",
+        "desc": "Frequency conversion family.",
+        "formula": "Hz,kHz,MHz,GHz",
+        "related": [
+          "unit-conversion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-json",
+      "title": "json",
+      "category": "web",
+      "summary": "Structured data notation commonly used by APIs.",
+      "formula": "Objects, arrays, primitives",
+      "related": [
+        "api"
+      ],
+      "details": {
+        "id": "json",
+        "cat": "web",
+        "desc": "Structured data notation commonly used by APIs.",
+        "formula": "Objects, arrays, primitives",
+        "related": [
+          "api"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-json-validation",
+      "title": "json validation",
+      "category": "web",
+      "summary": "Checks whether JSON text is syntactically valid.",
+      "formula": "JSON.parse concept",
+      "related": [
+        "json"
+      ],
+      "details": {
+        "id": "json-validation",
+        "cat": "web",
+        "desc": "Checks whether JSON text is syntactically valid.",
+        "formula": "JSON.parse concept",
+        "related": [
+          "json"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-json-format",
+      "title": "json format",
+      "category": "web",
+      "summary": "Pretty-print JSON for readability.",
+      "formula": "Indent nested structures",
+      "related": [
+        "json"
+      ],
+      "details": {
+        "id": "json-format",
+        "cat": "web",
+        "desc": "Pretty-print JSON for readability.",
+        "formula": "Indent nested structures",
+        "related": [
+          "json"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-json-minify",
+      "title": "json minify",
+      "category": "web",
+      "summary": "Remove unnecessary JSON whitespace.",
+      "formula": "Compact representation",
+      "related": [
+        "json"
+      ],
+      "details": {
+        "id": "json-minify",
+        "cat": "web",
+        "desc": "Remove unnecessary JSON whitespace.",
+        "formula": "Compact representation",
+        "related": [
+          "json"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-html-escape",
+      "title": "html escape",
+      "category": "web",
+      "summary": "Encode special HTML characters to reduce markup interpretation.",
+      "formula": "&lt; &gt; &amp; etc.",
+      "related": [
+        "xss"
+      ],
+      "details": {
+        "id": "html-escape",
+        "cat": "web",
+        "desc": "Encode special HTML characters to reduce markup interpretation.",
+        "formula": "&lt; &gt; &amp; etc.",
+        "related": [
+          "xss"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-url-encode",
+      "title": "url encode",
+      "category": "web",
+      "summary": "Percent-encode URL component data.",
+      "formula": "encodeURIComponent concept",
+      "related": [
+        "url-decode"
+      ],
+      "details": {
+        "id": "url-encode",
+        "cat": "web",
+        "desc": "Percent-encode URL component data.",
+        "formula": "encodeURIComponent concept",
+        "related": [
+          "url-decode"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-url-decode",
+      "title": "url decode",
+      "category": "web",
+      "summary": "Decode percent-encoded URL data.",
+      "formula": "decodeURIComponent concept",
+      "related": [
+        "url-encode"
+      ],
+      "details": {
+        "id": "url-decode",
+        "cat": "web",
+        "desc": "Decode percent-encoded URL data.",
+        "formula": "decodeURIComponent concept",
+        "related": [
+          "url-encode"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-data-science",
+      "title": "data science",
+      "category": "data",
+      "summary": "Use data to describe, test and communicate patterns.",
+      "formula": "Clean → analyse → validate",
+      "related": [
+        "statistics"
+      ],
+      "details": {
+        "id": "data-science",
+        "cat": "data",
+        "desc": "Use data to describe, test and communicate patterns.",
+        "formula": "Clean → analyse → validate",
+        "related": [
+          "statistics"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-mean",
+      "title": "mean",
+      "category": "data",
+      "summary": "Arithmetic average.",
+      "formula": "sum/n",
+      "related": [
+        "median"
+      ],
+      "details": {
+        "id": "mean",
+        "cat": "data",
+        "desc": "Arithmetic average.",
+        "formula": "sum/n",
+        "related": [
+          "median"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-median",
+      "title": "median",
+      "category": "data",
+      "summary": "Middle ordered value.",
+      "formula": "50th percentile",
+      "related": [
+        "mean"
+      ],
+      "details": {
+        "id": "median",
+        "cat": "data",
+        "desc": "Middle ordered value.",
+        "formula": "50th percentile",
+        "related": [
+          "mean"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-mode",
+      "title": "mode",
+      "category": "data",
+      "summary": "Most frequent value.",
+      "formula": "Highest frequency",
+      "related": [
+        "mean"
+      ],
+      "details": {
+        "id": "mode",
+        "cat": "data",
+        "desc": "Most frequent value.",
+        "formula": "Highest frequency",
+        "related": [
+          "mean"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-range",
+      "title": "range",
+      "category": "data",
+      "summary": "Difference between maximum and minimum.",
+      "formula": "max − min",
+      "related": [
+        "iqr"
+      ],
+      "details": {
+        "id": "range",
+        "cat": "data",
+        "desc": "Difference between maximum and minimum.",
+        "formula": "max − min",
+        "related": [
+          "iqr"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-variance",
+      "title": "variance",
+      "category": "data",
+      "summary": "Average squared deviation from the mean.",
+      "formula": "Σ(x−μ)²/n",
+      "related": [
+        "std"
+      ],
+      "details": {
+        "id": "variance",
+        "cat": "data",
+        "desc": "Average squared deviation from the mean.",
+        "formula": "Σ(x−μ)²/n",
+        "related": [
+          "std"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-standard-deviation",
+      "title": "standard deviation",
+      "category": "data",
+      "summary": "Square root of variance.",
+      "formula": "σ = √variance",
+      "related": [
+        "variance"
+      ],
+      "details": {
+        "id": "standard-deviation",
+        "cat": "data",
+        "desc": "Square root of variance.",
+        "formula": "σ = √variance",
+        "related": [
+          "variance"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-zscore",
+      "title": "zscore",
+      "category": "data",
+      "summary": "Standardized distance from a mean.",
+      "formula": "z = (x−μ)/σ",
+      "related": [
+        "standardize"
+      ],
+      "details": {
+        "id": "zscore",
+        "cat": "data",
+        "desc": "Standardized distance from a mean.",
+        "formula": "z = (x−μ)/σ",
+        "related": [
+          "standardize"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-percentile",
+      "title": "percentile",
+      "category": "data",
+      "summary": "Value below which a chosen percentage of observations fall.",
+      "formula": "P-th percentile",
+      "related": [
+        "quartile"
+      ],
+      "details": {
+        "id": "percentile",
+        "cat": "data",
+        "desc": "Value below which a chosen percentage of observations fall.",
+        "formula": "P-th percentile",
+        "related": [
+          "quartile"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-quartile",
+      "title": "quartile",
+      "category": "data",
+      "summary": "Division of ordered data into four parts.",
+      "formula": "Q1, Q2, Q3",
+      "related": [
+        "iqr"
+      ],
+      "details": {
+        "id": "quartile",
+        "cat": "data",
+        "desc": "Division of ordered data into four parts.",
+        "formula": "Q1, Q2, Q3",
+        "related": [
+          "iqr"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-iqr",
+      "title": "iqr",
+      "category": "data",
+      "summary": "Interquartile range.",
+      "formula": "IQR = Q3 − Q1",
+      "related": [
+        "quartile",
+        "outlier"
+      ],
+      "details": {
+        "id": "iqr",
+        "cat": "data",
+        "desc": "Interquartile range.",
+        "formula": "IQR = Q3 − Q1",
+        "related": [
+          "quartile",
+          "outlier"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-mad",
+      "title": "mad",
+      "category": "data",
+      "summary": "Mean absolute deviation from the mean.",
+      "formula": "MAD = mean(|x−μ|)",
+      "related": [
+        "outlier"
+      ],
+      "details": {
+        "id": "mad",
+        "cat": "data",
+        "desc": "Mean absolute deviation from the mean.",
+        "formula": "MAD = mean(|x−μ|)",
+        "related": [
+          "outlier"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-covariance",
+      "title": "covariance",
+      "category": "data",
+      "summary": "Direction of joint variation of two variables.",
+      "formula": "Sign indicates co-movement direction",
+      "related": [
+        "correlation"
+      ],
+      "details": {
+        "id": "covariance",
+        "cat": "data",
+        "desc": "Direction of joint variation of two variables.",
+        "formula": "Sign indicates co-movement direction",
+        "related": [
+          "correlation"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-correlation",
+      "title": "correlation",
+      "category": "data",
+      "summary": "Standardized measure of linear association.",
+      "formula": "r ∈ [−1,1]",
+      "related": [
+        "covariance"
+      ],
+      "details": {
+        "id": "correlation",
+        "cat": "data",
+        "desc": "Standardized measure of linear association.",
+        "formula": "r ∈ [−1,1]",
+        "related": [
+          "covariance"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-skewness",
+      "title": "skewness",
+      "category": "data",
+      "summary": "Asymmetry measure of a distribution.",
+      "formula": "Sign indicates tail direction in common definitions",
+      "related": [
+        "distribution"
+      ],
+      "details": {
+        "id": "skewness",
+        "cat": "data",
+        "desc": "Asymmetry measure of a distribution.",
+        "formula": "Sign indicates tail direction in common definitions",
+        "related": [
+          "distribution"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-kurtosis",
+      "title": "kurtosis",
+      "category": "data",
+      "summary": "Tail/peakedness statistic with multiple conventions.",
+      "formula": "Definition matters",
+      "related": [
+        "distribution"
+      ],
+      "details": {
+        "id": "kurtosis",
+        "cat": "data",
+        "desc": "Tail/peakedness statistic with multiple conventions.",
+        "formula": "Definition matters",
+        "related": [
+          "distribution"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-normalize",
+      "title": "normalize",
+      "category": "data",
+      "summary": "Scale values into a chosen range.",
+      "formula": "Min-max is common",
+      "related": [
+        "minmax"
+      ],
+      "details": {
+        "id": "normalize",
+        "cat": "data",
+        "desc": "Scale values into a chosen range.",
+        "formula": "Min-max is common",
+        "related": [
+          "minmax"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-standardize",
+      "title": "standardize",
+      "category": "data",
+      "summary": "Transform to mean 0 and standard deviation 1.",
+      "formula": "z = (x−μ)/σ",
+      "related": [
+        "zscore"
+      ],
+      "details": {
+        "id": "standardize",
+        "cat": "data",
+        "desc": "Transform to mean 0 and standard deviation 1.",
+        "formula": "z = (x−μ)/σ",
+        "related": [
+          "zscore"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-minmax",
+      "title": "minmax",
+      "category": "data",
+      "summary": "Scale values to a range such as 0–1.",
+      "formula": "(x−min)/(max−min)",
+      "related": [
+        "normalize"
+      ],
+      "details": {
+        "id": "minmax",
+        "cat": "data",
+        "desc": "Scale values to a range such as 0–1.",
+        "formula": "(x−min)/(max−min)",
+        "related": [
+          "normalize"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-outlier",
+      "title": "outlier",
+      "category": "data",
+      "summary": "Observation unusually distant from the bulk under a chosen rule.",
+      "formula": "IQR/z-score are common heuristics",
+      "related": [
+        "iqr",
+        "zscore"
+      ],
+      "details": {
+        "id": "outlier",
+        "cat": "data",
+        "desc": "Observation unusually distant from the bulk under a chosen rule.",
+        "formula": "IQR/z-score are common heuristics",
+        "related": [
+          "iqr",
+          "zscore"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-distribution",
+      "title": "distribution",
+      "category": "data",
+      "summary": "Pattern describing how values are distributed.",
+      "formula": "Histogram/summary statistics",
+      "related": [
+        "skewness",
+        "kurtosis"
+      ],
+      "details": {
+        "id": "distribution",
+        "cat": "data",
+        "desc": "Pattern describing how values are distributed.",
+        "formula": "Histogram/summary statistics",
+        "related": [
+          "skewness",
+          "kurtosis"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-accuracy",
+      "title": "accuracy",
+      "category": "data",
+      "summary": "Classification fraction correct.",
+      "formula": "(TP+TN)/(TP+TN+FP+FN)",
+      "related": [
+        "confusion"
+      ],
+      "details": {
+        "id": "accuracy",
+        "cat": "data",
+        "desc": "Classification fraction correct.",
+        "formula": "(TP+TN)/(TP+TN+FP+FN)",
+        "related": [
+          "confusion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-precision",
+      "title": "precision",
+      "category": "data",
+      "summary": "Fraction of predicted positives that are true positives.",
+      "formula": "TP/(TP+FP)",
+      "related": [
+        "recall"
+      ],
+      "details": {
+        "id": "precision",
+        "cat": "data",
+        "desc": "Fraction of predicted positives that are true positives.",
+        "formula": "TP/(TP+FP)",
+        "related": [
+          "recall"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-recall",
+      "title": "recall",
+      "category": "data",
+      "summary": "Fraction of actual positives found.",
+      "formula": "TP/(TP+FN)",
+      "related": [
+        "precision"
+      ],
+      "details": {
+        "id": "recall",
+        "cat": "data",
+        "desc": "Fraction of actual positives found.",
+        "formula": "TP/(TP+FN)",
+        "related": [
+          "precision"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-f1",
+      "title": "f1",
+      "category": "data",
+      "summary": "Harmonic mean of precision and recall.",
+      "formula": "2PR/(P+R)",
+      "related": [
+        "precision",
+        "recall"
+      ],
+      "details": {
+        "id": "f1",
+        "cat": "data",
+        "desc": "Harmonic mean of precision and recall.",
+        "formula": "2PR/(P+R)",
+        "related": [
+          "precision",
+          "recall"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-confusion-matrix",
+      "title": "confusion matrix",
+      "category": "data",
+      "summary": "Table of TP, TN, FP and FN.",
+      "formula": "Four classification outcomes",
+      "related": [
+        "accuracy"
+      ],
+      "details": {
+        "id": "confusion-matrix",
+        "cat": "data",
+        "desc": "Table of TP, TN, FP and FN.",
+        "formula": "Four classification outcomes",
+        "related": [
+          "accuracy"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-mae",
+      "title": "mae",
+      "category": "data",
+      "summary": "Mean absolute error.",
+      "formula": "mean(|y−ŷ|)",
+      "related": [
+        "mse"
+      ],
+      "details": {
+        "id": "mae",
+        "cat": "data",
+        "desc": "Mean absolute error.",
+        "formula": "mean(|y−ŷ|)",
+        "related": [
+          "mse"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-mse",
+      "title": "mse",
+      "category": "data",
+      "summary": "Mean squared error.",
+      "formula": "mean((y−ŷ)²)",
+      "related": [
+        "rmse"
+      ],
+      "details": {
+        "id": "mse",
+        "cat": "data",
+        "desc": "Mean squared error.",
+        "formula": "mean((y−ŷ)²)",
+        "related": [
+          "rmse"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-rmse",
+      "title": "rmse",
+      "category": "data",
+      "summary": "Square root of mean squared error.",
+      "formula": "√MSE",
+      "related": [
+        "mse"
+      ],
+      "details": {
+        "id": "rmse",
+        "cat": "data",
+        "desc": "Square root of mean squared error.",
+        "formula": "√MSE",
+        "related": [
+          "mse"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-r2",
+      "title": "r2",
+      "category": "data",
+      "summary": "Coefficient of determination.",
+      "formula": "1 − SSE/SST",
+      "related": [
+        "mse"
+      ],
+      "details": {
+        "id": "r2",
+        "cat": "data",
+        "desc": "Coefficient of determination.",
+        "formula": "1 − SSE/SST",
+        "related": [
+          "mse"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-mape",
+      "title": "mape",
+      "category": "data",
+      "summary": "Mean absolute percentage error.",
+      "formula": "mean(|(y−ŷ)/y|)×100%",
+      "related": [
+        "mae"
+      ],
+      "details": {
+        "id": "mape",
+        "cat": "data",
+        "desc": "Mean absolute percentage error.",
+        "formula": "mean(|(y−ŷ)/y|)×100%",
+        "related": [
+          "mae"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-roc",
+      "title": "roc",
+      "category": "data",
+      "summary": "Receiver operating characteristic curve.",
+      "formula": "TPR versus FPR across thresholds",
+      "related": [
+        "auc"
+      ],
+      "details": {
+        "id": "roc",
+        "cat": "data",
+        "desc": "Receiver operating characteristic curve.",
+        "formula": "TPR versus FPR across thresholds",
+        "related": [
+          "auc"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-auc",
+      "title": "auc",
+      "category": "data",
+      "summary": "Area under a curve, commonly ROC AUC for ranking quality.",
+      "formula": "Area under ROC curve",
+      "related": [
+        "roc"
+      ],
+      "details": {
+        "id": "auc",
+        "cat": "data",
+        "desc": "Area under a curve, commonly ROC AUC for ranking quality.",
+        "formula": "Area under ROC curve",
+        "related": [
+          "roc"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-logloss",
+      "title": "logloss",
+      "category": "data",
+      "summary": "Probabilistic classification loss.",
+      "formula": "Penalizes confident wrong probabilities",
+      "related": [
+        "classification"
+      ],
+      "details": {
+        "id": "logloss",
+        "cat": "data",
+        "desc": "Probabilistic classification loss.",
+        "formula": "Penalizes confident wrong probabilities",
+        "related": [
+          "classification"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-normalization",
+      "title": "normalization",
+      "category": "data",
+      "summary": "General family of scaling transformations.",
+      "formula": "Choose based on model/data needs",
+      "related": [
+        "normalize"
+      ],
+      "details": {
+        "id": "normalization",
+        "cat": "data",
+        "desc": "General family of scaling transformations.",
+        "formula": "Choose based on model/data needs",
+        "related": [
+          "normalize"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-classification",
+      "title": "classification",
+      "category": "data",
+      "summary": "Predict categorical outcomes.",
+      "formula": "Classes + decision rule",
+      "related": [
+        "confusion"
+      ],
+      "details": {
+        "id": "classification",
+        "cat": "data",
+        "desc": "Predict categorical outcomes.",
+        "formula": "Classes + decision rule",
+        "related": [
+          "confusion"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-regression",
+      "title": "regression",
+      "category": "data",
+      "summary": "Predict numeric outcomes.",
+      "formula": "Continuous target",
+      "related": [
+        "mae",
+        "rmse"
+      ],
+      "details": {
+        "id": "regression",
+        "cat": "data",
+        "desc": "Predict numeric outcomes.",
+        "formula": "Continuous target",
+        "related": [
+          "mae",
+          "rmse"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-feature",
+      "title": "feature",
+      "category": "data",
+      "summary": "Input variable used by a model.",
+      "formula": "X column/measurement",
+      "related": [
+        "target"
+      ],
+      "details": {
+        "id": "feature",
+        "cat": "data",
+        "desc": "Input variable used by a model.",
+        "formula": "X column/measurement",
+        "related": [
+          "target"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-target",
+      "title": "target",
+      "category": "data",
+      "summary": "Value a supervised model tries to predict.",
+      "formula": "y label",
+      "related": [
+        "feature"
+      ],
+      "details": {
+        "id": "target",
+        "cat": "data",
+        "desc": "Value a supervised model tries to predict.",
+        "formula": "y label",
+        "related": [
+          "feature"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-overfitting",
+      "title": "overfitting",
+      "category": "data",
+      "summary": "Model fits training data too closely and generalizes poorly.",
+      "formula": "Validation and regularization help",
+      "related": [
+        "underfitting"
+      ],
+      "details": {
+        "id": "overfitting",
+        "cat": "data",
+        "desc": "Model fits training data too closely and generalizes poorly.",
+        "formula": "Validation and regularization help",
+        "related": [
+          "underfitting"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-underfitting",
+      "title": "underfitting",
+      "category": "data",
+      "summary": "Model is too simple to capture useful patterns.",
+      "formula": "Improve representation/model complexity",
+      "related": [
+        "overfitting"
+      ],
+      "details": {
+        "id": "underfitting",
+        "cat": "data",
+        "desc": "Model is too simple to capture useful patterns.",
+        "formula": "Improve representation/model complexity",
+        "related": [
+          "overfitting"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-cross-validation",
+      "title": "cross validation",
+      "category": "data",
+      "summary": "Repeated train/validation splits for model assessment.",
+      "formula": "K-fold is common",
+      "related": [
+        "overfitting"
+      ],
+      "details": {
+        "id": "cross-validation",
+        "cat": "data",
+        "desc": "Repeated train/validation splits for model assessment.",
+        "formula": "K-fold is common",
+        "related": [
+          "overfitting"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-train-test-split",
+      "title": "train test split",
+      "category": "data",
+      "summary": "Separate data for learning and final evaluation.",
+      "formula": "Avoid leakage",
+      "related": [
+        "cross-validation"
+      ],
+      "details": {
+        "id": "train-test-split",
+        "cat": "data",
+        "desc": "Separate data for learning and final evaluation.",
+        "formula": "Avoid leakage",
+        "related": [
+          "cross-validation"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-data-leakage",
+      "title": "data leakage",
+      "category": "data",
+      "summary": "Information from outside the training boundary improperly influences a model.",
+      "formula": "Split before fitting transforms where appropriate",
+      "related": [
+        "train-test-split"
+      ],
+      "details": {
+        "id": "data-leakage",
+        "cat": "data",
+        "desc": "Information from outside the training boundary improperly influences a model.",
+        "formula": "Split before fitting transforms where appropriate",
+        "related": [
+          "train-test-split"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-missing-values",
+      "title": "missing values",
+      "category": "data",
+      "summary": "Absent observations requiring a defined handling strategy.",
+      "formula": "Drop, impute or model explicitly",
+      "related": [
+        "data-cleaning"
+      ],
+      "details": {
+        "id": "missing-values",
+        "cat": "data",
+        "desc": "Absent observations requiring a defined handling strategy.",
+        "formula": "Drop, impute or model explicitly",
+        "related": [
+          "data-cleaning"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-categorical-data",
+      "title": "categorical data",
+      "category": "data",
+      "summary": "Variables represented by categories.",
+      "formula": "Encode according to model and meaning",
+      "related": [
+        "feature"
+      ],
+      "details": {
+        "id": "categorical-data",
+        "cat": "data",
+        "desc": "Variables represented by categories.",
+        "formula": "Encode according to model and meaning",
+        "related": [
+          "feature"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-numerical-data",
+      "title": "numerical data",
+      "category": "data",
+      "summary": "Quantitative values.",
+      "formula": "Continuous or discrete",
+      "related": [
+        "feature"
+      ],
+      "details": {
+        "id": "numerical-data",
+        "cat": "data",
+        "desc": "Quantitative values.",
+        "formula": "Continuous or discrete",
+        "related": [
+          "feature"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-data-cleaning",
+      "title": "data cleaning",
+      "category": "data",
+      "summary": "Correct or document quality problems in data.",
+      "formula": "Types, duplicates, missingness, outliers",
+      "related": [
+        "data-science"
+      ],
+      "details": {
+        "id": "data-cleaning",
+        "cat": "data",
+        "desc": "Correct or document quality problems in data.",
+        "formula": "Types, duplicates, missingness, outliers",
+        "related": [
+          "data-science"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-pandas",
+      "title": "pandas",
+      "category": "python",
+      "summary": "Python library for tabular data manipulation.",
+      "formula": "DataFrame/Series",
+      "related": [
+        "python",
+        "numpy"
+      ],
+      "details": {
+        "id": "pandas",
+        "cat": "python",
+        "desc": "Python library for tabular data manipulation.",
+        "formula": "DataFrame/Series",
+        "related": [
+          "python",
+          "numpy"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-numpy",
+      "title": "numpy",
+      "category": "python",
+      "summary": "Python numerical array library.",
+      "formula": "ndarray and vectorized operations",
+      "related": [
+        "pandas"
+      ],
+      "details": {
+        "id": "numpy",
+        "cat": "python",
+        "desc": "Python numerical array library.",
+        "formula": "ndarray and vectorized operations",
+        "related": [
+          "pandas"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-scikit-learn",
+      "title": "scikit learn",
+      "category": "python",
+      "summary": "Python machine-learning toolkit.",
+      "formula": "Preprocessing, models and metrics",
+      "related": [
+        "classification"
+      ],
+      "details": {
+        "id": "scikit-learn",
+        "cat": "python",
+        "desc": "Python machine-learning toolkit.",
+        "formula": "Preprocessing, models and metrics",
+        "related": [
+          "classification"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-ai",
+      "title": "ai",
+      "category": "ai",
+      "summary": "Artificial intelligence systems and methods.",
+      "formula": "Models learn/use patterns or rules",
+      "related": [
+        "llm"
+      ],
+      "details": {
+        "id": "ai",
+        "cat": "ai",
+        "desc": "Artificial intelligence systems and methods.",
+        "formula": "Models learn/use patterns or rules",
+        "related": [
+          "llm"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-llm",
+      "title": "llm",
+      "category": "ai",
+      "summary": "Large language model generating text from learned patterns.",
+      "formula": "Tokens + context + model",
+      "related": [
+        "token"
+      ],
+      "details": {
+        "id": "llm",
+        "cat": "ai",
+        "desc": "Large language model generating text from learned patterns.",
+        "formula": "Tokens + context + model",
+        "related": [
+          "token"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-prompt",
+      "title": "prompt",
+      "category": "ai",
+      "summary": "Input instructions/context supplied to an AI system.",
+      "formula": "Goal + constraints + context",
+      "related": [
+        "prompt-injection"
+      ],
+      "details": {
+        "id": "prompt",
+        "cat": "ai",
+        "desc": "Input instructions/context supplied to an AI system.",
+        "formula": "Goal + constraints + context",
+        "related": [
+          "prompt-injection"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-token",
+      "title": "token",
+      "category": "ai",
+      "summary": "Model text unit used for processing context.",
+      "formula": "Tokenization varies by model",
+      "related": [
+        "lllm"
+      ],
+      "details": {
+        "id": "token",
+        "cat": "ai",
+        "desc": "Model text unit used for processing context.",
+        "formula": "Tokenization varies by model",
+        "related": [
+          "lllm"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-context",
+      "title": "context",
+      "category": "ai",
+      "summary": "Information supplied to a model for a task.",
+      "formula": "Instructions + data + history",
+      "related": [
+        "rag"
+      ],
+      "details": {
+        "id": "context",
+        "cat": "ai",
+        "desc": "Information supplied to a model for a task.",
+        "formula": "Instructions + data + history",
+        "related": [
+          "rag"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-rag",
+      "title": "rag",
+      "category": "ai",
+      "summary": "Retrieval-augmented generation combines retrieval with generation.",
+      "formula": "Retrieve → ground → generate",
+      "related": [
+        "embedding"
+      ],
+      "details": {
+        "id": "rag",
+        "cat": "ai",
+        "desc": "Retrieval-augmented generation combines retrieval with generation.",
+        "formula": "Retrieve → ground → generate",
+        "related": [
+          "embedding"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-embedding",
+      "title": "embedding",
+      "category": "ai",
+      "summary": "Vector representation used to compare or retrieve related items.",
+      "formula": "Vector space representation",
+      "related": [
+        "vector"
+      ],
+      "details": {
+        "id": "embedding",
+        "cat": "ai",
+        "desc": "Vector representation used to compare or retrieve related items.",
+        "formula": "Vector space representation",
+        "related": [
+          "vector"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-vector",
+      "title": "vector",
+      "category": "ai",
+      "summary": "Ordered numerical representation.",
+      "formula": "[x1,x2,...]",
+      "related": [
+        "embedding"
+      ],
+      "details": {
+        "id": "vector",
+        "cat": "ai",
+        "desc": "Ordered numerical representation.",
+        "formula": "[x1,x2,...]",
+        "related": [
+          "embedding"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-scenario-engineering",
+      "title": "scenario engineering",
+      "category": "learning",
+      "summary": "Guided engineering troubleshooting scenario.",
+      "formula": "Diagnose safely from symptoms and measurements",
+      "related": [
+        "troubleshoot"
+      ],
+      "details": {
+        "id": "scenario-engineering",
+        "cat": "learning",
+        "desc": "Guided engineering troubleshooting scenario.",
+        "formula": "Diagnose safely from symptoms and measurements",
+        "related": [
+          "troubleshoot"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "topic-scenario-data",
+      "title": "scenario data",
+      "category": "learning",
+      "summary": "Guided data-analysis scenario.",
+      "formula": "Define → clean → analyse → validate",
+      "related": [
+        "data-science"
+      ],
+      "details": {
+        "id": "scenario-data",
+        "cat": "learning",
+        "desc": "Guided data-analysis scenario.",
+        "formula": "Define → clean → analyse → validate",
+        "related": [
+          "data-science"
+        ]
+      },
+      "source": "programming/legacy-source/terminal-expansion.js"
+    },
+    {
+      "id": "formula-ohm",
+      "title": "Ohm's Law",
+      "category": "Electrical",
+      "summary": "Voltage, current and resistance.",
+      "formula": "V = I × R",
+      "tool": "fundamentals-ohm-current",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "ohms-law",
+        "cat": "engineering",
+        "desc": "Voltage, current and resistance relationship.",
+        "formula": "V = I × R",
+        "related": [
+          "power",
+          "voltage",
+          "current",
+          "resistance"
+        ]
+      },
+      "related": [
+        "power",
+        "voltage",
+        "current",
+        "resistance"
+      ]
+    },
+    {
+      "id": "formula-power",
+      "title": "Electrical Power",
+      "category": "Electrical",
+      "summary": "DC or instantaneous resistive power.",
+      "formula": "P = V × I",
+      "tool": "engineering-plus-dc-power",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-energy",
+      "title": "Electrical Energy",
+      "category": "Electrical",
+      "summary": "Energy from power over time.",
+      "formula": "E = P × t",
+      "tool": "fundamentals-energy-cost",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-charge",
+      "title": "Electric Charge",
+      "category": "Electrical",
+      "summary": "Charge moved by current over time.",
+      "formula": "Q = I × t",
+      "tool": "engineering-plus-electric-charge",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-resistivity",
+      "title": "Resistance from resistivity",
+      "category": "Electrical",
+      "summary": "Uniform conductor resistance.",
+      "formula": "R = ρL/A",
+      "tool": "engineering-plus-conductor-resistance",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "resistivity",
+        "cat": "engineering",
+        "desc": "Material property describing resistance to current flow.",
+        "formula": "R = ρL/A",
+        "related": [
+          "conductivity"
+        ]
+      },
+      "related": [
+        "conductivity"
+      ]
+    },
+    {
+      "id": "formula-conductance",
+      "title": "Conductance",
+      "category": "Electrical",
+      "summary": "Reciprocal of resistance.",
+      "formula": "G = 1/R",
+      "tool": "engineering-plus-conductance",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-series-r",
+      "title": "Series Resistance",
+      "category": "Electrical",
+      "summary": "Resistors in series.",
+      "formula": "R_total = ΣR_i",
+      "tool": "engineering-plus-resistor-three",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "series-resistance",
+        "cat": "engineering",
+        "desc": "Total resistance in series.",
+        "formula": "Rt = R1 + R2 + ...",
+        "related": [
+          "parallel-resistance"
+        ]
+      },
+      "related": [
+        "parallel-resistance"
+      ]
+    },
+    {
+      "id": "formula-parallel-r",
+      "title": "Parallel Resistance",
+      "category": "Electrical",
+      "summary": "Resistors in parallel.",
+      "formula": "1/R_total = Σ(1/R_i)",
+      "tool": "engineering-plus-resistor-three",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "parallel-resistance",
+        "cat": "engineering",
+        "desc": "Two-resistor parallel equivalent.",
+        "formula": "Rt = R1R2/(R1+R2)",
+        "related": [
+          "series-resistance"
+        ]
+      },
+      "related": [
+        "series-resistance"
+      ]
+    },
+    {
+      "id": "formula-frequency-period",
+      "title": "Frequency and Period",
+      "category": "Signals",
+      "summary": "Frequency and period are reciprocals.",
+      "formula": "f = 1/T",
+      "tool": "engineering-plus-frequency-period",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-angular-frequency",
+      "title": "Angular Frequency",
+      "category": "Signals",
+      "summary": "Angular frequency from frequency.",
+      "formula": "ω = 2πf",
+      "tool": "engineering-plus-frequency-period",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-capacitor-charge",
+      "title": "Capacitor Charge",
+      "category": "Electronics",
+      "summary": "Charge stored by a capacitor.",
+      "formula": "Q = C × V",
+      "tool": "capacitor-stored-energy",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-capacitor-energy",
+      "title": "Capacitor Energy",
+      "category": "Electronics",
+      "summary": "Energy stored in a capacitor.",
+      "formula": "E = 1/2 C V²",
+      "tool": "capacitor-stored-energy",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-inductor-energy",
+      "title": "Inductor Energy",
+      "category": "Electronics",
+      "summary": "Energy stored in an inductor.",
+      "formula": "E = 1/2 L I²",
+      "tool": "engineering-plus-inductor-energy",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-inductor-voltage",
+      "title": "Inductor Voltage",
+      "category": "Electronics",
+      "summary": "Ideal inductor voltage relation.",
+      "formula": "V = L(di/dt)",
+      "tool": "engineering-plus-inductor-voltage",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-rc-time",
+      "title": "RC Time Constant",
+      "category": "Electronics",
+      "summary": "First-order RC time constant.",
+      "formula": "τ = R × C",
+      "tool": "rc-charge-time",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-rl-time",
+      "title": "RL Time Constant",
+      "category": "Electronics",
+      "summary": "First-order RL time constant.",
+      "formula": "τ = L/R",
+      "tool": "engineering-plus-rl-time",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-dc-power-resistor",
+      "title": "Resistor Power",
+      "category": "Electrical",
+      "summary": "Power dissipated by a resistor.",
+      "formula": "P = I²R",
+      "tool": "fundamentals-resistive-loss",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-voltage-divider",
+      "title": "Voltage Divider",
+      "category": "Circuits",
+      "summary": "Ideal two-resistor divider.",
+      "formula": "Vout = Vin × R2/(R1+R2)",
+      "tool": "fundamentals-unloaded-divider",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "voltage-divider",
+        "cat": "engineering",
+        "desc": "Output of two series resistors.",
+        "formula": "Vout = Vin × R2 / (R1 + R2)",
+        "related": [
+          "resistance",
+          "voltage"
+        ]
+      },
+      "related": [
+        "resistance",
+        "voltage"
+      ]
+    },
+    {
+      "id": "formula-current-divider",
+      "title": "Current Divider",
+      "category": "Circuits",
+      "summary": "Two-branch ideal current divider.",
+      "formula": "I1 = Itotal × R2/(R1+R2)",
+      "tool": "engineering-plus-current-divider",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-apparent-power",
+      "title": "Apparent AC Power",
+      "category": "AC",
+      "summary": "Apparent power in volt-amperes.",
+      "formula": "S = V_rms × I_rms",
+      "tool": "ac-power-triangle",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "apparent-power",
+        "cat": "engineering",
+        "desc": "AC apparent power.",
+        "formula": "S = V × I",
+        "related": [
+          "real-power",
+          "reactive-power"
+        ]
+      },
+      "related": [
+        "real-power",
+        "reactive-power"
+      ]
+    },
+    {
+      "id": "formula-real-power-ac",
+      "title": "AC Real Power",
+      "category": "AC",
+      "summary": "Real power for sinusoidal AC.",
+      "formula": "P = V_rms I_rms cosφ",
+      "tool": "ac-power-triangle",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-reactive-power",
+      "title": "Reactive Power",
+      "category": "AC",
+      "summary": "Reactive power for sinusoidal AC.",
+      "formula": "Q = V_rms I_rms sinφ",
+      "tool": "ac-power-triangle",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "reactive-power",
+        "cat": "engineering",
+        "desc": "Reactive AC power.",
+        "formula": "Q = √(S² − P²)",
+        "related": [
+          "apparent-power"
+        ]
+      },
+      "related": [
+        "apparent-power"
+      ]
+    },
+    {
+      "id": "formula-power-factor",
+      "title": "Power Factor",
+      "category": "AC",
+      "summary": "Ratio of real to apparent power.",
+      "formula": "PF = P/S",
+      "tool": "fundamentals-power-factor",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "power-factor",
+        "cat": "engineering",
+        "desc": "Ratio of real to apparent power.",
+        "formula": "PF = P/S",
+        "related": [
+          "real-power"
+        ]
+      },
+      "related": [
+        "real-power"
+      ]
+    },
+    {
+      "id": "formula-wavelength",
+      "title": "Wavelength",
+      "category": "Waves",
+      "summary": "Wave speed divided by frequency.",
+      "formula": "λ = v/f",
+      "tool": "engineering-plus-wavelength",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-nyquist",
+      "title": "Nyquist Sampling Rate",
+      "category": "Signals",
+      "summary": "Minimum ideal sampling rate for band-limited signals.",
+      "formula": "f_s ≥ 2f_max",
+      "tool": "digital-sampling-rate",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "nyquist",
+        "cat": "engineering",
+        "desc": "Sampling theorem for band-limited signals.",
+        "formula": "fs > 2fmax",
+        "related": [
+          "sampling"
+        ]
+      },
+      "related": [
+        "sampling"
+      ]
+    },
+    {
+      "id": "formula-snr-db",
+      "title": "Signal-to-Noise Ratio",
+      "category": "Signals",
+      "summary": "Power ratio expressed in decibels.",
+      "formula": "SNR_dB = 10 log10(P_signal/P_noise)",
+      "tool": "engineering-plus-power-ratio-db",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-voltage-gain-db",
+      "title": "Voltage Gain",
+      "category": "Signals",
+      "summary": "Voltage ratio in decibels for equal impedance assumptions.",
+      "formula": "G_dB = 20 log10(Vout/Vin)",
+      "tool": "engineering-plus-voltage-ratio-db",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-thermal-power",
+      "title": "Joule Heating",
+      "category": "Electrical",
+      "summary": "Resistive heating energy.",
+      "formula": "E = I²Rt",
+      "tool": "fundamentals-resistive-loss",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-coulomb-voltage",
+      "title": "Energy from Charge",
+      "category": "Electrical",
+      "summary": "Energy associated with charge and potential difference.",
+      "formula": "E = QV",
+      "tool": "engineering-plus-charge-work",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-resonant-frequency",
+      "title": "LC Resonance",
+      "category": "Electronics",
+      "summary": "Ideal LC resonant frequency.",
+      "formula": "f0 = 1/(2π√(LC))",
+      "tool": "lc-resonance",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-impedance-magnitude",
+      "title": "Series RLC Magnitude",
+      "category": "AC",
+      "summary": "Magnitude of ideal series RLC impedance.",
+      "formula": "|Z| = √(R² + (XL-XC)²)",
+      "tool": "engineering-plus-rlc-impedance",
+      "source": "engineering/formulas/engineering-formulas.json"
+    },
+    {
+      "id": "formula-inductive-reactance",
+      "title": "Inductive Reactance",
+      "category": "AC",
+      "summary": "Ideal inductor reactance.",
+      "formula": "XL = 2πfL",
+      "tool": "engineering-plus-rlc-impedance",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "inductive-reactance",
+        "cat": "engineering",
+        "desc": "AC opposition from an inductor.",
+        "formula": "Xl = 2πfL",
+        "related": [
+          "inductor",
+          "frequency"
+        ]
+      },
+      "related": [
+        "inductor",
+        "frequency"
+      ]
+    },
+    {
+      "id": "formula-capacitive-reactance",
+      "title": "Capacitive Reactance",
+      "category": "AC",
+      "summary": "Magnitude of ideal capacitor reactance.",
+      "formula": "XC = 1/(2πfC)",
+      "tool": "engineering-plus-rlc-impedance",
+      "source": [
+        "engineering/formulas/engineering-formulas.json",
+        "programming/legacy-source/terminal-expansion.js"
+      ],
+      "details": {
+        "id": "capacitive-reactance",
+        "cat": "engineering",
+        "desc": "AC opposition from a capacitor.",
+        "formula": "Xc = 1/(2πfC)",
+        "related": [
+          "capacitor",
+          "frequency"
+        ]
+      },
+      "related": [
+        "capacitor",
+        "frequency"
+      ]
+    }
+  ]
+}
