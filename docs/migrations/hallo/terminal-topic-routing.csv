@@ -1,0 +1,310 @@
+id,category,description,owner,action
+ohms-law,engineering,"Voltage, current and resistance relationship.",AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+power-law,engineering,Electrical power from voltage and current.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+energy-law,engineering,Energy from power and time.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+voltage-divider,engineering,Output of two series resistors.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+series-resistance,engineering,Total resistance in series.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+parallel-resistance,engineering,Two-resistor parallel equivalent.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+capacitor,engineering,Capacitance stores electrical energy in an electric field.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+capacitive-reactance,engineering,AC opposition from a capacitor.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+inductor,engineering,Inductance stores energy in a magnetic field.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+inductive-reactance,engineering,AC opposition from an inductor.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+impedance,engineering,Combined resistance and reactance magnitude.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+admittance,engineering,Inverse of impedance magnitude in simple AC analysis.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+resistivity,engineering,Material property describing resistance to current flow.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+conductivity,engineering,Inverse of resistivity.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+apparent-power,engineering,AC apparent power.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+real-power,engineering,Useful/average AC power.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+reactive-power,engineering,Reactive AC power.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+power-factor,engineering,Ratio of real to apparent power.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+three-phase-power,engineering,Balanced three-phase real power.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+decibel,engineering,Logarithmic ratio used for signal gain/loss.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+gain,engineering,Ratio of output to input.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pwm,engineering,Pulse-width modulation controls average delivered power.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+duty-cycle,engineering,Percentage of a period a signal is high/on.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+sampling,engineering,Converting a continuous signal into discrete samples.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+nyquist,engineering,Sampling theorem for band-limited signals.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+adc,engineering,Analog-to-digital conversion concept.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+dac,engineering,Digital-to-analog conversion concept.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rc-circuit,engineering,Resistor-capacitor time response.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rl-circuit,engineering,Resistor-inductor time response.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rlc-circuit,engineering,"Second-order circuit with R, L and C.",AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+resonance,engineering,Frequency where reactive effects can cancel in an RLC system.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+lowpass,engineering,Passes lower frequencies and attenuates higher ones.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+highpass,engineering,Passes higher frequencies and attenuates lower ones.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+bandpass,engineering,Passes a selected frequency band.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+notch-filter,engineering,Rejects a narrow frequency band.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+motor-torque,engineering,Torque from mechanical power and speed.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+motor-speed,engineering,Rotational speed concept.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+motor-power,engineering,Mechanical power from torque and angular speed.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rpm,engineering,Revolutions per minute conversion.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+motor-slip,engineering,Induction motor slip relative to synchronous speed.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pole-count,engineering,Synchronous speed relation to frequency and poles.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+frequency-rpm,engineering,Frequency and synchronous speed relation.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+motor-efficiency,engineering,Motor output versus input power.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+starting-current,engineering,Motor starting current is commonly higher than running current.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+voltage-drop,engineering,Voltage lost across resistance.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+fault-current,engineering,Current available during a fault depends on source and impedance.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+loop-impedance,engineering,Total impedance in a fault loop.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+short-circuit,engineering,Low-impedance fault condition.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+diode,engineering,One-way semiconductor device model.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+zener-diode,engineering,Diode commonly used for voltage regulation/reference.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rectifier,engineering,Converts AC to pulsating DC.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+transistor,engineering,Semiconductor switching/amplification concept.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+bjt,engineering,Current-controlled transistor family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mosfet,engineering,Voltage-controlled field-effect transistor.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+relay,engineering,Electrically controlled switch.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+contactor,engineering,Power switching device for larger loads.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+plc,engineering,Industrial controller executing logic against inputs/outputs.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ladder-logic,engineering,Graphical PLC programming style.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+sensor,engineering,Device that measures a physical quantity.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+actuator,engineering,Device that converts control into physical action.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pid,engineering,"Feedback controller using proportional, integral and derivative terms.",AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+setpoint,engineering,Desired process value in feedback control.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+process-value,engineering,Measured current process value.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+control-error,engineering,Difference between target and measured value.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pid-p,engineering,Proportional controller term.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pid-i,engineering,Integral controller term.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pid-d,engineering,Derivative controller term.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+unit-conversion,engineering,Convert between compatible measurement units.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+length,engineering,Distance conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mass,engineering,Mass conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+time,engineering,Time conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+temperature,engineering,Temperature conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pressure,engineering,Pressure conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+area,engineering,Area conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+volume,engineering,Volume conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+speed,engineering,Speed conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+torque,engineering,Torque conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+frequency,engineering,Frequency conversion family.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+networking,network,How systems exchange data across connected networks.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ipv4,network,32-bit Internet Protocol addressing.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ipv6,network,128-bit Internet Protocol addressing.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+cidr,network,Prefix-based IP network notation.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+subnet,network,Divides an IP address space into networks.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+subnetting,network,Designing smaller network prefixes from an address block.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+network-address,network,First address representing an IPv4 network.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+broadcast-address,network,Last IPv4 address in a subnet.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+host-range,network,Usable host interval in a conventional IPv4 subnet.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+wildcard-mask,network,Inverse of a subnet mask.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+private-ip,network,IPv4 address ranges reserved for private networks.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+loopback,network,Local host addressing.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+multicast,network,One-to-many IP delivery model.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mac-address,network,Link-layer interface identifier.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+arp,network,Maps IPv4 addresses to local link-layer addresses.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+dhcp,network,Automatically provides network configuration.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+dns,network,Maps names to records.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+dnslookup,network,Look up public DNS information through permitted sources.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+dns-records,network,Common DNS record types.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+tcp,network,Reliable ordered transport protocol.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+tcp-handshake,network,TCP connection setup.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+tcp-flags,network,TCP control bits.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+tcp-state,network,TCP connection lifecycle states.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+udp,network,Connectionless transport protocol.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+icmp,network,Network control and diagnostic messaging.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+http,network,Application protocol for web resources.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+https,network,HTTP protected with TLS.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+tls,network,Cryptographic protocol protecting network communication.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mtu,network,Maximum transmission unit for a link.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mss,network,TCP maximum segment payload size.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+packet,network,Network-layer data unit concept.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+frame,network,Link-layer data unit concept.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+routing,network,Choosing paths between networks.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+gateway,network,Device or address used to reach another network.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ports,network,Transport-layer service identifiers.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+protocols,network,Rules governing communication between systems.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+status-codes,web,HTTP response status families.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+http-methods,web,Common HTTP request methods.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+headers,web,HTTP metadata fields sent with requests/responses.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+cookies,web,Small browser-stored values associated with a site.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+cors,web,Browser cross-origin access control mechanism.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+csp,web,Browser policy controlling permitted resource sources.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+cache,web,Stores reusable responses for performance.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+content-type,web,Describes media type of a message body.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+json,web,Structured data notation commonly used by APIs.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+json-validation,web,Checks whether JSON text is syntactically valid.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+json-format,web,Pretty-print JSON for readability.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+json-minify,web,Remove unnecessary JSON whitespace.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+html,web,Markup language for web documents.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+css,web,Styles web documents.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+javascript,web,Programming language used for browser behavior.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+dom,web,Browser object model representing document structure.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+api,web,Interface through which software exchanges data or actions.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rest,web,Architectural style commonly used for HTTP APIs.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+fetch,web,Browser API for HTTP requests subject to browser security policy.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+promise,web,JavaScript abstraction for eventual completion.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+async-await,web,Syntax for working with promises.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+localstorage,web,Browser-local key/value storage.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+sessionstorage,web,Browser-local storage scoped to a tab/session.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+html-escape,web,Encode special HTML characters to reduce markup interpretation.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+url-encode,web,Percent-encode URL component data.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+url-decode,web,Decode percent-encoded URL data.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+xss,security,Browser-side injection caused by unsafe handling of untrusted content.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+sqli,security,Unsafe input alters SQL statements.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+csrf,security,Cross-site request forgery abuses authenticated browser context.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ssrf,security,Server-side request abuse against unintended destinations.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+xxe,security,Unsafe XML entity processing can expose data or trigger requests.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+idor,security,Object access control failure where identifiers can be changed to reach another user's object.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+auth,security,Authentication establishes who a subject is.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+authz,security,Authorization decides what an authenticated subject may do.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mfa,security,Multiple authentication factors.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+password,security,Secret used for authentication.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+session,security,Server/browser state representing an authenticated interaction.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+jwt,security,Compact token format containing claims.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+jwt-payload,security,JWT payload contains claims encoded as JSON.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+hashing,security,One-way transformation commonly used for integrity/password workflows.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+sha256,security,SHA-256 cryptographic hash function.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+sha512,security,SHA-512 cryptographic hash function.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+md5,security,Legacy hash function unsuitable for modern collision-sensitive security uses.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+salt,security,Random per-secret value used with password hashing.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pepper,security,Additional secret value used with password hashing.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+hmac,security,Keyed message authentication construction.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+aes,security,Symmetric block cipher family.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rsa,security,Public-key cryptosystem used for encryption/signatures in appropriate designs.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ecc,security,Elliptic-curve cryptography family.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pbkdf2,security,Password-based key derivation function using repeated computation.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+argon2,security,Password hashing/KDF family designed for memory-hard computation.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+nonce,security,Number/value intended for single use in a protocol context.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+iv,security,Initialization vector/nonce-like input used by some cryptographic modes.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+certificate,security,Digital certificate binds identity information to a public key under a trust model.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+phishing,security,Social engineering that tricks users into unsafe actions.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mitm,security,Interception scenario between communicating parties.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+least-privilege,security,Give identities only the permissions required.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+logging,security,Record events for operations and security investigation.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+incident-response,security,Structured handling of security incidents.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ioc,security,"Indicator of compromise such as a hash, IP, domain or URL.",AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+file-hash,forensics,Hash used to identify or compare file content.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+metadata,forensics,Data describing another data object.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+magic-bytes,forensics,File signature bytes that can help identify formats.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+entropy,forensics,Measure of uncertainty/distribution in data.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+timeline,forensics,Ordered record of relevant events.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+log-analysis,forensics,Structured examination of log events.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+osint,osint,Open-source intelligence from lawful public sources.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+domain,osint,Internet domain name concept.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+url,osint,Uniform Resource Locator structure.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+url-parse,osint,Break URL into components.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+domain-parse,osint,Inspect domain labels and structure.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+subdomain,osint,DNS name below a parent domain.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+certificate-transparency,osint,Public ecosystem recording issued TLS certificates.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+robots,osint,robots.txt convention communicates crawler preferences.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+sitemap,osint,XML or other site map describing discoverable URLs.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+wayback,osint,Web archive concept for historical public pages.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+asn,osint,Autonomous System Number identifies an Internet routing domain.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ipinfo,osint,IP-related context such as allocation or ASN information.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mx,osint,DNS mail-exchange records.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+txt,osint,DNS TXT records can publish verification/policy text.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ns,osint,DNS name-server records.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+caa,osint,DNS CAA records constrain certificate-authority issuance.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+security-txt,osint,/.well-known/security.txt convention for security contact information.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+evidence,osint,Information retained with provenance and context.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+case,osint,Container for a lawful research workflow.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ioc-extraction,osint,Identify IOC-like strings from text.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+domain-extraction,osint,Extract domain-looking strings from text.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ip-extraction,osint,Extract IPv4-looking strings from text.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+hash-extraction,osint,Extract common hexadecimal hash-shaped strings.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+url-extraction,osint,Extract URL-looking strings from text.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+data-science,data,"Use data to describe, test and communicate patterns.",AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mean,data,Arithmetic average.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+median,data,Middle ordered value.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mode,data,Most frequent value.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+range,data,Difference between maximum and minimum.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+variance,data,Average squared deviation from the mean.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+standard-deviation,data,Square root of variance.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+zscore,data,Standardized distance from a mean.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+percentile,data,Value below which a chosen percentage of observations fall.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+quartile,data,Division of ordered data into four parts.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+iqr,data,Interquartile range.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mad,data,Mean absolute deviation from the mean.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+covariance,data,Direction of joint variation of two variables.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+correlation,data,Standardized measure of linear association.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+skewness,data,Asymmetry measure of a distribution.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+kurtosis,data,Tail/peakedness statistic with multiple conventions.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+normalize,data,Scale values into a chosen range.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+standardize,data,Transform to mean 0 and standard deviation 1.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+minmax,data,Scale values to a range such as 0–1.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+outlier,data,Observation unusually distant from the bulk under a chosen rule.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+distribution,data,Pattern describing how values are distributed.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+accuracy,data,Classification fraction correct.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+precision,data,Fraction of predicted positives that are true positives.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+recall,data,Fraction of actual positives found.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+f1,data,Harmonic mean of precision and recall.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+confusion-matrix,data,"Table of TP, TN, FP and FN.",AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mae,data,Mean absolute error.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mse,data,Mean squared error.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rmse,data,Square root of mean squared error.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+r2,data,Coefficient of determination.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+mape,data,Mean absolute percentage error.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+roc,data,Receiver operating characteristic curve.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+auc,data,"Area under a curve, commonly ROC AUC for ranking quality.",AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+logloss,data,Probabilistic classification loss.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+normalization,data,General family of scaling transformations.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+classification,data,Predict categorical outcomes.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+regression,data,Predict numeric outcomes.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+feature,data,Input variable used by a model.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+target,data,Value a supervised model tries to predict.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+overfitting,data,Model fits training data too closely and generalizes poorly.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+underfitting,data,Model is too simple to capture useful patterns.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+cross-validation,data,Repeated train/validation splits for model assessment.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+train-test-split,data,Separate data for learning and final evaluation.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+data-leakage,data,Information from outside the training boundary improperly influences a model.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+missing-values,data,Absent observations requiring a defined handling strategy.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+categorical-data,data,Variables represented by categories.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+numerical-data,data,Quantitative values.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+data-cleaning,data,Correct or document quality problems in data.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pandas,python,Python library for tabular data manipulation.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+numpy,python,Python numerical array library.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+scikit-learn,python,Python machine-learning toolkit.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+python,python,General-purpose programming language used for automation and data work.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+variables,python,Names bound to values/objects.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+lists,python,Ordered mutable Python collection.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+dictionaries,python,Key/value mapping.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+tuples,python,Ordered immutable sequence.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+sets,python,Unordered collection of unique elements.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+loops,python,Repeat logic over values or while a condition holds.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+functions,python,Reusable block of behavior.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+classes,python,Blueprint for objects and behavior.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+exceptions,python,Mechanism for handling runtime errors.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+linux,linux,Operating-system family with powerful command-line tools.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+shell,linux,Command interpreter used to control a system.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+permissions,linux,Access rights controlling file/resource operations.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+processes,linux,Running program instances.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+grep,linux,Text search tool in Unix-like systems.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+find,linux,Search for filesystem entries by criteria.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+git,git,Distributed version-control system.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+github,git,Code-hosting and collaboration platform.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+commit,git,Recorded snapshot in version control.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+branch,git,Named movable reference to a line of commits.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+merge,git,Combine histories from branches.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rebase,git,Replay commits onto another base.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+pull,git,Fetch and integrate remote changes.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+push,git,Send local commits to a remote repository.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+diff,git,Show changes between revisions/states.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ai,ai,Artificial intelligence systems and methods.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+llm,ai,Large language model generating text from learned patterns.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+prompt,ai,Input instructions/context supplied to an AI system.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+token,ai,Model text unit used for processing context.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+context,ai,Information supplied to a model for a task.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+rag,ai,Retrieval-augmented generation combines retrieval with generation.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+embedding,ai,Vector representation used to compare or retrieve related items.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+vector,ai,Ordered numerical representation.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+guardrail,ai,Control that constrains model or tool behavior.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+prompt-injection,ai,Input attempts to manipulate an AI system against intended instructions.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+jailbreak,ai,Attempt to bypass model safety or behavioral constraints.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+data-poisoning,ai,Corrupt training or retrieval data to influence system behavior.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+model-extraction,ai,Attempt to reconstruct model behavior from repeated queries.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+ai-security,ai,Security discipline for AI systems and their integrations.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+scenario-engineering,learning,Guided engineering troubleshooting scenario.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+scenario-network,learning,Guided network troubleshooting scenario.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+scenario-security,learning,Guided defensive security scenario.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+scenario-data,learning,Guided data-analysis scenario.,AdigunTokenCalculator,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+scenario-osint,learning,Guided public-source research scenario.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+troubleshoot,learning,Structured fault-finding workflow.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+diagnose,learning,Guided diagnostic reasoning.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+learning,learning,"Use short lessons, quizzes and scenarios to build knowledge.",AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+quiz,learning,Interactive knowledge checking.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+game,learning,Mixed technical learning challenge.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+knowledge-graph,learning,Connect technical concepts by relationships.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+terminal,learning,Browser-local command engine for the site.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+recon,learning,Passive-first authorised reconnaissance workflow.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+authorization,security,Permission boundary for security testing.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
+privacy,security,Protect personal and sensitive information during research.,AdigunCyberSpace,Link to native calculator/lesson or merge matching topic; command aliases do not count as separate tools
