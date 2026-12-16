@@ -29,7 +29,7 @@ export const electronicsExpansion = {
 
   "rc-charge-time": {
     category: "Electronics & Automation",
-    title: "RC capacitor charge time|RC-Kondensatorladezeit|Àkókò gbigba agbára RC|RC capacitor charge time",
+    title: "RC charging and filter cutoff|RC-Ladezeit und Filtergrenzfrequenz|Gbigba RC àti filter cutoff|RC charging and filter cutoff",
     description: "Find time to reach a fraction of the supply from an empty ideal capacitor.|Ladezeit bis zum gewünschten Anteil der Versorgung ausgehend von null berechnen.|Ṣírò àkókò láti dé ìpín foliteji tí a yàn láti òdo.|Find time for an empty capacitor to reach a share of supply voltage.",
     fields: [
       field("rcResistor", "Resistance (kΩ)|Widerstand (kΩ)|Ìdènà (kΩ)|Resistance (kΩ)", 0.000001, 1000000000000, false),
@@ -67,7 +67,7 @@ export const electronicsExpansion = {
 
   "pwm-resistive-power": {
     category: "Electronics & Automation",
-    title: "PWM resistive load power|PWM-Leistung einer Widerstandslast|Agbára ẹrù PWM|PWM resistive load power",
+    title: "PWM timing, mean and RMS power|PWM-Zeit, Mittelwert und Effektivleistung|Àkókò PWM, àárín àti agbára RMS|PWM timing, mean and RMS power",
     description: "Estimate RMS voltage and average heating power for ideal on-off switching.|Effektivspannung und mittlere Heizleistung bei idealem Schalten schätzen.|Ṣírò foliteji RMS àti agbára ooru àárín fún yíyí tan-pa.|Estimate RMS voltage and average heat for ideal on-off switching.",
     fields: [
       field("pwmSupply", "On voltage (V)|Einschaltspannung (V)|Foliteji tí ó tan (V)|On voltage (V)", 0.000001, 1000000000000, false),
@@ -105,7 +105,7 @@ export const electronicsExpansion = {
 
   "gearbox-output": {
     category: "Electronics & Automation",
-    title: "Gearbox output speed and torque|Getriebeabtrieb und Drehmoment|Ìyára àti agbára gearbox|Gearbox output speed and torque",
+    title: "Gearbox ratio, speed and torque|Getriebeverhältnis, Drehzahl und Drehmoment|Ìpín gear, ìyára àti torque|Gearbox ratio, speed and torque",
     description: "Estimate output speed and torque using a reduction ratio and efficiency.|Abtriebsdrehzahl und Drehmoment aus Übersetzung und Wirkungsgrad schätzen.|Ṣírò ìyára àti agbára ìjáde pẹ̀lú ìpín gearbox àti ìmúlò rẹ̀.|Estimate speed and torque after reduction and losses.",
     fields: [
       field("gearInputSpeed", "Input speed (rpm)|Eingangsdrehzahl (U/min)|Ìyára ìwọlé (rpm)|Input speed (rpm)", 0, 1000000000000, false),
@@ -119,7 +119,7 @@ export const electronicsExpansion = {
 
   "vfd-synchronous-speed": {
     category: "Electronics & Automation",
-    title: "Motor synchronous speed and slip|Synchrondrehzahl und Schlupf|Ìyára amúṣiṣẹ́ àti slip|Motor synchronous speed and slip",
+    title: "Synchronous speed, frequency and slip|Synchrondrehzahl, Frequenz und Schlupf|Ìyára synchronous, frequency àti slip|Synchronous speed, frequency and slip",
     description: "Find synchronous speed and compare it with measured rotor RPM.|Synchrondrehzahl berechnen und mit der gemessenen Rotordrehzahl vergleichen.|Ṣírò ìyára amúṣiṣẹ́, kí o fi wé ìyára rotor tí a wọn.|Work out synchronous speed and compare am with measured rotor RPM.",
     fields: [
       field("motorSupplyFrequency", "Supply frequency (Hz)|Speisefrequenz (Hz)|Igbohunsafẹfẹ ìpèsè (Hz)|Supply frequency (Hz)", 0.000001, 1000000000000, false),

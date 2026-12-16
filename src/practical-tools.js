@@ -566,7 +566,7 @@ export const practicalTools = {
     }),
 
   "led-series-resistor": tool("Electronics & Automation",
-    "LED series resistor|LED-Vorwiderstand|Resístọ̀ LED ní tẹ̀léra|LED series resistor",
+    "LED, diode & Zener estimates|LED-, Dioden- und Zener-Abschätzung|Àpẹẹrẹ LED, diode àti Zener|LED, diode & Zener estimates",
     "Estimate resistance and resistor dissipation for a steady DC supply and a string of identical LEDs in series.|Widerstand und Verlustleistung für eine konstante Gleichspannungsquelle und gleiche LEDs in Reihe schätzen.|Ṣírò ìdènà àti agbára tó sọnù fún orísun DC tó dúró àti LED kan náà ní tẹ̀léra.|Estimate resistor value and heat for steady DC and matching LEDs for one series.",
     [
       number("ledSupplyVolts","DC supply (V)|Gleichspannung (V)|Foliteji DC (V)|DC supply (V)",0.01,60),
@@ -747,7 +747,7 @@ export const practicalTools = {
     }),
 
   "shaft-torque": tool("Electronics & Automation",
-    "Motor shaft torque|Motordrehmoment an der Welle|Yíyí agbára ọ̀pá mọ́tò|Motor shaft torque",
+    "Motor shaft torque and speed|Motorwellen-Drehmoment und Drehzahl|Torque àti ìyára ọ̀pá mọ́tò|Motor shaft torque and speed",
     "Convert mechanical shaft power and rotational speed to torque. Use the mechanical output power of the motor.|Mechanische Wellenleistung und Drehzahl in Drehmoment umrechnen. Mechanische Ausgangsleistung des Motors eingeben.|Yí agbára ọ̀pá mọ́tò àti ìyára yíyí padà sí agbára yíyí. Lo agbára tí mọ́tò ń fún ọ̀pá.|Use shaft output power and rotational speed to work out torque.",
     [
       number("mechanicalShaftKw","Mechanical shaft power (kW)|Mechanische Wellenleistung (kW)|Agbára ọ̀pá mọ́tò (kW)|Mechanical shaft power (kW)"),
