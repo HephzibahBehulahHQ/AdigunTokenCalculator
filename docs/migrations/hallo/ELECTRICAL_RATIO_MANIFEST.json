@@ -1,0 +1,35 @@
+{
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "records": [
+    {
+      "sourceName": "Impedance",
+      "nativeToolId": "engineering-plus-rlc-impedance",
+      "modelId": "impedance-rx",
+      "outputKey": "impedanceMagnitude"
+    },
+    {
+      "sourceName": "Current Gain",
+      "nativeToolId": "engineering-plus-voltage-ratio-db",
+      "modelId": "current-linear-gain",
+      "outputKey": "linearGain"
+    },
+    {
+      "sourceName": "Voltage Gain",
+      "nativeToolId": "engineering-plus-voltage-ratio-db",
+      "modelId": "voltage-linear-gain",
+      "outputKey": "linearGain"
+    },
+    {
+      "sourceName": "Power Gain",
+      "nativeToolId": "engineering-plus-voltage-ratio-db",
+      "modelId": "power-linear-gain",
+      "outputKey": "linearGain"
+    },
+    {
+      "sourceName": "Voltage Drop Percent",
+      "nativeToolId": "dc-cable-voltage-drop",
+      "modelId": "known-voltage-drop-percent",
+      "outputKey": "voltageDropPercent"
+    }
+  ]
+}

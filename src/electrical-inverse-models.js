@@ -1,3 +1,4 @@
+import {ELECTRICAL_RATIO_MODELS,ELECTRICAL_RATIO_ROUTES} from './electrical-ratio-models.js';
 const label=(en,de,yo,pcm=en)=>[en,de,yo,pcm].join('|');
 const field=(key,text,unit,{positive=false,whole=false,max=1e12}={})=>Object.freeze({key,label:text,unit,min:whole?1:positive?1e-12:0,max,whole});
 const F=Object.freeze({
@@ -67,6 +68,7 @@ const scopePCM={
 for(const key of Object.keys(scope))scope[key]=scope[key].split('|').slice(0,3).concat(scopePCM[key]).join('|');
 const model=(title,fields,outputs,equation,group,example,calculate)=>Object.freeze({title,fields:Object.freeze(fields),outputs:Object.freeze(outputs),equation,scope:scope[group],example:Object.freeze(example),calculate});
 export const ELECTRICAL_INVERSE_MODELS=Object.freeze({
+ ...ELECTRICAL_RATIO_MODELS,
  'transformer-secondary-turns':model(label('Find secondary turns','Sekundärwindungen bestimmen','Wá yípo ẹ̀ka kejì'),[F.v1,F.v2,F.n1],[output.turns,output.ratio],'N2 = N1 × V2 / V1','transformer',{primaryVoltage:230,secondaryVoltage:24,primaryTurns:1000},v=>({secondaryTurns:v.primaryTurns*v.secondaryVoltage/v.primaryVoltage,voltageRatio:v.primaryVoltage/v.secondaryVoltage})),
  'transformer-secondary-current':model(label('Find secondary current','Sekundärstrom bestimmen','Wá ìṣàn ẹ̀ka kejì'),[F.v1,F.v2,F.i1],[output.i2,output.s],'I2 = I1 × V1 / V2; S = V1 I1','transformer',{primaryVoltage:230,secondaryVoltage:23,primaryCurrent:2},v=>({secondaryCurrent:v.primaryCurrent*v.primaryVoltage/v.secondaryVoltage,apparentPower:v.primaryVoltage*v.primaryCurrent})),
  'three-phase-line-current':model(label('Find line current','Leiterstrom bestimmen','Wá ìṣàn ìlà'),[F.p,F.vl,F.pf],[output.line,output.s,output.q],'IL = P / (√3 VL PF)','phase',{activePower:10000,lineVoltage:400,powerFactor:.8},v=>{const s=v.activePower/v.powerFactor;return {lineCurrent:s/(Math.sqrt(3)*v.lineVoltage),apparentPower:s,reactivePower:s*Math.sqrt((1-v.powerFactor)*(1+v.powerFactor))}}),
@@ -82,6 +84,7 @@ export const ELECTRICAL_INVERSE_MODELS=Object.freeze({
  'reactive-power':model(label('Reactive magnitude from S and P','Blindleistungsbetrag aus S und P','Ìwọ̀n reactive láti S àti P'),[F.apparent,F.p],[output.q],'|Q| = √(S² − P²)','reactive',{apparentPower:1000,activePower:800},v=>{if(v.activePower>v.apparentPower)throw Object.assign(new RangeError('inverse-input'),{field:'activePower'});return {reactivePower:Math.sqrt(v.apparentPower-v.activePower)*Math.sqrt(v.apparentPower+v.activePower)}})
 });
 export const ELECTRICAL_INVERSE_ROUTES=Object.freeze({
+ ...ELECTRICAL_RATIO_ROUTES,
  'transformer-turns':['transformer-secondary-turns','transformer-secondary-current'],
  'fundamentals-three-phase-power':['three-phase-line-current'],
  'fundamentals-mechanical-efficiency':['motor-input-power','motor-output-power'],
@@ -93,6 +96,6 @@ export const ELECTRICAL_INVERSE_ROUTES=Object.freeze({
 });
 export function calculateElectricalInverse(id,values){
  if(!Object.hasOwn(ELECTRICAL_INVERSE_MODELS,id))throw new RangeError('inverse-model');const model=ELECTRICAL_INVERSE_MODELS[id],clean={};
- for(const field of model.fields){const value=values?.[field.key];if(typeof value!=='number'||!Number.isFinite(value)||value<field.min||value>field.max||(value>0&&value<1e-12)||(field.whole&&(!Number.isSafeInteger(value)||value<1)))throw Object.assign(new RangeError('inverse-input'),{field:field.key});clean[field.key]=value}
- const results=model.calculate(clean);for(const field of model.outputs)if(!Number.isFinite(results[field.key])||results[field.key]<0)throw new RangeError('inverse-range');return {model:id,inputs:clean,inputUnits:Object.fromEntries(model.fields.map(f=>[f.key,f.unit])),results,resultUnits:Object.fromEntries(model.outputs.map(f=>[f.key,f.unit])),equation:model.equation};
+ for(const field of model.fields){const value=values?.[field.key];if(typeof value!=='number'||!Number.isFinite(value)||value<field.min||value>field.max||(value!==0&&Math.abs(value)<1e-12)||(field.whole&&(!Number.isSafeInteger(value)||value<1)))throw Object.assign(new RangeError('inverse-input'),{field:field.key});clean[field.key]=value}
+ const results=model.calculate(clean);for(const field of model.outputs)if(!Number.isFinite(results[field.key])||(!field.signed&&results[field.key]<0))throw new RangeError('inverse-range');return {model:id,inputs:clean,inputUnits:Object.fromEntries(model.fields.map(f=>[f.key,f.unit])),results,resultUnits:Object.fromEntries(model.outputs.map(f=>[f.key,f.unit])),equation:model.equation};
 }
