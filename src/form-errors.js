@@ -1,3 +1,4 @@
+import {COUNT_FIELDS} from './classification-model.js';
 import {TEMPERATURE_MODELS} from './temperature-model.js';
 import {days,gradeBreakdown,demographics} from "./calculators.js";
 import {normalizeHexColor} from "./colors.js";
@@ -23,6 +24,7 @@ function invalidGrades(text,mode){
 export function errorFields(tool,error,data={}){
  data=data&&typeof data==="object"?data:{};
  const code=String(error?.message||"");
+ if(tool==="classification-metrics"&&code==="classification-empty")return COUNT_FIELDS;
  if(tool==="json")return code==="empty"||syntaxError.test(code)||error?.code==="json-too-large"?["text"]:[];
  if(tool==="stats"&&error?.code==="statistics-too-large")return ["numbers"];
  if(tool==="demographics"&&(code==="demographics-too-large"||error?.code==="demographics-too-large"))return ["shares"];

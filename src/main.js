@@ -1,3 +1,6 @@
+import {mountClassification} from './classification-ui.js';
+import {COUNT_FIELDS} from './classification-model.js';
+import {classificationRows,classificationNote,classificationCopy} from './classification-copy.js';
 import {TEMPERATURE_MODELS,TEMPERATURE_DIRECTIONS} from './temperature-model.js';
 import {TEMPERATURE_COPY,mountTemperatureControls} from './temperature-controls.js';
 import {mountPassiveNetwork} from './passive-network-ui.js';
@@ -130,6 +133,7 @@ function errorResult(err,context={}){
  const form=context.form||panel.querySelector("form"),tool=context.tool||keys[active],data=context.data||(form?Object.fromEntries(new FormData(form)):{}),fields=err.field?[err.field]:errorFields(tool,err,data);
  const location=/^JSON syntax error at line (\d+), column (\d+)$/.exec(String(err?.message||""));
  let message=err?.message==="empty"?tr().empty:location?resultText(lang,"jsonSyntaxAt",{line:location[1],column:location[2]}):tr().invalid;
+ if(err?.message==="classification-empty")message=classificationCopy(lang).empty;
  if(err?.message==="zero")message=resultText(lang,"nonzeroDivisor");
  if(err?.message==="future")message=resultText(lang,"futureDateError");
  if(err?.code==="json-too-large"||err?.message==="json-too-large")message=COMPLETION_COPY[lang].jsonTooLarge;
@@ -144,7 +148,7 @@ function errorResult(err,context={}){
 function addCopyButton(container,text,labelText){const b=el("button","secondary",labelText);b.type="button";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(typeof text==="function"?text():text);b.textContent=tr().copied||"Copied";}catch{b.textContent=tr().copyFailed||"Copy unavailable";}});container.append(b);}
 function foregroundColor(d){if(d.colorMode==="hex")return normalizeHexColor(d.foreground);if(d.colorMode==="rgb")return rgbToHex(d.red,d.green,d.blue);if(d.colorMode==="hsl")return hslToHex(d.hue,d.saturation,d.lightness);throw Error("number");}
 async function execute(k,d,isCurrent){
- if(practicalTools[k]){result(calculatePracticalTool(k,d,lang).map(([name,value])=>[name,value===null?"—":fmt(value,3,true)]));return;}
+ if(practicalTools[k]){const rows=calculatePracticalTool(k,d,lang);if(k==="classification-metrics"){result(classificationRows(rows,lang),classificationNote(COUNT_FIELDS.reduce((sum,key)=>sum+Number(d[key]),0),lang));}else result(rows.map(([name,value])=>[name,value===null?"—":fmt(value,3,true)]));return;}
  const T=tr(),N=T.notices,C=COMPLETION_COPY[lang];let rows=[],note="";
  switch(k){
  case"token":{
@@ -322,6 +326,7 @@ function renderTool(){
  panel.append(form);
  mountDCCircuit(panel,{language:lang,tool:k,form,inputs});
  mountPassiveNetwork(panel,{language:lang,tool:k,form,inputs});
+ mountClassification(panel,{language:lang,tool:k,form,inputs,renderCounts:report=>result(classificationRows(calculatePracticalTool(k,report.counts,lang),lang),classificationNote(report.total,lang))});
  if(k==="digital-sampling-rate")disposeSignal=mountSignalWorkbench(panel,{language:lang,form,inputs});
  if(k==="token"){
   const placeholder=el("div","token-placeholder");
