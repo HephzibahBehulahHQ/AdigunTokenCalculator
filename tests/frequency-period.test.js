@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {reciprocalPeriod} from '../src/frequency-period.js';
+test('frequency/period conversion works both directions including stated boundaries',()=>{assert.equal(reciprocalPeriod(.02),50);assert.equal(reciprocalPeriod(50),.02);assert.equal(reciprocalPeriod(1e-12),1e12);assert.equal(reciprocalPeriod(1e12),1e-12);for(const n of [.000123,7,5000])assert.ok(Math.abs(reciprocalPeriod(reciprocalPeriod(n))-n)<n*1e-12);});
+test('invalid period cannot leave a plausible inverse value',()=>{for(const n of [null,undefined,'',' ',0,-1,'abc',Infinity,NaN,1e-13,1e13])assert.throws(()=>reciprocalPeriod(n));});
