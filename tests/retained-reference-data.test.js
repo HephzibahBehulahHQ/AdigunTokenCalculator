@@ -6,3 +6,10 @@ test('all retained non-cyber reading material has stable provenance and no fake 
  assert.ok(data.records.some(x=>x.id==='resource-kaggle'));assert.ok(data.records.some(x=>x.id==='resource-allaboutcircuits'));assert.ok(data.records.some(x=>x.id==='resource-biblegateway'));assert.ok(data.records.some(x=>x.id==='topic-pandas'));assert.ok(!data.records.some(x=>x.id==='resource-pdfdrive'));
  assert.ok(!data.records.some(x=>x.id==='resource-nmap'||x.id==='resource-wireshark'));
 });
+
+test('equivalent forms have explicit stable route aliases, not duplicate directory cards',async()=>{
+ const {canonicalCalculatorKey,calculatorAliases}=await import('../src/calculator-aliases.js');
+ assert.equal(canonicalCalculatorKey('fundamentals-resistive-loss'),'fundamentals-ohm-voltage');assert.equal(canonicalCalculatorKey('engineering-plus-dc-power'),'fundamentals-ohm-resistance');
+ for(const [oldKey,key]of Object.entries(calculatorAliases)){assert.ok(!keys.has(oldKey));assert.ok(keys.has(key));}
+ assert.equal(canonicalCalculatorKey('__proto__'),'__proto__');
+});

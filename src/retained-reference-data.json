@@ -211,6 +211,9 @@
         "related": [
           "energy",
           "efficiency"
+        ],
+        "aliases": [
+          "power"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -233,6 +236,9 @@
         "related": [
           "power",
           "kwh"
+        ],
+        "aliases": [
+          "energy"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -255,6 +261,9 @@
         "related": [
           "reactance",
           "energy"
+        ],
+        "aliases": [
+          "cap"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -377,6 +386,9 @@
         "formula": "P = √3 × V × I × PF",
         "related": [
           "power-factor"
+        ],
+        "aliases": [
+          "3phase"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -741,6 +753,9 @@
         "formula": "P = τω",
         "related": [
           "motor-torque"
+        ],
+        "aliases": [
+          "motor"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -781,6 +796,9 @@
         "formula": "s = (Ns − Nr)/Ns",
         "related": [
           "motor-speed"
+        ],
+        "aliases": [
+          "slip"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -1151,6 +1169,9 @@
         "formula": "Contacts/coils represent logic",
         "related": [
           "plc"
+        ],
+        "aliases": [
+          "ladder"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -1383,6 +1404,9 @@
         "formula": "m,cm,mm,km,in,ft,yd,mi",
         "related": [
           "unit-conversion"
+        ],
+        "aliases": [
+          "len"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -1443,6 +1467,9 @@
         "formula": "C,F,K",
         "related": [
           "unit-conversion"
+        ],
+        "aliases": [
+          "temp"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -1723,6 +1750,9 @@
         "formula": "Clean → analyse → validate",
         "related": [
           "statistics"
+        ],
+        "aliases": [
+          "stats"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -1843,6 +1873,9 @@
         "formula": "σ = √variance",
         "related": [
           "variance"
+        ],
+        "aliases": [
+          "std"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -1863,6 +1896,9 @@
         "formula": "z = (x−μ)/σ",
         "related": [
           "standardize"
+        ],
+        "aliases": [
+          "z"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -2735,6 +2771,9 @@
         "formula": "Preprocessing, models and metrics",
         "related": [
           "classification"
+        ],
+        "aliases": [
+          "ml"
         ]
       },
       "source": "programming/legacy-source/terminal-expansion.js"
@@ -2960,6 +2999,9 @@
           "voltage",
           "current",
           "resistance"
+        ],
+        "aliases": [
+          "ohm"
         ]
       },
       "related": [
@@ -2975,7 +3017,7 @@
       "category": "Electrical",
       "summary": "DC or instantaneous resistive power.",
       "formula": "P = V × I",
-      "tool": "engineering-plus-dc-power",
+      "tool": "fundamentals-ohm-resistance",
       "source": "engineering/formulas/engineering-formulas.json"
     },
     {
@@ -3047,6 +3089,9 @@
         "formula": "Rt = R1 + R2 + ...",
         "related": [
           "parallel-resistance"
+        ],
+        "aliases": [
+          "series"
         ]
       },
       "related": [
@@ -3071,6 +3116,9 @@
         "formula": "Rt = R1R2/(R1+R2)",
         "related": [
           "series-resistance"
+        ],
+        "aliases": [
+          "parallel"
         ]
       },
       "related": [
@@ -3155,7 +3203,7 @@
       "category": "Electrical",
       "summary": "Power dissipated by a resistor.",
       "formula": "P = I²R",
-      "tool": "fundamentals-resistive-loss",
+      "tool": "fundamentals-ohm-voltage",
       "source": "engineering/formulas/engineering-formulas.json"
     },
     {
@@ -3177,6 +3225,9 @@
         "related": [
           "resistance",
           "voltage"
+        ],
+        "aliases": [
+          "divider"
         ]
       },
       "related": [
@@ -3270,6 +3321,9 @@
         "formula": "PF = P/S",
         "related": [
           "real-power"
+        ],
+        "aliases": [
+          "pf"
         ]
       },
       "related": [
@@ -3333,7 +3387,7 @@
       "category": "Electrical",
       "summary": "Resistive heating energy.",
       "formula": "E = I²Rt",
-      "tool": "fundamentals-resistive-loss",
+      "tool": "fundamentals-ohm-voltage",
       "source": "engineering/formulas/engineering-formulas.json"
     },
     {
@@ -3382,6 +3436,9 @@
         "related": [
           "inductor",
           "frequency"
+        ],
+        "aliases": [
+          "inductor-reactance"
         ]
       },
       "related": [

@@ -9,7 +9,7 @@ test('Hazen SI model has correct independent reference and dimensional scaling',
 test('imperial duct area has no incorrect extra minute conversion',()=>{assert.deepEqual(run('imperial-duct',{imperial_duct_Q:1000,imperial_duct_v:500}),[2]);});
 test('zero measurements stay honest, while undefined relative ratios remain null',()=>{
  assert.deepEqual(run('measurement-error',{measurement_error_measured:0,measurement_error_reference:0}),[0,null,null]);
- assert.deepEqual(run('dc-power',{dc_power_V:0,dc_power_I:5}),[0]);
+ assert.deepEqual(calculatePracticalTool('fundamentals-ohm-resistance',{ohm_resistance_V:5,ohm_resistance_I:0}).map(x=>x[1]),[null,0]);
  assert.deepEqual(run('inductor-voltage',{inductor_voltage_L:0.1,inductor_voltage_slope:0}),[0]);
  assert.throws(()=>run('conductance',{conductance_R:0}));assert.throws(()=>run('sensible-ratio',{sensible_ratio_sensible:20,sensible_ratio_total:10}));
 });

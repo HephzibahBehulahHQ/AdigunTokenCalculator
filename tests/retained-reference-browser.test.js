@@ -8,6 +8,6 @@ test('subject reference search/details/native links work in four locales and fit
  assert.ok(await page.locator('.corporate-help-dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));await page.locator('.reference-guide-detail button').click();await page.waitForFunction(()=>!document.querySelector('.corporate-help-dialog').open);assert.equal(await page.locator('#panel').getAttribute('data-tool-key'),'fundamentals-ohm-current');
  // The disclosure remains open inside its closed parent dialog; close it explicitly before the next iteration.
  await page.locator('.corporate-footer-help').click();await page.locator('.reference-guide-toggle').click();await page.locator('.corporate-help-dialog [data-close]').click();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
- }}assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ }}for(const [oldKey,key]of [['fundamentals-resistive-loss','fundamentals-ohm-voltage'],['engineering-plus-dc-power','fundamentals-ohm-resistance']]){await page.goto(url+'#/'+oldKey);await page.locator('#panel[data-tool-key="'+key+'"]').waitFor();}assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  }finally{await browser?.close();await server.close()}
 });
