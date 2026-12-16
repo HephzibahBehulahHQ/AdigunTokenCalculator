@@ -30,7 +30,7 @@ export function mountElectricalInverses(panel,{language='en',tool,form,inputs}){
    const quantities={};for(const field of model.fields){const value=nodes[field.key].value;if(value.trim()==='')throw Object.assign(new RangeError('inverse-input'),{field:field.key});quantities[field.key]=Number(value)}
    last=calculateElectricalInverse(id,quantities);status.textContent=draft.example?copy[8]:copy[9];for(const output of model.outputs){readouts.append(make('dt',pick(output.label)),make('dd',formatNumber(last.results[output.key],language,8,true)))}download.disabled=false;
   }catch(error){last=null;download.disabled=true;if(nodes[error.field]){nodes[error.field].setAttribute('aria-invalid','true');nodes[error.field].focus({preventScroll:true})}status.textContent=error.message==='inverse-range'?copy[11]:copy[6]}};
-  run.onclick=()=>editor.requestSubmit();editor.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();editor.requestSubmit()}});
+  run.onclick=()=>editor.requestSubmit();editor.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();editor.requestSubmit()}});
   download.onclick=()=>{if(!last)return;const data={...last,example:draft.example,scope:pick(model.scope)},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=make('a');a.href=url;a.download='electrical-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
   actions.append(run,clear,example,download);editor.append(fields,actions);root.append(heading,equation,editor,status,readouts,make('p',pick(model.scope)),make('p',copy[10]));
  }
