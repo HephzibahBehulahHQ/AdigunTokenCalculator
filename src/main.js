@@ -1,3 +1,4 @@
+import {mountScientificControls} from "./scientific-controls.js";
 import {mountFrequencyPeriod} from "./frequency-period.js";
 import {mountSignalWorkbench} from "./signal-workbench.js";
 import {canonicalCalculatorKey} from "./calculator-aliases.js";
@@ -48,7 +49,7 @@ const keys=["token","math","text","temp","age","bmi","percent","world","demograp
 registerLoadCalculator(keys);
 const schema={
  token:[["text","textarea"],["encoding","select",encodings]],
- math:[["a","number"],["b","number"],["op","select",[["add","Add"],["subtract","Subtract"],["multiply","Multiply"],["divide","Divide"],["power","Power"],["percentOf","A% of B"],["modulo","Remainder"],["sqrt","Square root"],["sin","Sine (degrees)"],["cos","Cosine (degrees)"],["tan","Tangent (degrees)"],["log","Base-10 logarithm"],["ln","Natural logarithm"],["factorial","Factorial"]]]],
+ math:[["a","number"],["b","number"],["op","select",[["add","Add"],["subtract","Subtract"],["multiply","Multiply"],["divide","Divide"],["power","Power"],["percentOf","p% of x"],["modulo","Remainder"],["sqrt","Square root"],["sin","Sine (degrees)"],["cos","Cosine (degrees)"],["tan","Tangent (degrees)"],["log","Base-10 logarithm"],["ln","Natural logarithm"],["factorial","Factorial"]]]],
  text:[["text","textarea"]],
  temp:[["value","number"],["direction","select",[["c","Celsius to Fahrenheit"],["f","Fahrenheit to Celsius"]]]],
  age:[["birth","date"]],
@@ -274,7 +275,8 @@ function renderTool(){
   const quick=el("div","actions");addAction(quick,tr().clear||"Clear",()=>{inputs.text.value="";panel.querySelector(".result")?.remove();inputs.text.dispatchEvent(new Event("input",{bubbles:true}));});form.append(quick);
  }
  if(k==="math"){
-  const second=inputs.b.closest(".field"),refresh=()=>{const unary=["sqrt","sin","cos","tan","log","ln","factorial"].includes(inputs.op.value);second.hidden=unary;inputs.b.required=!unary;inputs.b.disabled=unary;};inputs.op.addEventListener("change",refresh);refresh();
+  inputs.op.addEventListener("change",()=>clearFormError(form));
+  mountScientificControls(form,inputs,lang);
   const copy=ACCESSIBILITY_COPY[lang],memoryBar=el("div","actions"),memoryStatus=el("p","muted memory-status");
   memoryBar.setAttribute("role","group");memoryBar.setAttribute("aria-label",copy.memoryControls);
   memoryStatus.setAttribute("role","status");memoryStatus.setAttribute("aria-live","polite");memoryStatus.setAttribute("aria-atomic","true");

@@ -91,3 +91,5 @@ test("loan, recipe and HEX errors identify only confirmed input defects",()=>{
  assert.deepEqual(errorFields("color",new Error("number"),{colorMode:"hex",foreground:"#ggg"}),["foreground"]);
  assert.deepEqual(errorFields("color",new Error("number"),{colorMode:"hex",foreground:"#abc"}),[]);
 });
+
+ test("undefined tangent identifies the angle rather than a hidden operand",()=>{for(const a of [90,270,-90])assert.deepEqual(fields("math","number",{op:"tan",a}),["a"]);assert.deepEqual(fields("math","number",{op:"tan",a:45}),[]);});
