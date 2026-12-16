@@ -195,7 +195,6 @@ export const practicalExamples = [
   ["fundamentals-real-apparent-power", {"real_apparent_power_P": 8, "real_apparent_power_PF": 0.8}, [10, 6]],
   ["fundamentals-power-factor", {"power_factor_P": 800, "power_factor_S": 1000}, [0.8]],
   ["fundamentals-unloaded-divider", {"unloaded_divider_Vin": 12, "unloaded_divider_R1": 1000, "unloaded_divider_R2": 2000}, [8, 0.004]],
-  ["fundamentals-resistive-loss", {"resistive_loss_I": 5, "resistive_loss_R": 0.2}, [5, 1]],
   ["fundamentals-energy-cost", {"energy_cost_P": 2, "energy_cost_t": 3, "energy_cost_tariff": 0.3}, [6, 1.8]],
   ["fundamentals-battery-bank", {"battery_bank_V": 12, "battery_bank_Ah": 100, "battery_bank_N": 4}, [4800]],
   ["fundamentals-battery-runtime", {"battery_runtime_V": 12, "battery_runtime_Ah": 100, "battery_runtime_usable": 0.8, "battery_runtime_eta": 0.9, "battery_runtime_load": 100}, [8.64]],
@@ -252,5 +251,4 @@ export const practicalExamples = [
   ["engineering-plus-charge-work", {"charge_work_Q": 2, "charge_work_V": 12}, [24]],
   ["engineering-plus-conductance", {"conductance_R": 100}, [0.01]],
   ["engineering-plus-inductor-voltage", {"inductor_voltage_L": 0.1, "inductor_voltage_slope": 20}, [2]],
-  ["engineering-plus-dc-power",{"dc_power_V":12,"dc_power_I":2},[24]],
 ];

@@ -1,3 +1,4 @@
+import {canonicalCalculatorKey} from "./calculator-aliases.js";
 import {I} from "./i18n.js";
 import "./copy.js";
 import * as c from "./calculators.js";
@@ -318,7 +319,7 @@ function renderTool(){
 function setLang(v){lang=v;document.documentElement.lang=v;offlineStatus.setLanguage(v);$("#language-label").textContent=tr().language;$("#search-label").textContent=tr().search;themeButton.textContent=workspaceCopy[lang].dark;$("#welcome").textContent=tr().choose;$("#footer-privacy").textContent=tr().privacy;$("#third-party-notices").textContent=tr().thirdPartyNotices;const access=ACCESSIBILITY_COPY[lang];$(".skip").textContent=access.skipToTools;nav.setAttribute("aria-label",access.toolDirectory);$("#categories").setAttribute("aria-label",access.categoryFilter);renderNav();renderTool();window.dispatchEvent(new CustomEvent("calculator-language",{detail:v}));}
 $("#language").addEventListener("change",e=>{setLang(e.target.value);try{localStorage.setItem("hb-calculator-language",e.target.value);}catch{}});
 function routeIndex(){
- try{return keys.indexOf(decodeURIComponent(location.hash.replace(/^#\/?/,"")));}
+ try{return keys.indexOf(canonicalCalculatorKey(decodeURIComponent(location.hash.replace(/^#\/?/,""))));}
  catch{return -1;}
 }
 window.addEventListener("hashchange",()=>{
