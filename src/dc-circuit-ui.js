@@ -1,4 +1,6 @@
 import {DC_PAIRS,DC_UNITS,solveDCCircuit} from './dc-circuit-model.js';
+import {solveSignedDCCircuit} from './signed-dc-circuit-model.js';
+import {SIGNED_DC_COPY} from './signed-dc-copy.js';
 import {formatNumber} from './format.js';
 import './dc-circuit.css';
 const words={
@@ -15,23 +17,115 @@ const routes={
 const equations={VI:'P = VI; R = V/I (I > 0)',VR:'I = V/R; P = V²/R; R > 0',IR:'V = IR; P = I²R',VP:'I = P/V; R = V²/P (P > 0); V > 0',IP:'V = P/I; R = P/I²; I > 0',RP:'I = √(P/R); V = √(PR); R > 0'};
 const sessions=new Map(),empty=()=>({V:'',I:'',R:'',P:''});
 const make=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const signedEquations={VI:'P = VI; R = V/I (I ≠ 0)',VR:'I = V/R; P = VI; R ≠ 0',IR:'V = IR; P = VI',VP:'I = P/V; R = V/I (I ≠ 0); V ≠ 0',IP:'V = P/I; R = V/I; I ≠ 0'};
 export function mountDCCircuit(panel,{language='en',tool,form,inputs}){
  if(!Object.hasOwn(routes,tool))return;
- const route=routes[tool],copy=words[language]||words.en;
- if(!sessions.has(tool)){const drafts=empty();for(const [symbol,name]of Object.entries(route.fields))drafts[symbol]=inputs[name].value;sessions.set(tool,{advanced:false,pair:route.pair,drafts,result:null,example:false,quickChanged:true});}
- const state=sessions.get(tool);let syncing=false;
- const tabs=make('div'),quick=make('button',copy.quick),advanced=make('button',copy.solver),root=make('section'),pairLabel=make('label',copy.known),pair=make('select'),fields=make('div'),equation=make('p'),readouts=make('dl'),status=make('p'),actions=make('div'),run=make('button',copy.calculate),clear=make('button',copy.clear),example=make('button',copy.example),download=make('button',copy.export),scope=make('p',copy.scope),bounds=make('p',copy.bounds);
- tabs.className='dc-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label',copy.solver);for(const button of [quick,advanced,run,clear,example,download])button.type='button';tabs.append(quick,advanced);panel.insertBefore(tabs,form);
- root.className='dc-circuit';root.setAttribute('aria-label',copy.solver);root.id='dc-circuit';pair.name='dcKnownPair';pair.id='dc-known-pair';pairLabel.htmlFor=pair.id;for(const value of DC_PAIRS){const option=make('option',[...value].join(', '));option.value=value;pair.append(option)}pairLabel.append(pair);fields.className='dc-inputs';equation.className='notice dc-equation';scope.className=bounds.className='notice';scope.id='dc-model-scope';bounds.id='dc-model-bounds';status.className='dc-status';status.id='dc-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');readouts.className='dc-readouts';actions.className='dc-actions';actions.append(run,clear,example,download);root.append(pairLabel,fields,equation,actions,status,readouts,bounds,scope);panel.append(root);
+ const route=routes[tool],copy={...(words[language]||words.en),...(SIGNED_DC_COPY[language]||SIGNED_DC_COPY.en)};
+ if(!sessions.has(tool)){
+  const drafts=empty();
+  for(const [symbol,name]of Object.entries(route.fields))drafts[symbol]=inputs[name].value;
+  sessions.set(tool,{advanced:false,pair:route.pair,drafts,result:null,example:false,quickChanged:true});
+ }
+ const state=sessions.get(tool);
+ state.reference??='magnitude';
+ state.signed??={pair:route.pair,drafts:empty(),result:null,example:false};
+ const isSigned=()=>state.reference==='signed';
+ const current=()=>isSigned()?state.signed:state;
+ let syncing=false;
+ const tabs=make('div'),quick=make('button',copy.quick),advanced=make('button',copy.solver),root=make('section');
+ const controls=make('div'),referenceLabel=make('label',copy.reference),reference=make('select'),pairLabel=make('label',copy.known),pair=make('select');
+ const fields=make('div'),equation=make('p'),readouts=make('dl'),status=make('p'),actions=make('div');
+ const run=make('button',copy.calculate),clear=make('button',copy.clear),example=make('button',copy.example),download=make('button',copy.export),scope=make('p'),bounds=make('p');
+ tabs.className='dc-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label',copy.solver);
+ for(const button of[quick,advanced,run,clear,example,download])button.type='button';
+ tabs.append(quick,advanced);panel.insertBefore(tabs,form);
+ root.className='dc-circuit';root.setAttribute('aria-label',copy.solver);root.id='dc-circuit';
+ reference.name='dcReferenceMode';reference.id='dc-reference-mode';referenceLabel.htmlFor=reference.id;
+ for(const[value,title]of[['magnitude',copy.magnitude],['signed',copy.signed]]){const option=make('option',title);option.value=value;reference.append(option);}
+ referenceLabel.append(reference);
+ pair.name='dcKnownPair';pair.id='dc-known-pair';pairLabel.htmlFor=pair.id;
+ for(const value of DC_PAIRS){const option=make('option',[...value].join(', '));option.value=value;pair.append(option);}
+ pairLabel.append(pair);controls.className='dc-model-controls';controls.append(referenceLabel,pairLabel);
+ fields.className='dc-inputs';equation.className='notice dc-equation';scope.className=bounds.className='notice';
+ scope.id='dc-model-scope';bounds.id='dc-model-bounds';status.className='dc-status';status.id='dc-status';
+ status.setAttribute('role','status');status.setAttribute('aria-live','polite');readouts.className='dc-readouts';actions.className='dc-actions';
+ actions.append(run,clear,example,download);root.append(controls,fields,equation,actions,status,readouts,bounds,scope);panel.append(root);
  const fmt=value=>formatNumber(value,language,8,true);
- function syncQuick(){syncing=true;for(const [symbol,name]of Object.entries(route.fields)){const value=state.result?state.result[symbol]:state.drafts[symbol];const next=value==null?'':String(value);if(inputs[name].value!==next){inputs[name].value=next;inputs[name].dispatchEvent(new Event('input',{bubbles:true}))}}syncing=false;}
+ const quantityLabel=symbol=>isSigned()&&symbol==='R'?copy.signedR:copy[symbol];
+ function syncQuick(){
+  // Signed drafts must never enter the passive magnitude form.
+  if(isSigned())return;
+  syncing=true;
+  for(const[symbol,name]of Object.entries(route.fields)){
+   const value=state.result?state.result[symbol]:state.drafts[symbol],next=value==null?'':String(value);
+   if(inputs[name].value!==next){inputs[name].value=next;inputs[name].dispatchEvent(new Event('input',{bubbles:true}));}
+  }
+  syncing=false;
+ }
  function visibility(){root.hidden=!state.advanced;form.hidden=state.advanced;quick.setAttribute('aria-pressed',String(!state.advanced));advanced.setAttribute('aria-pressed',String(state.advanced));panel.querySelector('.result')?.remove();}
- function clearResult(){state.result=null;download.disabled=true;readouts.replaceChildren();status.setAttribute('role','status');status.textContent=copy.waiting;for(const input of fields.querySelectorAll('input'))input.removeAttribute('aria-invalid');panel.querySelector('.result')?.remove();}
- function showResult(){readouts.replaceChildren();download.disabled=!state.result;if(!state.result){status.textContent=copy.waiting;return}status.setAttribute('role','status');status.textContent=state.example?copy.exampleData:copy.userData;for(const symbol of ['V','I','R','P']){const group=make('div'),value=state.result[symbol];group.dataset.dcResult=symbol;group.append(make('dt',copy[symbol]),make('dd',value===null?(state.result.resistanceReason==='open'?copy.open:copy.zero):fmt(value)),make('small',value===null?copy.undetermined:state.pair.includes(symbol)?copy.input:copy.solved));readouts.append(group)}}
- function renderFields(){pair.value=state.pair;fields.replaceChildren();equation.textContent=equations[state.pair];for(const symbol of state.pair){const label=make('label',copy[symbol]),input=make('input');input.type='number';input.name='dc'+symbol;input.dataset.quantity=symbol;input.min='0';input.max='1000000000000';input.step='any';input.required=true;input.value=state.drafts[symbol];input.setAttribute('aria-describedby','dc-model-bounds dc-model-scope dc-status');input.oninput=()=>{state.drafts[symbol]=input.value;state.example=false;clearResult()};input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();calculate()}};label.append(input);fields.append(label)}}
- function calculate(){clearResult();try{const data={};for(const input of fields.querySelectorAll('input')){if(!input.checkValidity()||input.value.trim()===''){const error=Error('bounds');error.field=input.dataset.quantity;throw error}data[input.dataset.quantity]=Number(input.value)}state.result=solveDCCircuit(state.pair,data);for(const symbol of ['V','I','R','P'])state.drafts[symbol]=state.result[symbol]===null?'':String(state.result[symbol]);state.quickChanged=false;syncQuick();showResult();}catch(error){status.setAttribute('role','alert');status.textContent=error.message==='positive'?copy.positive+' '+error.field: error.message==='range'?copy.range:copy.bounds;const input=fields.querySelector('[data-quantity="'+error.field+'"]');if(input){input.setAttribute('aria-invalid','true');input.focus()}}}
- quick.onclick=()=>{state.advanced=false;visibility()};advanced.onclick=()=>{if(state.quickChanged){state.drafts=empty();for(const [symbol,name]of Object.entries(route.fields))state.drafts[symbol]=inputs[name].value;state.pair=route.pair;state.result=null;state.example=false;state.quickChanged=false;}state.advanced=true;renderFields();visibility();showResult()};pair.onchange=()=>{state.pair=pair.value;clearResult();renderFields()};run.onclick=calculate;example.onclick=()=>{state.drafts={V:'24',I:'4',R:'6',P:'96'};state.example=true;renderFields();calculate()};clear.onclick=()=>{state.drafts=empty();state.result=null;state.pair=route.pair;state.example=false;state.quickChanged=false;syncQuick();renderFields();clearResult()};
- download.onclick=()=>{if(!state.result)return;const data={model:'ideal-passive-steady-dc',units:DC_UNITS,source:state.example?'example':'user-input',...state.result},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=make('a');link.href=url;link.download='hb-dc-circuit.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
- form.addEventListener('input',()=>{if(syncing||state.advanced)return;state.drafts=empty();for(const [symbol,name]of Object.entries(route.fields))state.drafts[symbol]=inputs[name].value;state.result=null;state.pair=route.pair;state.example=false;state.quickChanged=true;});form.addEventListener('reset',()=>sessions.delete(tool),{capture:true});
+ function clearResult(){
+  current().result=null;download.disabled=true;readouts.replaceChildren();status.setAttribute('role','status');status.textContent=copy.waiting;
+  for(const input of fields.querySelectorAll('input'))input.removeAttribute('aria-invalid');
+  panel.querySelector('.result')?.remove();
+ }
+ function showResult(){
+  const active=current();readouts.replaceChildren();download.disabled=!active.result;status.setAttribute('role','status');
+  if(!active.result){status.textContent=copy.waiting;return;}
+  status.textContent=active.example?(isSigned()?copy.signedExample:copy.exampleData):copy.userData;
+  for(const symbol of['V','I','R','P']){
+   const group=make('div'),value=active.result[symbol];group.dataset.dcResult=symbol;
+   group.append(make('dt',quantityLabel(symbol)),make('dd',value===null?(active.result.resistanceReason==='open'?copy.open:copy.zero):fmt(value)),make('small',value===null?copy.undetermined:active.pair.includes(symbol)?copy.input:copy.solved));readouts.append(group);
+  }
+ }
+ function renderFields(){
+  const active=current();reference.value=state.reference;
+  for(const option of pair.options)option.disabled=isSigned()&&option.value==='RP';
+  pair.value=active.pair;fields.replaceChildren();equation.textContent=(isSigned()?signedEquations:equations)[active.pair];
+  scope.textContent=isSigned()?copy.signedScope:copy.scope;bounds.textContent=isSigned()?copy.signedBounds:copy.bounds;
+  for(const symbol of active.pair){
+   const label=make('label',quantityLabel(symbol)),input=make('input');
+   input.type='number';input.name='dc'+symbol;input.dataset.quantity=symbol;input.min=isSigned()?'-1000000000000':'0';input.max='1000000000000';input.step='any';input.required=true;input.value=active.drafts[symbol];
+   input.setAttribute('aria-describedby','dc-model-bounds dc-model-scope dc-status');
+   input.oninput=()=>{active.drafts[symbol]=input.value;active.example=false;clearResult();};
+   input.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();calculate();}};
+   label.append(input);fields.append(label);
+  }
+ }
+ function calculate(){
+  clearResult();const active=current();
+  try{
+   const data={};
+   for(const input of fields.querySelectorAll('input')){
+    if(!input.checkValidity()||input.value.trim()===''){const error=Error('bounds');error.field=input.dataset.quantity;throw error;}
+    data[input.dataset.quantity]=Number(input.value);
+   }
+   active.result=(isSigned()?solveSignedDCCircuit:solveDCCircuit)(active.pair,data);
+   for(const symbol of['V','I','R','P'])active.drafts[symbol]=active.result[symbol]===null?'':String(active.result[symbol]);
+   if(!isSigned())state.quickChanged=false;
+   syncQuick();showResult();
+  }catch(error){
+   status.setAttribute('role','alert');
+   status.textContent=error.message==='positive'?copy.positive+' '+error.field:error.message==='nonzero'?copy.nonzero+' '+error.field:error.message==='orientation'?copy.orientation:error.message==='range'?copy.range:isSigned()?copy.signedBounds:copy.bounds;
+   const input=fields.querySelector('[data-quantity="'+error.field+'"]');
+   if(input){input.setAttribute('aria-invalid','true');input.focus();}
+  }
+ }
+ quick.onclick=()=>{state.reference='magnitude';state.advanced=false;syncQuick();renderFields();visibility();showResult();};
+ advanced.onclick=()=>{
+  if(state.quickChanged){state.drafts=empty();for(const[symbol,name]of Object.entries(route.fields))state.drafts[symbol]=inputs[name].value;state.pair=route.pair;state.result=null;state.example=false;state.quickChanged=false;}
+  state.advanced=true;renderFields();visibility();showResult();
+ };
+ reference.onchange=()=>{state.reference=reference.value;renderFields();showResult();};
+ pair.onchange=()=>{current().pair=pair.value;clearResult();renderFields();};
+ run.onclick=calculate;
+ example.onclick=()=>{const active=current();active.drafts=isSigned()?{V:'-24',I:'-4',R:'6',P:'96'}:{V:'24',I:'4',R:'6',P:'96'};active.example=true;renderFields();calculate();};
+ clear.onclick=()=>{const active=current();active.drafts=empty();active.result=null;active.pair=route.pair;active.example=false;if(!isSigned())state.quickChanged=false;syncQuick();renderFields();clearResult();};
+ download.onclick=()=>{
+  const active=current();if(!active.result)return;
+  const data={model:isSigned()?'signed-dc-algebraic':'ideal-passive-steady-dc',units:DC_UNITS,source:active.example?'example':'user-input',...active.result,...(isSigned()?{scope:copy.signedScope}:{})};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=make('a');link.href=url;link.download='hb-dc-circuit.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ form.addEventListener('input',()=>{if(syncing||state.advanced)return;state.drafts=empty();for(const[symbol,name]of Object.entries(route.fields))state.drafts[symbol]=inputs[name].value;state.result=null;state.pair=route.pair;state.example=false;state.quickChanged=true;});
+ form.addEventListener('reset',()=>sessions.delete(tool),{capture:true});
  syncQuick();renderFields();visibility();showResult();
 }
