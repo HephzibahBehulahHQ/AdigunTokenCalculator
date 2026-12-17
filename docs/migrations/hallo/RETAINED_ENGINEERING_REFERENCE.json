@@ -2,7 +2,7 @@
   "source": "engineering/legacy-source/engineering-reference.js",
   "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
   "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
-  "status": "receiving-work-prepared-source-not-retired",
+  "status": "partial-receiver-definitions-and-nonnegative-branches; source-retained-for-signed-parity",
   "newNativeCards": 0,
   "newReferenceGroups": 1,
   "receivingNativeCards": 292,
@@ -254,6 +254,89 @@
         "electrical-duration"
       ],
       "scope": "Source Wh/W/hour contract normalized to native work/seconds or explicit Wh/W duration inverse. Constant power, nonnegative energy, positive divisor."
+    }
+  ],
+  "sourceRetirementReady": false,
+  "pendingSignedCases": [
+    {
+      "sourceId": "ohm",
+      "input": {
+        "V": -24,
+        "I": -4
+      },
+      "expected": {
+        "R": 6
+      }
+    },
+    {
+      "sourceId": "ohm",
+      "input": {
+        "I": -4,
+        "R": 6
+      },
+      "expected": {
+        "V": -24
+      }
+    },
+    {
+      "sourceId": "ohm",
+      "input": {
+        "V": -24,
+        "R": 6
+      },
+      "expected": {
+        "I": -4
+      }
+    },
+    {
+      "sourceId": "power",
+      "input": {
+        "V": -24,
+        "I": 4
+      },
+      "expected": {
+        "P": -96
+      }
+    },
+    {
+      "sourceId": "power",
+      "input": {
+        "P": -96,
+        "V": 24
+      },
+      "expected": {
+        "I": -4
+      }
+    },
+    {
+      "sourceId": "power",
+      "input": {
+        "P": -96,
+        "I": 4
+      },
+      "expected": {
+        "V": -24
+      }
+    },
+    {
+      "sourceId": "energy",
+      "input": {
+        "P": -100,
+        "t": 2
+      },
+      "expected": {
+        "E": -200
+      }
+    },
+    {
+      "sourceId": "energy",
+      "input": {
+        "E": -200,
+        "P": -100
+      },
+      "expected": {
+        "t": 2
+      }
     }
   ]
 }
