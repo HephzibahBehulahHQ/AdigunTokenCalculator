@@ -1,3 +1,4 @@
+import{UNIT_EXPANSION}from'./unit-expansion.js';
 // SI scale factors. Mechanical hp and metric PS are intentionally distinct.
 const definitions={
  length:{m:1,km:1000,mi:1609.344,ft:.3048,in:.0254,mm:.001,cm:.01},
@@ -14,6 +15,14 @@ const definitions={
  energy:{J:1,kJ:1000,Wh:3600,kWh:3600000},
  rotationalFrequency:{Hz:1,rpm:1/60}
 };
+for(const[group,units]of Object.entries(UNIT_EXPANSION)){
+ const existing=definitions[group]||{};
+ for(const[symbol,factor]of Object.entries(units)){
+  if(Object.hasOwn(existing,symbol))throw new Error(`Duplicate unit definition: ${group}/${symbol}`);
+  if(!Number.isFinite(factor)||factor<=0)throw new Error(`Invalid unit factor: ${group}/${symbol}`);
+ }
+ definitions[group]={...existing,...units};
+}
 export const UNIT_DEFINITIONS=Object.freeze(Object.fromEntries(Object.entries(definitions).map(([group,units])=>[group,Object.freeze(units)])));
 export const UNIT_CHOICES=Object.freeze(Object.fromEntries(Object.entries(UNIT_DEFINITIONS).map(([group,units])=>[group,Object.freeze(Object.keys(units))])));
 export const UNIT_GROUPS=Object.freeze(Object.keys(UNIT_DEFINITIONS));
@@ -21,7 +30,7 @@ export function convertUnit(value,from,to,group){
  if(!Object.hasOwn(UNIT_DEFINITIONS,group))throw Error('number');
  const units=UNIT_DEFINITIONS[group];
  if(!Object.hasOwn(units,from)||!Object.hasOwn(units,to)||!['number','string'].includes(typeof value)||String(value).trim()==='')throw Error('number');
- const numeric=Number(value);if(!Number.isFinite(numeric))throw Error('number');
+ const numeric=Number(value);if(!Number.isFinite(numeric)||(numeric===0&&/[1-9]/.test(String(value).split(/e/i)[0])))throw Error('number');
  const result=numeric*(units[from]/units[to]);
  if(!Number.isFinite(result)||(numeric!==0&&result===0))throw Error('number');
  return result;

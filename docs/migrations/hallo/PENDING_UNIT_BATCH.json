@@ -1,0 +1,740 @@
+{
+  "source": "remaining-work/legacy-toolbox-backlog.csv",
+  "sourceNature": "Name-only legacy entries; each receives a documented explicit conversion contract instead of generic arithmetic.",
+  "nativeToolId": "units",
+  "newCards": 0,
+  "records": [
+    {
+      "sourceName": "Length Converter",
+      "nativeToolId": "units",
+      "group": "length",
+      "example": {
+        "fromUnit": "mm",
+        "toUnit": "in",
+        "value": 25.4,
+        "expected": 1
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Area Converter",
+      "nativeToolId": "units",
+      "group": "area",
+      "example": {
+        "fromUnit": "m²",
+        "toUnit": "ft²",
+        "value": 1,
+        "expected": 10.763910416709722
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Volume Converter",
+      "nativeToolId": "units",
+      "group": "volume",
+      "example": {
+        "fromUnit": "Imperial gal",
+        "toUnit": "L",
+        "value": 1,
+        "expected": 4.54609
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Mass Converter",
+      "nativeToolId": "units",
+      "group": "mass",
+      "example": {
+        "fromUnit": "kg",
+        "toUnit": "lb",
+        "value": 1,
+        "expected": 2.2046226218487757
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Force Converter",
+      "nativeToolId": "units",
+      "group": "force",
+      "example": {
+        "fromUnit": "lbf",
+        "toUnit": "N",
+        "value": 1,
+        "expected": 4.4482216152605
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Energy Converter",
+      "nativeToolId": "units",
+      "group": "energy",
+      "example": {
+        "fromUnit": "kWh",
+        "toUnit": "MJ",
+        "value": 1,
+        "expected": 3.6
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Power Converter",
+      "nativeToolId": "units",
+      "group": "power",
+      "example": {
+        "fromUnit": "W",
+        "toUnit": "BTU_IT/h",
+        "value": 1,
+        "expected": 3.4121416331279417
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Pressure Converter",
+      "nativeToolId": "units",
+      "group": "pressure",
+      "example": {
+        "fromUnit": "bar",
+        "toUnit": "kPa",
+        "value": 1,
+        "expected": 100
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Time Converter",
+      "nativeToolId": "units",
+      "group": "time",
+      "example": {
+        "fromUnit": "min",
+        "toUnit": "s",
+        "value": 1,
+        "expected": 60
+      },
+      "scope": "Fixed durations: day = 86400 seconds and week = 7 fixed days; not civil-date, DST or business-calendar arithmetic."
+    },
+    {
+      "sourceName": "Frequency Converter",
+      "nativeToolId": "units",
+      "group": "rotationalFrequency",
+      "example": {
+        "fromUnit": "MHz",
+        "toUnit": "Hz",
+        "value": 1,
+        "expected": 1000000.0
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Speed Converter",
+      "nativeToolId": "units",
+      "group": "speed",
+      "example": {
+        "fromUnit": "km/h",
+        "toUnit": "m/s",
+        "value": 36,
+        "expected": 10
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Acceleration Converter",
+      "nativeToolId": "units",
+      "group": "acceleration",
+      "example": {
+        "fromUnit": "g0",
+        "toUnit": "m/s²",
+        "value": 1,
+        "expected": 9.80665
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Torque Converter",
+      "nativeToolId": "units",
+      "group": "torque",
+      "example": {
+        "fromUnit": "ft·lbf",
+        "toUnit": "N·m",
+        "value": 1,
+        "expected": 1.3558179483314003
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Voltage Converter",
+      "nativeToolId": "units",
+      "group": "voltage",
+      "example": {
+        "fromUnit": "kV",
+        "toUnit": "mV",
+        "value": 1,
+        "expected": 1000000.0
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Current Converter",
+      "nativeToolId": "units",
+      "group": "current",
+      "example": {
+        "fromUnit": "A",
+        "toUnit": "µA",
+        "value": 1,
+        "expected": 1000000.0
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Resistance Converter",
+      "nativeToolId": "units",
+      "group": "resistance",
+      "example": {
+        "fromUnit": "MΩ",
+        "toUnit": "Ω",
+        "value": 1,
+        "expected": 1000000.0
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Conductance Converter",
+      "nativeToolId": "units",
+      "group": "conductance",
+      "example": {
+        "fromUnit": "S",
+        "toUnit": "µS",
+        "value": 1,
+        "expected": 1000000.0
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Capacitance Converter",
+      "nativeToolId": "units",
+      "group": "capacitance",
+      "example": {
+        "fromUnit": "µF",
+        "toUnit": "pF",
+        "value": 1,
+        "expected": 1000000.0
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Inductance Converter",
+      "nativeToolId": "units",
+      "group": "inductance",
+      "example": {
+        "fromUnit": "mH",
+        "toUnit": "µH",
+        "value": 1,
+        "expected": 1000
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Charge Converter",
+      "nativeToolId": "units",
+      "group": "charge",
+      "example": {
+        "fromUnit": "Ah",
+        "toUnit": "C",
+        "value": 1,
+        "expected": 3600
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Magnetic Flux Converter",
+      "nativeToolId": "units",
+      "group": "magneticFlux",
+      "example": {
+        "fromUnit": "Mx",
+        "toUnit": "Wb",
+        "value": 1,
+        "expected": 1e-08
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Flux Density Converter",
+      "nativeToolId": "units",
+      "group": "fluxDensity",
+      "example": {
+        "fromUnit": "G",
+        "toUnit": "T",
+        "value": 1,
+        "expected": 0.0001
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Illuminance Converter",
+      "nativeToolId": "units",
+      "group": "illuminance",
+      "example": {
+        "fromUnit": "fc",
+        "toUnit": "lx",
+        "value": 1,
+        "expected": 10.763910416709722
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Luminance Converter",
+      "nativeToolId": "units",
+      "group": "luminance",
+      "example": {
+        "fromUnit": "cd/ft²",
+        "toUnit": "cd/m²",
+        "value": 1,
+        "expected": 10.763910416709722
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Angle Converter",
+      "nativeToolId": "units",
+      "group": "angle",
+      "example": {
+        "fromUnit": "°",
+        "toUnit": "rad",
+        "value": 180,
+        "expected": 3.141592653589793
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Radians Degrees",
+      "nativeToolId": "units",
+      "group": "angle",
+      "example": {
+        "fromUnit": "rad",
+        "toUnit": "°",
+        "value": 3.141592653589793,
+        "expected": 180
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "kPa Bar",
+      "nativeToolId": "units",
+      "group": "pressure",
+      "example": {
+        "fromUnit": "kPa",
+        "toUnit": "bar",
+        "value": 100,
+        "expected": 1
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "bar kPa",
+      "nativeToolId": "units",
+      "group": "pressure",
+      "example": {
+        "fromUnit": "bar",
+        "toUnit": "kPa",
+        "value": 1,
+        "expected": 100
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "mmHg kPa",
+      "nativeToolId": "units",
+      "group": "pressure",
+      "example": {
+        "fromUnit": "mmHg (conventional)",
+        "toUnit": "kPa",
+        "value": 1,
+        "expected": 0.133322387415
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "W BTU/h",
+      "nativeToolId": "units",
+      "group": "power",
+      "example": {
+        "fromUnit": "W",
+        "toUnit": "BTU_IT/h",
+        "value": 1,
+        "expected": 3.4121416331279417
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "BTU/h W",
+      "nativeToolId": "units",
+      "group": "power",
+      "example": {
+        "fromUnit": "BTU_IT/h",
+        "toUnit": "W",
+        "value": 1,
+        "expected": 0.2930710701722222
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "kWh MJ",
+      "nativeToolId": "units",
+      "group": "energy",
+      "example": {
+        "fromUnit": "kWh",
+        "toUnit": "MJ",
+        "value": 1,
+        "expected": 3.6
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "MJ kWh",
+      "nativeToolId": "units",
+      "group": "energy",
+      "example": {
+        "fromUnit": "MJ",
+        "toUnit": "kWh",
+        "value": 3.6,
+        "expected": 1
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "L gal",
+      "nativeToolId": "units",
+      "group": "volume",
+      "example": {
+        "fromUnit": "L",
+        "toUnit": "US gal",
+        "value": 3.785411784,
+        "expected": 1
+      },
+      "scope": "Explicit US liquid gallon or Imperial gallon selection; never infer the gallon convention from the unqualified source name."
+    },
+    {
+      "sourceName": "gal L",
+      "nativeToolId": "units",
+      "group": "volume",
+      "example": {
+        "fromUnit": "US gal",
+        "toUnit": "L",
+        "value": 1,
+        "expected": 3.785411784
+      },
+      "scope": "Explicit US liquid gallon or Imperial gallon selection; never infer the gallon convention from the unqualified source name."
+    },
+    {
+      "sourceName": "m3 L",
+      "nativeToolId": "units",
+      "group": "volume",
+      "example": {
+        "fromUnit": "m³",
+        "toUnit": "L",
+        "value": 1,
+        "expected": 1000
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "L m3",
+      "nativeToolId": "units",
+      "group": "volume",
+      "example": {
+        "fromUnit": "L",
+        "toUnit": "m³",
+        "value": 1000,
+        "expected": 1
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "kg lb",
+      "nativeToolId": "units",
+      "group": "mass",
+      "example": {
+        "fromUnit": "kg",
+        "toUnit": "lb",
+        "value": 1,
+        "expected": 2.2046226218487757
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "lb kg",
+      "nativeToolId": "units",
+      "group": "mass",
+      "example": {
+        "fromUnit": "lb",
+        "toUnit": "kg",
+        "value": 1,
+        "expected": 0.45359237
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "mm inch",
+      "nativeToolId": "units",
+      "group": "length",
+      "example": {
+        "fromUnit": "mm",
+        "toUnit": "in",
+        "value": 25.4,
+        "expected": 1
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "inch mm",
+      "nativeToolId": "units",
+      "group": "length",
+      "example": {
+        "fromUnit": "in",
+        "toUnit": "mm",
+        "value": 1,
+        "expected": 25.4
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "m2 ft2",
+      "nativeToolId": "units",
+      "group": "area",
+      "example": {
+        "fromUnit": "m²",
+        "toUnit": "ft²",
+        "value": 1,
+        "expected": 10.763910416709722
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "ft2 m2",
+      "nativeToolId": "units",
+      "group": "area",
+      "example": {
+        "fromUnit": "ft²",
+        "toUnit": "m²",
+        "value": 1,
+        "expected": 0.09290304
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "m3 ft3",
+      "nativeToolId": "units",
+      "group": "volume",
+      "example": {
+        "fromUnit": "m³",
+        "toUnit": "ft³",
+        "value": 1,
+        "expected": 35.31466672148859
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "ft3 m3",
+      "nativeToolId": "units",
+      "group": "volume",
+      "example": {
+        "fromUnit": "ft³",
+        "toUnit": "m³",
+        "value": 1,
+        "expected": 0.028316846592
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Pa psi",
+      "nativeToolId": "units",
+      "group": "pressure",
+      "example": {
+        "fromUnit": "Pa",
+        "toUnit": "psi",
+        "value": 6894.757293168,
+        "expected": 1
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "psi Pa",
+      "nativeToolId": "units",
+      "group": "pressure",
+      "example": {
+        "fromUnit": "psi",
+        "toUnit": "Pa",
+        "value": 1,
+        "expected": 6894.757293168
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Percent Decimal",
+      "nativeToolId": "units",
+      "group": "fractions",
+      "example": {
+        "fromUnit": "%",
+        "toUnit": "fraction",
+        "value": 25,
+        "expected": 0.25
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Decimal Percent",
+      "nativeToolId": "units",
+      "group": "fractions",
+      "example": {
+        "fromUnit": "fraction",
+        "toUnit": "%",
+        "value": 0.25,
+        "expected": 25
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "ppm Percent",
+      "nativeToolId": "units",
+      "group": "fractions",
+      "example": {
+        "fromUnit": "ppm",
+        "toUnit": "%",
+        "value": 10000,
+        "expected": 1
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "Percent ppm",
+      "nativeToolId": "units",
+      "group": "fractions",
+      "example": {
+        "fromUnit": "%",
+        "toUnit": "ppm",
+        "value": 1,
+        "expected": 10000
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    },
+    {
+      "sourceName": "SI Prefix",
+      "nativeToolId": "units",
+      "group": "siPrefix",
+      "example": {
+        "fromUnit": "k (kilo)",
+        "toUnit": "none",
+        "value": 1,
+        "expected": 1000
+      },
+      "scope": "Case-sensitive SI prefix scalar factors, including 2022 prefixes; not an automatic parser of arbitrary unit expressions."
+    },
+    {
+      "sourceName": "Metric Prefix",
+      "nativeToolId": "units",
+      "group": "siPrefix",
+      "example": {
+        "fromUnit": "m (milli)",
+        "toUnit": "none",
+        "value": 1,
+        "expected": 0.001
+      },
+      "scope": "Case-sensitive SI prefix scalar factors, including 2022 prefixes; not an automatic parser of arbitrary unit expressions."
+    },
+    {
+      "sourceName": "Binary Prefix",
+      "nativeToolId": "units",
+      "group": "digital",
+      "example": {
+        "fromUnit": "KiB",
+        "toUnit": "byte",
+        "value": 1,
+        "expected": 1024
+      },
+      "scope": "Explicit decimal kB versus binary KiB scaling; scalar floating-point conversion, not exact integer storage accounting."
+    },
+    {
+      "sourceName": "Unit Prefix Helper",
+      "nativeToolId": "units",
+      "group": "siPrefix",
+      "example": {
+        "fromUnit": "M (mega)",
+        "toUnit": "k (kilo)",
+        "value": 1,
+        "expected": 1000
+      },
+      "scope": "Case-sensitive SI prefix scalar factors, including 2022 prefixes; not an automatic parser of arbitrary unit expressions."
+    },
+    {
+      "sourceName": "Time Seconds",
+      "nativeToolId": "units",
+      "group": "time",
+      "example": {
+        "fromUnit": "h",
+        "toUnit": "s",
+        "value": 1,
+        "expected": 3600
+      },
+      "scope": "Fixed durations: day = 86400 seconds and week = 7 fixed days; not civil-date, DST or business-calendar arithmetic."
+    },
+    {
+      "sourceName": "Time Minutes",
+      "nativeToolId": "units",
+      "group": "time",
+      "example": {
+        "fromUnit": "h",
+        "toUnit": "min",
+        "value": 1,
+        "expected": 60
+      },
+      "scope": "Fixed durations: day = 86400 seconds and week = 7 fixed days; not civil-date, DST or business-calendar arithmetic."
+    },
+    {
+      "sourceName": "Time Hours",
+      "nativeToolId": "units",
+      "group": "time",
+      "example": {
+        "fromUnit": "min",
+        "toUnit": "h",
+        "value": 60,
+        "expected": 1
+      },
+      "scope": "Fixed durations: day = 86400 seconds and week = 7 fixed days; not civil-date, DST or business-calendar arithmetic."
+    },
+    {
+      "sourceName": "Days Hours",
+      "nativeToolId": "units",
+      "group": "time",
+      "example": {
+        "fromUnit": "d",
+        "toUnit": "h",
+        "value": 1,
+        "expected": 24
+      },
+      "scope": "Fixed durations: day = 86400 seconds and week = 7 fixed days; not civil-date, DST or business-calendar arithmetic."
+    },
+    {
+      "sourceName": "Weeks Days",
+      "nativeToolId": "units",
+      "group": "time",
+      "example": {
+        "fromUnit": "wk",
+        "toUnit": "d",
+        "value": 1,
+        "expected": 7
+      },
+      "scope": "Fixed durations: day = 86400 seconds and week = 7 fixed days; not civil-date, DST or business-calendar arithmetic."
+    },
+    {
+      "sourceName": "Temperature Delta",
+      "nativeToolId": "units",
+      "group": "temperatureDelta",
+      "example": {
+        "fromUnit": "Δ°F",
+        "toUnit": "Δ°C",
+        "value": 18,
+        "expected": 10
+      },
+      "scope": "Scalar conversion within the selected physical quantity; actual input/output units and scale equation are displayed."
+    }
+  ]
+}
