@@ -1,3 +1,4 @@
+import{mountTextUtilities}from'./text-utility-ui.js';
 import {mountPairedData} from './paired-data-ui.js';
 import {mountElectricalInverses} from './electrical-inverse-ui.js';
 import {mountClassification} from './classification-ui.js';
@@ -330,6 +331,7 @@ function renderTool(){
  mountDCCircuit(panel,{language:lang,tool:k,form,inputs});
  mountPassiveNetwork(panel,{language:lang,tool:k,form,inputs});
  mountPairedData(panel,{tool:k,language:lang,form,inputs});
+ mountTextUtilities(panel,{tool:k,language:lang,form,inputs});
  mountClassification(panel,{language:lang,tool:k,form,inputs,renderCounts:report=>result(classificationRows(calculatePracticalTool(k,report.counts,lang),lang),classificationNote(report.total,lang))});
  if(k==="digital-sampling-rate")disposeSignal=mountSignalWorkbench(panel,{language:lang,form,inputs});
  if(k==="token"){
