@@ -1,3 +1,4 @@
+import{COMPONENT_SPECIFICATION_MODELS,COMPONENT_SPECIFICATION_ROUTES}from'./component-specification-models.js';
 import {SCALAR_COUNTING_MODELS,SCALAR_COUNTING_ROUTES} from './scalar-counting-models.js';
 import {PHYSICAL_ELECTRONICS_MODELS,PHYSICAL_ELECTRONICS_ROUTES} from './physical-electronics-models.js';
 import {ELECTRICAL_RATIO_MODELS,ELECTRICAL_RATIO_ROUTES} from './electrical-ratio-models.js';
@@ -73,6 +74,7 @@ export const ELECTRICAL_INVERSE_MODELS=Object.freeze({
  ...ELECTRICAL_RATIO_MODELS,
  ...PHYSICAL_ELECTRONICS_MODELS,
  ...SCALAR_COUNTING_MODELS,
+ ...COMPONENT_SPECIFICATION_MODELS,
  'transformer-secondary-turns':model(label('Find secondary turns','Sekundärwindungen bestimmen','Wá yípo ẹ̀ka kejì'),[F.v1,F.v2,F.n1],[output.turns,output.ratio],'N2 = N1 × V2 / V1','transformer',{primaryVoltage:230,secondaryVoltage:24,primaryTurns:1000},v=>({secondaryTurns:v.primaryTurns*v.secondaryVoltage/v.primaryVoltage,voltageRatio:v.primaryVoltage/v.secondaryVoltage})),
  'transformer-secondary-current':model(label('Find secondary current','Sekundärstrom bestimmen','Wá ìṣàn ẹ̀ka kejì'),[F.v1,F.v2,F.i1],[output.i2,output.s],'I2 = I1 × V1 / V2; S = V1 I1','transformer',{primaryVoltage:230,secondaryVoltage:23,primaryCurrent:2},v=>({secondaryCurrent:v.primaryCurrent*v.primaryVoltage/v.secondaryVoltage,apparentPower:v.primaryVoltage*v.primaryCurrent})),
  'three-phase-line-current':model(label('Find line current','Leiterstrom bestimmen','Wá ìṣàn ìlà'),[F.p,F.vl,F.pf],[output.line,output.s,output.q],'IL = P / (√3 VL PF)','phase',{activePower:10000,lineVoltage:400,powerFactor:.8},v=>{const s=v.activePower/v.powerFactor;return {lineCurrent:s/(Math.sqrt(3)*v.lineVoltage),apparentPower:s,reactivePower:s*Math.sqrt((1-v.powerFactor)*(1+v.powerFactor))}}),
@@ -98,7 +100,7 @@ const originalRoutes=Object.freeze({
  'hydraulics-pipe-flow':['fluid-velocity','flow-rate'],
  'ac-power-triangle':['reactive-power']
 });
-const routeGroups=[originalRoutes,PHYSICAL_ELECTRONICS_ROUTES,SCALAR_COUNTING_ROUTES];
+const routeGroups=[originalRoutes,PHYSICAL_ELECTRONICS_ROUTES,SCALAR_COUNTING_ROUTES,COMPONENT_SPECIFICATION_ROUTES];
 export const ELECTRICAL_INVERSE_ROUTES=Object.freeze(Object.fromEntries([...new Set(routeGroups.flatMap(group=>Object.keys(group)))].map(key=>[key,Object.freeze(routeGroups.flatMap(group=>group[key]||[]))])));
 export function calculateElectricalInverse(id,values){
  if(!Object.hasOwn(ELECTRICAL_INVERSE_MODELS,id))throw new RangeError('inverse-model');const model=ELECTRICAL_INVERSE_MODELS[id],clean={};

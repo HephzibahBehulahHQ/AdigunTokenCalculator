@@ -1,0 +1,124 @@
+{
+  "halloCommit": "64ab4d3e8580ebf107f0d2265dc019df4a35d08d",
+  "source": "remaining-work/legacy-toolbox-backlog.csv",
+  "nature": "The old entries are names backed by a generic runner, not validated source implementations. These are explicit bounded native implementations, not claims of every possible interpretation of a title.",
+  "records": [
+    {
+      "sourceName": "ADC Voltage",
+      "nativeToolId": "adc-code-step",
+      "modelIds": [
+        "adc-code-voltage"
+      ],
+      "scope": "Ideal unipolar zero-based N-bit quantizer bin bounds/midpoint, plus separately labelled endpoint interpolation."
+    },
+    {
+      "sourceName": "Logic Level Check",
+      "nativeToolId": "adc-code-step",
+      "modelIds": [
+        "logic-threshold-check"
+      ],
+      "scope": "Receiver VIL/VIH threshold classification only, including undefined region. No hardware compatibility or maximum-rating claim."
+    },
+    {
+      "sourceName": "Resistor Tolerance",
+      "nativeToolId": "ohms-law-series",
+      "modelIds": [
+        "resistor-tolerance-range"
+      ],
+      "scope": "Named nominal ohms and symmetric percentage manufacturing tolerance; distinct from the existing absolute-delta generic tolerance mode."
+    },
+    {
+      "sourceName": "Thermistor Beta",
+      "nativeToolId": "component-thermistor-beta",
+      "modelIds": [
+        "ntc-beta-resistance",
+        "ntc-beta-temperature"
+      ],
+      "scope": "NTC beta approximation in Kelvin, both directions, declared bounded domain. No calibration or self-heating model."
+    },
+    {
+      "sourceName": "Surge Energy",
+      "nativeToolId": "fundamentals-energy-cost",
+      "modelIds": [
+        "rectangular-pulse-energy"
+      ],
+      "scope": "Constant nonnegative rectangular V/I pulse only: E=VIt. Arbitrary surge waveform integration and equipment withstand are not claimed."
+    },
+    {
+      "sourceName": "Fuse Energy",
+      "nativeToolId": "fundamentals-energy-cost",
+      "modelIds": [
+        "rectangular-pulse-i2t"
+      ],
+      "scope": "Explicitly I²t in A²s for a constant-current rectangular pulse; not joules and not fuse selection/coordination."
+    },
+    {
+      "sourceName": "Battery Discharge Time",
+      "nativeToolId": "engineering-plus-current-runtime",
+      "modelIds": [],
+      "disposition": "deduplicated-existing-native",
+      "scope": "Ideal constant-current Ah/A runtime in hours; no Peukert, temperature or battery discharge-curve model."
+    },
+    {
+      "sourceName": "Low Pass Cutoff",
+      "nativeToolId": "rc-charge-time",
+      "modelIds": [
+        "rc-filter-cutoff"
+      ],
+      "disposition": "deduplicated-existing-native",
+      "scope": "Both first-order ideal unloaded RC topologies share fc=1/(2πRC). Reuse one corner-frequency mode; not an arbitrary higher-order filter design."
+    },
+    {
+      "sourceName": "High Pass Cutoff",
+      "nativeToolId": "rc-charge-time",
+      "modelIds": [
+        "rc-filter-cutoff"
+      ],
+      "disposition": "deduplicated-existing-native",
+      "scope": "Both first-order ideal unloaded RC topologies share fc=1/(2πRC). Reuse one corner-frequency mode; not an arbitrary higher-order filter design."
+    },
+    {
+      "sourceName": "Op-Amp Gain",
+      "nativeToolId": "engineering-plus-voltage-ratio-db",
+      "modelIds": [
+        "opamp-non-inverting-gain",
+        "opamp-inverting-gain"
+      ],
+      "disposition": "deduplicated-existing-native",
+      "scope": "Ideal resistor-ratio closed-loop gain for inverting/non-inverting circuits; no rails, saturation, bandwidth or stability claim."
+    },
+    {
+      "sourceName": "Binary to Hex",
+      "nativeToolId": "bases",
+      "modelIds": [],
+      "disposition": "deduplicated-existing-native",
+      "configuration": {
+        "fromBase": 2,
+        "toBase": 16
+      },
+      "scope": "Exact signed integer base conversion with BigInt, no fixed-width overflow or floating-point coercion."
+    },
+    {
+      "sourceName": "Hex to Binary",
+      "nativeToolId": "bases",
+      "modelIds": [],
+      "disposition": "deduplicated-existing-native",
+      "configuration": {
+        "fromBase": 16,
+        "toBase": 2
+      },
+      "scope": "Exact signed integer base conversion with BigInt, no fixed-width overflow or floating-point coercion."
+    },
+    {
+      "sourceName": "ASCII Code",
+      "nativeToolId": "text",
+      "modelIds": [],
+      "textMode": "ascii-code",
+      "disposition": "deduplicated-existing-native",
+      "scope": "Numeric decimal ASCII0–127 to actual character; control characters displayed escaped. Same native operation as the already migrated ASCII Converter."
+    }
+  ],
+  "newContracts": 6,
+  "deduplicatedExistingNames": 7,
+  "newCards": 1
+}

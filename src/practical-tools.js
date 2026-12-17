@@ -1,3 +1,5 @@
+import{componentCards}from'./component-specification-models.js';
+import{calculateElectricalInverse}from'./electrical-inverse-models.js';
 import {classificationValues} from './classification-model.js';
 import {engineeringCompletion} from "./engineering-completion.js";
 import {electricalFoundations} from "./electrical-foundations.js";
@@ -1115,6 +1117,7 @@ export const practicalTools = {
   ...halloEngineeringExpansion,
   ...hydraulicsExpansion,
   ...electronicsExpansion,
+  ...componentCards(calculateElectricalInverse),
   ...tradingExpansion,
   ...aiExpansion,
   ...faithExpansion,

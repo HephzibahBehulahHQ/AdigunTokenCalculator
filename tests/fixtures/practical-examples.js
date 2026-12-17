@@ -251,4 +251,5 @@ export const practicalExamples = [
   ["engineering-plus-charge-work", {"charge_work_Q": 2, "charge_work_V": 12}, [24]],
   ["engineering-plus-conductance", {"conductance_R": 100}, [0.01]],
   ["engineering-plus-inductor-voltage", {"inductor_voltage_L": 0.1, "inductor_voltage_slope": 20}, [2]],
+  ["component-thermistor-beta", {referenceOhms:10000,betaKelvin:3950,referenceCelsius:25,temperatureCelsius:25}, [10000]],
 ];
