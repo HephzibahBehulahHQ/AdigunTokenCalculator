@@ -1,0 +1,16 @@
+{
+  "source": "remaining-work/legacy-toolbox-backlog.csv",
+  "sourceNature": "Name-only legacy catalogue entries. These implement explicit exact bounded integer/code contracts, not the old generic runner.",
+  "nativeToolId": "bases",
+  "newCards": 0,
+  "records": [
+    {"sourceName":"Binary Addition","modelIds":["binary-add"],"scope":"Unsigned fixed-width addition with wrapped/full results and carry."},
+    {"sourceName":"Binary Subtraction","modelIds":["binary-subtract"],"scope":"Unsigned fixed-width subtraction with wrapped/full signed difference and borrow."},
+    {"sourceName":"Two's Complement","modelIds":["twos-complement-encode","twos-complement-decode"],"scope":"Exact signed range validation and fixed-width encoding/decoding; shorter binary words zero-extend."},
+    {"sourceName":"Bitwise AND","modelIds":["bitwise-and"],"scope":"Exact N-bit unsigned conjunction."},
+    {"sourceName":"Bitwise OR","modelIds":["bitwise-or"],"scope":"Exact N-bit unsigned inclusive OR."},
+    {"sourceName":"Bitwise XOR","modelIds":["bitwise-xor"],"scope":"Exact N-bit unsigned exclusive OR."},
+    {"sourceName":"Gray Code","modelIds":["binary-to-gray","gray-to-binary"],"scope":"Standard binary-reflected Gray encoding and prefix-XOR decoding."},
+    {"sourceName":"BCD Converter","modelIds":["decimal-to-bcd","bcd-to-decimal"],"scope":"Unsigned 8421 BCD nibbles; preserve leading decimal zeros and reject invalid nibbles."}
+  ]
+}
