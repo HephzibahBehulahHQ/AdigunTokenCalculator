@@ -1,3 +1,4 @@
+import{appendClassificationMatrix}from'./classification-matrix.js';
 import{mountTextUtilities}from'./text-utility-ui.js';
 import {mountPairedData} from './paired-data-ui.js';
 import {mountElectricalInverses} from './electrical-inverse-ui.js';
@@ -151,7 +152,7 @@ function errorResult(err,context={}){
 function addCopyButton(container,text,labelText){const b=el("button","secondary",labelText);b.type="button";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(typeof text==="function"?text():text);b.textContent=tr().copied||"Copied";}catch{b.textContent=tr().copyFailed||"Copy unavailable";}});container.append(b);}
 function foregroundColor(d){if(d.colorMode==="hex")return normalizeHexColor(d.foreground);if(d.colorMode==="rgb")return rgbToHex(d.red,d.green,d.blue);if(d.colorMode==="hsl")return hslToHex(d.hue,d.saturation,d.lightness);throw Error("number");}
 async function execute(k,d,isCurrent){
- if(practicalTools[k]){const rows=calculatePracticalTool(k,d,lang);if(k==="classification-metrics"){result(classificationRows(rows,lang),classificationNote(COUNT_FIELDS.reduce((sum,key)=>sum+Number(d[key]),0),lang));}else result(rows.map(([name,value])=>[name,value===null?"—":fmt(value,3,true)]));return;}
+ if(practicalTools[k]){const rows=calculatePracticalTool(k,d,lang);if(k==="classification-metrics"){appendClassificationMatrix(result(classificationRows(rows,lang),classificationNote(COUNT_FIELDS.reduce((sum,key)=>sum+Number(d[key]),0),lang)),Object.fromEntries(COUNT_FIELDS.map(key=>[key,Number(d[key])])),lang);}else result(rows.map(([name,value])=>[name,value===null?"—":fmt(value,3,true)]));return;}
  const T=tr(),N=T.notices,C=COMPLETION_COPY[lang];let rows=[],note="";
  switch(k){
  case"token":{
@@ -332,7 +333,7 @@ function renderTool(){
  mountPassiveNetwork(panel,{language:lang,tool:k,form,inputs});
  mountPairedData(panel,{tool:k,language:lang,form,inputs});
  mountTextUtilities(panel,{tool:k,language:lang,form,inputs});
- mountClassification(panel,{language:lang,tool:k,form,inputs,renderCounts:report=>result(classificationRows(calculatePracticalTool(k,report.counts,lang),lang),classificationNote(report.total,lang))});
+ mountClassification(panel,{language:lang,tool:k,form,inputs,renderCounts:report=>appendClassificationMatrix(result(classificationRows(calculatePracticalTool(k,report.counts,lang),lang),classificationNote(report.total,lang)),report.counts,lang)});
  if(k==="digital-sampling-rate")disposeSignal=mountSignalWorkbench(panel,{language:lang,form,inputs});
  if(k==="token"){
   const placeholder=el("div","token-placeholder");

@@ -1,0 +1,27 @@
+{
+  "source": "remaining-work/legacy-toolbox-backlog.csv",
+  "sourceNature": "Repeated name-only source entries consolidated after validating their actual quantities and browser behavior.",
+  "newCards": 0,
+  "sourceRows": 5,
+  "records": [
+    {
+      "sourceName": "Confusion Matrix",
+      "nativeToolId": "classification-metrics",
+      "sourceCategories": [
+        "Cybersecurity",
+        "Linux & Programming",
+        "Data & Analytics"
+      ],
+      "scope": "Binary confusion matrix with actual-positive/actual-negative rows, predicted-positive/predicted-negative columns, TP/FN/FP/TN counts and existing classification metrics; no reconstruction from summary rates."
+    },
+    {
+      "sourceName": "Date Difference",
+      "nativeToolId": "dates",
+      "sourceCategories": [
+        "Linux & Programming",
+        "Units & Engineering"
+      ],
+      "scope": "Exclusive civil calendar-day distance using two validated dates; UI reports absolute distance and separate end-date countdown status. Not working days, business hours, elapsed wall-clock hours or inclusive endpoint counting."
+    }
+  ]
+}
