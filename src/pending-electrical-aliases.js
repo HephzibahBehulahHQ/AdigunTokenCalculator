@@ -7,6 +7,6 @@ export const PENDING_ELECTRICAL_ALIASES=Object.freeze({
  'engineering-plus-current-runtime':'Battery Discharge Time',
  'rc-charge-time':'Low Pass Cutoff High Pass Cutoff',
  'engineering-plus-voltage-ratio-db':'Op-Amp Gain',
- bases:'Binary to Hex Hex to Binary',
+ bases:"Binary to Hex Hex to Binary Binary Addition Binary Subtraction Two's Complement Bitwise AND Bitwise OR Bitwise XOR Gray Code BCD Converter",
  text:'ASCII Code'
 });

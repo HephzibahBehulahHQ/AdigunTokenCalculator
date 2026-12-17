@@ -1,3 +1,4 @@
+import{BIT_WORKBENCH_MODELS}from'./bit-workbench-models.js';
 import{PENDING_ELECTRICAL_ALIASES}from'./pending-electrical-aliases.js';
 import{TEXT_UTILITIES}from'./text-utility-models.js';
 import {ELECTRICAL_INVERSE_ROUTES,ELECTRICAL_INVERSE_MODELS} from './electrical-inverse-models.js';
@@ -148,7 +149,7 @@ export function calculatorSearchIndex({key,title,description,alternates,fields})
   const place=directoryLocation(key);
   const titles=normalizeDirectorySearch([title,...alternates].join(" "));
   const inverseTerms=(Object.hasOwn(ELECTRICAL_INVERSE_ROUTES,key)?ELECTRICAL_INVERSE_ROUTES[key]:[]).flatMap(id=>[id,ELECTRICAL_INVERSE_MODELS[id].title,...ELECTRICAL_INVERSE_MODELS[id].fields.map(field=>field.label)]);
-  const keywords=normalizeDirectorySearch([key,aliases[key]||"",PENDING_ELECTRICAL_ALIASES[key]||'',...fields,...inverseTerms,...(key==='text'?Object.values(TEXT_UTILITIES).flatMap(m=>[m.title,...m.fields.map(f=>f.label)]):key==='ai-model-error-change'?['Coefficient of Variation Weighted Average Population Standard Deviation gewichteter Mittelwert']:[])].join(" "));
+  const keywords=normalizeDirectorySearch([key,aliases[key]||"",PENDING_ELECTRICAL_ALIASES[key]||'',...fields,...inverseTerms,...(key==='text'?Object.values(TEXT_UTILITIES).flatMap(m=>[m.title,...m.fields.map(f=>f.label)]):key==='bases'?Object.values(BIT_WORKBENCH_MODELS).flatMap(m=>[m.title,...m.fields.map(f=>f.label)]):key==='ai-model-error-change'?['Coefficient of Variation Weighted Average Population Standard Deviation gewichteter Mittelwert']:[])].join(" "));
   const details=normalizeDirectorySearch([description,place.track.label,place.group.label].join(" "));
   return {title:normalizeDirectorySearch(title),titles:titles.split(" "),keywords:keywords.split(" "),details:details.split(" ")};
 }
