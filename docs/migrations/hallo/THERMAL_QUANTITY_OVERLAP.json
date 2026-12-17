@@ -1,0 +1,107 @@
+{
+  "batch": "native-thermal-and-quantity-overlap-1",
+  "sourceNature": "Generic historical title list, not trusted numerical implementations. Reuse real scoped native calculators; no generic runner is imported.",
+  "sourceNames": 4,
+  "sourceRows": 4,
+  "newCards": 0,
+  "totalCards": 292,
+  "readingEntries": 286,
+  "sourceVariantsRetired": 0,
+  "records": [
+    {
+      "sourceName": "Density",
+      "nativeToolId": "fundamentals-density",
+      "sourceCategories": [
+        "Units & Engineering"
+      ],
+      "values": [
+        1000,
+        2
+      ],
+      "expected": [
+        500
+      ],
+      "equation": "rho = m / V",
+      "scope": "Mass m in kg and positive volume V in m³ give density in kg/m³. Nonnegative mass; finite values, no material identification.",
+      "outputQuantities": [
+        {
+          "symbol": "ρ",
+          "unit": "kg/m³"
+        }
+      ]
+    },
+    {
+      "sourceName": "Heat Transfer",
+      "nativeToolId": "engineering-heat-flow",
+      "sourceCategories": [
+        "Units & Engineering"
+      ],
+      "values": [
+        1,
+        1000,
+        -10
+      ],
+      "expected": [
+        -10000
+      ],
+      "equation": "P = m_dot cp (Tout - Tin)",
+      "scope": "Mass flow kg/s, specific heat capacity J/(kg K), signed temperature difference K produce signed heat transfer W. Constant cp, no phase change or equipment sizing.",
+      "outputQuantities": [
+        {
+          "symbol": "P",
+          "unit": "W"
+        }
+      ]
+    },
+    {
+      "sourceName": "Thermal Expansion",
+      "nativeToolId": "engineering-thermal-expansion",
+      "sourceCategories": [
+        "Units & Engineering"
+      ],
+      "values": [
+        1.2e-05,
+        2,
+        -50
+      ],
+      "expected": [
+        -0.0012
+      ],
+      "equation": "deltaL = alpha L0 deltaT",
+      "scope": "Signed coefficient 1/K, nonnegative initial length m and signed temperature difference K produce length change m. Constant-coefficient small-change approximation; no material certification.",
+      "outputQuantities": [
+        {
+          "symbol": "ΔL",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "sourceName": "Ohm Law",
+      "nativeToolId": "fundamentals-ohm-current",
+      "sourceCategories": [
+        "Units & Engineering"
+      ],
+      "values": [
+        24,
+        6
+      ],
+      "expected": [
+        4,
+        96
+      ],
+      "equation": "I = V / R; P = V I",
+      "scope": "Existing DC editor: the quick form uses nonnegative applied voltage V and positive resistance Ω, returning A and W. Its existing advanced editor also supports other known pairs and an explicit signed algebraic convention; no additional Ohm-law card.",
+      "outputQuantities": [
+        {
+          "symbol": "I",
+          "unit": "A"
+        },
+        {
+          "symbol": "P",
+          "unit": "W"
+        }
+      ]
+    }
+  ]
+}

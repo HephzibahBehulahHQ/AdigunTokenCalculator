@@ -1,5 +1,6 @@
 // Search aliases point to canonical existing workbenches; they never create cards.
 export const PENDING_ELECTRICAL_ALIASES=Object.freeze({
+ 'fundamentals-ohm-current':'Ohm Law Ohms Law voltage current resistance DC circuit',
  'adc-code-step':'ADC Voltage Logic Level Check',
  'ohms-law-series':'Resistor Tolerance',
  'component-thermistor-beta':'Thermistor Beta NTC temperature resistance',
