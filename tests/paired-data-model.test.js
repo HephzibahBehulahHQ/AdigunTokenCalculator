@@ -2,7 +2,7 @@ import test from'node:test';import assert from'node:assert/strict';
 import{parseSeries,pairedDataMetrics,rSquaredFromSums}from'../src/paired-data-model.js';
 import{pairedCopy}from'../src/paired-data-copy.js';
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<=Math.max(1e-15,Math.abs(expected)*1e-12),`${actual} != ${expected}`);
-test('all six metrics use genuine paired observations and different dimensional meanings',()=>{
+test('all seven metrics use genuine paired observations and different dimensional meanings',()=>{
  const r=pairedDataMetrics('3, -0.5, 2, 7','2.5, 0, 2, 8');assert.equal(r.count,4);near(r.metrics.mae,.5);near(r.metrics.mse,.375);near(r.metrics.rmse,Math.sqrt(.375));near(r.metrics.mape,100*(1/6+1+1/7)/4);near(r.sse,1.5);near(r.sst,29.1875);near(r.metrics.rSquared,1-1.5/29.1875);
  const a=pairedDataMetrics('1,2,3','3,2,1');near(a.metrics.correlation,-1);near(a.metrics.rSquared,-3);assert.notEqual(a.metrics.rSquared,a.metrics.correlation**2);
 });

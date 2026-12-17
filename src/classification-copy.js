@@ -8,3 +8,5 @@ export const CLASSIFICATION_COPY={
 export const classificationCopy=locale=>CLASSIFICATION_COPY[locale]||CLASSIFICATION_COPY.en;
 export function classificationRows(rows,locale){const copy=classificationCopy(locale);return rows.map(([name,value],i)=>[name,value===null?copy.undefined[i]:formatNumber(value,locale,3,true)]);}
 export function classificationNote(total,locale){const copy=classificationCopy(locale);return copy.observations+' = '+formatNumber(total,locale,0)+'. '+copy.note;}
+
+for(const[locale,label]of Object.entries({en:'False positive rate FPR',de:'Falsch-Positiv-Rate FPR',yo:'Ìpín negative gidi tí a sọ di positive FPR',pcm:'Rate wey actual negatives show as positive FPR'}))CLASSIFICATION_COPY[locale].falsePositiveRateLabel=label;

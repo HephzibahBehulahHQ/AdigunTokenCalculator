@@ -1,5 +1,5 @@
 import{pairedDataMetrics,rSquaredFromSums,populationVariation,weightedAverage}from'./paired-data-model.js';
-import{pairedCopy,METRIC_LABELS}from'./paired-data-copy.js';
+import{pairedCopy,METRIC_LABELS,SMAPE_NOTES}from'./paired-data-copy.js';
 import{formatNumber}from'./format.js';
 import'./paired-data.css';
 let saved;
@@ -27,6 +27,7 @@ export function mountPairedData(panel,{tool,language,form,inputs}){
  const currentScope=()=>state.mode==='summary'?copy.summaryScope:state.mode==='weighted'?copy.weightedScope:copy.scope;
  function visibility(){for(const key of['values','weights']){state[key]=state.dataDrafts[state.mode]?.[key]||'';fieldNodes[key].input.value=state[key];}scope.textContent=currentScope();equations.textContent=state.mode==='summary'?'μ=Σx/N; σ=√(Σ(x−μ)²/N); CV(%)=100σ/|μ|':state.mode==='weighted'?'μw=Σ(wx)/Σw':state.mode==='sums'?'R²=1−SSE/SST':'MAE=Σ|y−ŷ|/n; MSE=Σ(y−ŷ)²/n; RMSE=√MSE; MAPE=100Σ|y−ŷ|/|y|/n; r=Σ[(y−ȳ)(ŷ−ȳ̂)]/√(SST·SSŷ); R²=1−SSE/SST.';state.example=state.examples[state.mode]||false;state.unit=state.units[state.mode]||'';fieldNodes.unit.input.value=state.unit;invalidate();form.hidden=state.mode!=='change';editor.hidden=state.mode==='change';panel.querySelector('.result')?.remove();for(const[key,b]of Object.entries(buttons))b.setAttribute('aria-pressed',String(key===state.mode));for(const[key,{label}]of Object.entries(fieldNodes))label.hidden=!(visibleFields[state.mode]||[]).includes(key);}
  function show(){output.replaceChildren();for(const[key,value]of Object.entries(report.metrics)){const row=node('div'),unit=['mae','rmse','populationMean','populationStd','weightedMean'].includes(key)?state.unit:key==='mse'&&state.unit?state.unit+'²':'';row.dataset.metric=key;row.append(node('dt',copy[key+'Label']||METRIC_LABELS[key]),node('dd',value===null?copy.undefined:formatNumber(value,language,6,true)+(unit?' '+unit:'')));output.append(row);}
+ if(report.metrics.smape!==undefined)output.append(node('p',SMAPE_NOTES[language]||SMAPE_NOTES.en));
  if(report.count!==undefined)output.append(node('p',(['summary','weighted'].includes(state.mode)?copy.observations:copy.count)+': '+report.count));
  if(report.metrics.mape===null)output.append(node('p',copy.zero));if(report.metrics.rSquared===null||report.metrics.correlation===null)output.append(node('p',copy.constant));
  if(report.metrics.coefficientVariation===null)output.append(node('p',copy.zeroMean));if(report.totalWeight!==undefined)output.append(node('p',copy.totalWeight+': '+formatNumber(report.totalWeight,language,6,true)));

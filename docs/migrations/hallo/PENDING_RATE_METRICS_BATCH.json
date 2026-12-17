@@ -1,0 +1,26 @@
+{
+  "source": "remaining-work/legacy-toolbox-backlog.csv",
+  "sourceNature": "Two name-only source entries receive explicit actual metrics in existing count and paired-data editors.",
+  "newCards": 0,
+  "sourceRows": 2,
+  "records": [
+    {
+      "sourceName": "False Positive Rate",
+      "nativeToolId": "classification-metrics",
+      "metric": "falsePositiveRatePercent",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "scope": "Binary FPR = 100 FP/(FP+TN), undefined with no actual negatives. Computed directly from supplied counts, not a false-discovery rate or a system detection claim."
+    },
+    {
+      "sourceName": "SMAPE",
+      "nativeToolId": "ai-model-error-change",
+      "metric": "smape",
+      "sourceCategories": [
+        "Data & Analytics"
+      ],
+      "scope": "Symmetric mean absolute percentage error = (200/n) sum |y-yhat|/(|y|+|yhat|), bounded 0\u2013200%. A both-zero pair contributes zero by the stated convention. All supplied pairs remain in the denominator; not MAPE."
+    }
+  ]
+}
