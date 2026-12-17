@@ -1,0 +1,48 @@
+{
+  "source": "remaining-work/legacy-toolbox-backlog.csv",
+  "sourceNature": "Name-only source entries with explicit nonlinear physical contracts; no generic runner or linear-unit substitution.",
+  "newCards": 0,
+  "records": [
+    {
+      "sourceName": "dB Power Ratio",
+      "nativeToolId": "engineering-plus-power-ratio-db",
+      "modelIds": [
+        "db-to-power-ratio"
+      ],
+      "scope": "Positive power ratio from level difference using 10^(G/10); existing original mode computes 10 log10(Psignal/Pnoise)."
+    },
+    {
+      "sourceName": "dB Voltage Ratio",
+      "nativeToolId": "engineering-plus-voltage-ratio-db",
+      "modelIds": [
+        "db-to-voltage-ratio"
+      ],
+      "scope": "Positive voltage-amplitude magnitude ratio using 10^(G/20); original mode computes 20 log10(Vout/Vin). Power-gain equivalence requires equal impedances."
+    },
+    {
+      "sourceName": "dBm mW",
+      "nativeToolId": "engineering-plus-power-ratio-db",
+      "modelIds": [
+        "dbm-to-milliwatts"
+      ],
+      "scope": "Absolute power in milliwatts from dBm referenced to 1 mW; bounded -120 to +120 dBm."
+    },
+    {
+      "sourceName": "mW dBm",
+      "nativeToolId": "engineering-plus-power-ratio-db",
+      "modelIds": [
+        "milliwatts-to-dbm"
+      ],
+      "scope": "Absolute dBm level from positive milliwatts referenced to 1 mW; zero power has no finite dBm and is rejected."
+    },
+    {
+      "sourceName": "Sound Level Converter",
+      "nativeToolId": "engineering-plus-power-ratio-db",
+      "modelIds": [
+        "pressure-to-spl",
+        "spl-to-pressure"
+      ],
+      "scope": "Unweighted RMS airborne sound pressure and dB SPL using fixed p0=20 microPa. Not dBA/dBC, underwater reference, intensity, exposure or compliance."
+    }
+  ]
+}

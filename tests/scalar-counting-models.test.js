@@ -31,5 +31,5 @@ test('pull-down leakage converts microamps and reports a real boolean decision w
 });
 test('source manifest preserves shared growth semantics and both pull-down contracts without losing existing routes',async()=>{
  const m=JSON.parse(await readFile(new URL('../docs/migrations/hallo/SCALAR_COUNTING_MANIFEST.json',import.meta.url)));assert.equal(m.records.length,19);assert.equal(new Set(m.records.map(r=>r.sourceName)).size,18);assert.equal(Object.keys(models).length,18);
- for(const row of m.records){assert.ok(routes[row.nativeToolId].includes(row.modelId));assert.ok(models[row.modelId].outputs.some(x=>x.key===row.outputKey));}assert.equal(m.records.filter(r=>r.sourceName==='Pull-Down Resistor').length,2);assert.equal(new Set(m.records.filter(r=>['Growth Rate','Percent Change'].includes(r.sourceName)).map(r=>r.modelId)).size,1);assert.equal(new Set(Object.values(routes).flat()).size,56);
+ for(const row of m.records){assert.ok(routes[row.nativeToolId].includes(row.modelId));assert.ok(models[row.modelId].outputs.some(x=>x.key===row.outputKey));}assert.equal(m.records.filter(r=>r.sourceName==='Pull-Down Resistor').length,2);assert.equal(new Set(m.records.filter(r=>['Growth Rate','Percent Change'].includes(r.sourceName)).map(r=>r.modelId)).size,1);assert.equal(new Set(Object.values(routes).flat()).size,62);
 });
