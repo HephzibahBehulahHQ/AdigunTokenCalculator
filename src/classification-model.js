@@ -8,7 +8,7 @@ export function classificationMetrics(counts){
  const values=[ratio(tp,tp+fp),ratio(tp,tp+fn),ratio(tn,tn+fp),ratio(2*tp,2*tp+fp+fn),ratio(tp+tn,total)];
  const names=['precisionPercent','recallPercent','specificityPercent','f1Percent','accuracyPercent'];
  const reasonCodes=['no-predicted-positives','no-actual-positives','no-actual-negatives','no-positive-observations-or-predictions','no-observations'];
- return {model:'binary-classification-counts',units:{counts:'observations',scores:'percent'},counts:clean,total,values,metrics:Object.fromEntries(names.map((name,i)=>[name,values[i]])),undefinedReasons:Object.fromEntries(names.flatMap((name,i)=>values[i]===null?[[name,reasonCodes[i]]]:[]))};
+ return {model:'binary-classification-counts',units:{counts:'observations',scores:'percent'},counts:clean,total,values,metrics:{...Object.fromEntries(names.map((name,i)=>[name,values[i]])),falsePositiveRatePercent:ratio(fp,fp+tn)},undefinedReasons:{...Object.fromEntries(names.flatMap((name,i)=>values[i]===null?[[name,reasonCodes[i]]]:[])),...(fp+tn===0?{falsePositiveRatePercent:'no-actual-negatives'}:{})}};
 }
 export function classificationValues(tp,fp,tn,fn){return classificationMetrics({truePositiveCount:tp,falsePositiveCount:fp,trueNegativeCount:tn,falseNegativeCount:fn}).values;}
 export function f1FromRates(precisionPercent,recallPercent){

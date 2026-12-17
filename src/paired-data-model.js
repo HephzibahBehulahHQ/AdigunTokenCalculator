@@ -18,8 +18,9 @@ export function pairedDataMetrics(observedText,predictedText){
  const residuals=observed.map((x,i)=>x-predicted[i]),sse=sum(residuals.map(x=>x*x)),sst=sum(observed.map(x=>(x-mean)**2)),predictionVariation=sum(predicted.map(x=>(x-predictedMean)**2));
  const mae=sum(residuals.map(Math.abs))/n,mse=sse/n,rmse=Math.sqrt(mse);
  const mape=observed.some(x=>x===0)?null:100*sum(observed.map((x,i)=>Math.abs(residuals[i])/Math.abs(x)))/n;
+ const smape=200*sum(observed.map((x,i)=>{const denominator=Math.abs(x)+Math.abs(predicted[i]);return denominator===0?0:Math.abs(residuals[i])/denominator;}))/n;
  const correlation=n<2||sst===0||predictionVariation===0?null:Math.max(-1,Math.min(1,sum(observed.map((x,i)=>((x-mean)/Math.sqrt(sst))*((predicted[i]-predictedMean)/Math.sqrt(predictionVariation))))));
- return {observed,predicted,count:n,metrics:{mae,mse,rmse,mape,correlation,rSquared:n<2||sst===0?null:1-sse/sst},sse,sst};
+ return {observed,predicted,count:n,metrics:{mae,mse,rmse,mape,correlation,rSquared:n<2||sst===0?null:1-sse/sst,smape},sse,sst,smapeConvention:'200/n sum |y-yhat|/(|y|+|yhat|); zero/zero contribution = 0'};
 }
 export function populationVariation(valuesText){
  const values=parseSeries(valuesText,'values'),count=values.length,mean=sum(values)/count,sd=Math.sqrt(sum(values.map(x=>(x-mean)**2))/count),cv=mean===0?null:100*sd/Math.abs(mean);
