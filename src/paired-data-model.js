@@ -21,3 +21,11 @@ export function pairedDataMetrics(observedText,predictedText){
  const correlation=n<2||sst===0||predictionVariation===0?null:Math.max(-1,Math.min(1,sum(observed.map((x,i)=>((x-mean)/Math.sqrt(sst))*((predicted[i]-predictedMean)/Math.sqrt(predictionVariation))))));
  return {observed,predicted,count:n,metrics:{mae,mse,rmse,mape,correlation,rSquared:n<2||sst===0?null:1-sse/sst},sse,sst};
 }
+export function populationVariation(valuesText){
+ const values=parseSeries(valuesText,'values'),count=values.length,mean=sum(values)/count,sd=Math.sqrt(sum(values.map(x=>(x-mean)**2))/count),cv=mean===0?null:100*sd/Math.abs(mean);
+ if(cv!==null&&!Number.isFinite(cv))fail('values');
+ return{values,count,metrics:{populationMean:mean,populationStd:sd,coefficientVariation:cv}};
+}
+export function weightedAverage(valuesText,weightsText){
+ const values=parseSeries(valuesText,'values'),weights=parseSeries(weightsText,'weights');if(values.length!==weights.length)fail('weights');const totalWeight=sum(weights);if(totalWeight===0)fail('weights');const value=sum(values.map((x,i)=>x*weights[i]))/totalWeight;if(!Number.isFinite(value))fail('weights');return{values,weights,count:values.length,totalWeight,metrics:{weightedMean:value===0?0:value}};
+}
