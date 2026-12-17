@@ -1,0 +1,408 @@
+{
+  "source": "engineering/formulas/engineering-formulas.json",
+  "sourceSha256": "9c7d5cdf81b9fa9ec693923c4f5f1c52cc774dc19ae48949034defc8cb1ea631",
+  "sourceRecords": 38,
+  "tokenReferenceMappings": [
+    {
+      "sourceRow": [
+        "ohm",
+        "Ohm's Law",
+        "V = I × R",
+        "Electrical",
+        "Voltage, current and resistance."
+      ],
+      "receiverId": "formula-ohm"
+    },
+    {
+      "sourceRow": [
+        "power",
+        "Electrical Power",
+        "P = V × I",
+        "Electrical",
+        "DC or instantaneous resistive power."
+      ],
+      "receiverId": "formula-power"
+    },
+    {
+      "sourceRow": [
+        "energy",
+        "Electrical Energy",
+        "E = P × t",
+        "Electrical",
+        "Energy from power over time."
+      ],
+      "receiverId": "formula-energy"
+    },
+    {
+      "sourceRow": [
+        "charge",
+        "Electric Charge",
+        "Q = I × t",
+        "Electrical",
+        "Charge moved by current over time."
+      ],
+      "receiverId": "formula-charge"
+    },
+    {
+      "sourceRow": [
+        "resistivity",
+        "Resistance from resistivity",
+        "R = ρL/A",
+        "Electrical",
+        "Uniform conductor resistance."
+      ],
+      "receiverId": "formula-resistivity"
+    },
+    {
+      "sourceRow": [
+        "conductance",
+        "Conductance",
+        "G = 1/R",
+        "Electrical",
+        "Reciprocal of resistance."
+      ],
+      "receiverId": "formula-conductance"
+    },
+    {
+      "sourceRow": [
+        "series-r",
+        "Series Resistance",
+        "R_total = ΣR_i",
+        "Electrical",
+        "Resistors in series."
+      ],
+      "receiverId": "formula-series-r"
+    },
+    {
+      "sourceRow": [
+        "parallel-r",
+        "Parallel Resistance",
+        "1/R_total = Σ(1/R_i)",
+        "Electrical",
+        "Resistors in parallel."
+      ],
+      "receiverId": "formula-parallel-r"
+    },
+    {
+      "sourceRow": [
+        "frequency-period",
+        "Frequency and Period",
+        "f = 1/T",
+        "Signals",
+        "Frequency and period are reciprocals."
+      ],
+      "receiverId": "formula-frequency-period"
+    },
+    {
+      "sourceRow": [
+        "angular-frequency",
+        "Angular Frequency",
+        "ω = 2πf",
+        "Signals",
+        "Angular frequency from frequency."
+      ],
+      "receiverId": "formula-angular-frequency"
+    },
+    {
+      "sourceRow": [
+        "capacitor-charge",
+        "Capacitor Charge",
+        "Q = C × V",
+        "Electronics",
+        "Charge stored by a capacitor."
+      ],
+      "receiverId": "formula-capacitor-charge"
+    },
+    {
+      "sourceRow": [
+        "capacitor-energy",
+        "Capacitor Energy",
+        "E = 1/2 C V²",
+        "Electronics",
+        "Energy stored in a capacitor."
+      ],
+      "receiverId": "formula-capacitor-energy"
+    },
+    {
+      "sourceRow": [
+        "inductor-energy",
+        "Inductor Energy",
+        "E = 1/2 L I²",
+        "Electronics",
+        "Energy stored in an inductor."
+      ],
+      "receiverId": "formula-inductor-energy"
+    },
+    {
+      "sourceRow": [
+        "inductor-voltage",
+        "Inductor Voltage",
+        "V = L(di/dt)",
+        "Electronics",
+        "Ideal inductor voltage relation."
+      ],
+      "receiverId": "formula-inductor-voltage"
+    },
+    {
+      "sourceRow": [
+        "rc-time",
+        "RC Time Constant",
+        "τ = R × C",
+        "Electronics",
+        "First-order RC time constant."
+      ],
+      "receiverId": "formula-rc-time"
+    },
+    {
+      "sourceRow": [
+        "rl-time",
+        "RL Time Constant",
+        "τ = L/R",
+        "Electronics",
+        "First-order RL time constant."
+      ],
+      "receiverId": "formula-rl-time"
+    },
+    {
+      "sourceRow": [
+        "dc-power-resistor",
+        "Resistor Power",
+        "P = I²R",
+        "Electrical",
+        "Power dissipated by a resistor."
+      ],
+      "receiverId": "formula-dc-power-resistor"
+    },
+    {
+      "sourceRow": [
+        "voltage-divider",
+        "Voltage Divider",
+        "Vout = Vin × R2/(R1+R2)",
+        "Circuits",
+        "Ideal two-resistor divider."
+      ],
+      "receiverId": "formula-voltage-divider"
+    },
+    {
+      "sourceRow": [
+        "current-divider",
+        "Current Divider",
+        "I1 = Itotal × R2/(R1+R2)",
+        "Circuits",
+        "Two-branch ideal current divider."
+      ],
+      "receiverId": "formula-current-divider"
+    },
+    {
+      "sourceRow": [
+        "apparent-power",
+        "Apparent AC Power",
+        "S = V_rms × I_rms",
+        "AC",
+        "Apparent power in volt-amperes."
+      ],
+      "receiverId": "formula-apparent-power"
+    },
+    {
+      "sourceRow": [
+        "real-power-ac",
+        "AC Real Power",
+        "P = V_rms I_rms cosφ",
+        "AC",
+        "Real power for sinusoidal AC."
+      ],
+      "receiverId": "formula-real-power-ac"
+    },
+    {
+      "sourceRow": [
+        "reactive-power",
+        "Reactive Power",
+        "Q = V_rms I_rms sinφ",
+        "AC",
+        "Reactive power for sinusoidal AC."
+      ],
+      "receiverId": "formula-reactive-power"
+    },
+    {
+      "sourceRow": [
+        "power-factor",
+        "Power Factor",
+        "PF = P/S",
+        "AC",
+        "Ratio of real to apparent power."
+      ],
+      "receiverId": "formula-power-factor"
+    },
+    {
+      "sourceRow": [
+        "wavelength",
+        "Wavelength",
+        "λ = v/f",
+        "Waves",
+        "Wave speed divided by frequency."
+      ],
+      "receiverId": "formula-wavelength"
+    },
+    {
+      "sourceRow": [
+        "nyquist",
+        "Nyquist Sampling Rate",
+        "f_s ≥ 2f_max",
+        "Signals",
+        "Minimum ideal sampling rate for band-limited signals."
+      ],
+      "receiverId": "formula-nyquist"
+    },
+    {
+      "sourceRow": [
+        "snr-db",
+        "Signal-to-Noise Ratio",
+        "SNR_dB = 10 log10(P_signal/P_noise)",
+        "Signals",
+        "Power ratio expressed in decibels."
+      ],
+      "receiverId": "formula-snr-db"
+    },
+    {
+      "sourceRow": [
+        "voltage-gain-db",
+        "Voltage Gain",
+        "G_dB = 20 log10(Vout/Vin)",
+        "Signals",
+        "Voltage ratio in decibels for equal impedance assumptions."
+      ],
+      "receiverId": "formula-voltage-gain-db"
+    },
+    {
+      "sourceRow": [
+        "thermal-power",
+        "Joule Heating",
+        "E = I²Rt",
+        "Electrical",
+        "Resistive heating energy."
+      ],
+      "receiverId": "formula-thermal-power"
+    },
+    {
+      "sourceRow": [
+        "coulomb-voltage",
+        "Energy from Charge",
+        "E = QV",
+        "Electrical",
+        "Energy associated with charge and potential difference."
+      ],
+      "receiverId": "formula-coulomb-voltage"
+    },
+    {
+      "sourceRow": [
+        "resonant-frequency",
+        "LC Resonance",
+        "f0 = 1/(2π√(LC))",
+        "Electronics",
+        "Ideal LC resonant frequency."
+      ],
+      "receiverId": "formula-resonant-frequency"
+    },
+    {
+      "sourceRow": [
+        "impedance-magnitude",
+        "Series RLC Magnitude",
+        "|Z| = √(R² + (XL-XC)²)",
+        "AC",
+        "Magnitude of ideal series RLC impedance."
+      ],
+      "receiverId": "formula-impedance-magnitude"
+    },
+    {
+      "sourceRow": [
+        "inductive-reactance",
+        "Inductive Reactance",
+        "XL = 2πfL",
+        "AC",
+        "Ideal inductor reactance."
+      ],
+      "receiverId": "formula-inductive-reactance"
+    },
+    {
+      "sourceRow": [
+        "capacitive-reactance",
+        "Capacitive Reactance",
+        "XC = 1/(2πfC)",
+        "AC",
+        "Magnitude of ideal capacitor reactance."
+      ],
+      "receiverId": "formula-capacitive-reactance"
+    }
+  ],
+  "networkMappings": [
+    {
+      "sourceRow": [
+        "bit-rate",
+        "Bit Rate",
+        "R_b = N_bits/t",
+        "Networking",
+        "Bits transmitted per unit time."
+      ],
+      "nativeToolId": "rate",
+      "result": "bitsPerSecond",
+      "expected": 4000,
+      "scope": "Measured bit rate from supplied whole8000bits over2seconds; typed bit unit normalized to1000bytes."
+    },
+    {
+      "sourceRow": [
+        "throughput",
+        "Throughput",
+        "Throughput = data/time",
+        "Networking",
+        "Observed data transfer rate."
+      ],
+      "nativeToolId": "rate",
+      "result": "bytesPerSecond",
+      "expected": 500,
+      "scope": "Average supplied data volume/time in bytes/s; not a live network measurement."
+    },
+    {
+      "sourceRow": [
+        "bandwidth-delay",
+        "Bandwidth-Delay Product",
+        "BDP = bandwidth × RTT",
+        "Networking",
+        "Data that can be in flight."
+      ],
+      "nativeToolId": "bdp",
+      "result": "bits",
+      "expected": 2000000,
+      "scope": "100000000bit/s ×0.020s; native RTT input20milliseconds normalized to seconds."
+    },
+    {
+      "sourceRow": [
+        "subnet-hosts",
+        "IPv4 Usable Hosts",
+        "2^h - 2",
+        "Networking",
+        "Classic IPv4 subnet host count where h is host bits."
+      ],
+      "nativeToolId": "subnet",
+      "result": "usable",
+      "expected": 254,
+      "scope": "Classic /24 host count. Native /31 RFC3021 and /32 host-route cases are explicit corrections to an out-of-scope 2^h−2 extrapolation."
+    },
+    {
+      "sourceRow": [
+        "ipv4-addresses",
+        "IPv4 Addresses in Prefix",
+        "2^(32-p)",
+        "Networking",
+        "Address count for prefix length p."
+      ],
+      "nativeToolId": "subnet",
+      "result": "addresses",
+      "expected": 256,
+      "scope": "IPv4 /24 total addresses:2^(32−24)."
+    }
+  ],
+  "cyberVerifiedCommit": "d2c47f7e43a604b246e9bb99aa750c9997d51c71",
+  "cyberVerifiedTree": "289d0bb79ff2d4b2fa25cc2904745f2ab711822f",
+  "execution": "Fresh local model audit against the exact previously live-verified CyberSpace tree. No Cyber edits or Token runtime/test dependency on CyberSpace.",
+  "sourceWrapperStatus": "Receiving source-file changes remain unverified live; do not retire source yet."
+}

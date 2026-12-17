@@ -1,0 +1,259 @@
+{
+  "source": "engineering/legacy-source/engineering-reference.js",
+  "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+  "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+  "status": "receiving-work-prepared-source-not-retired",
+  "newNativeCards": 0,
+  "newReferenceGroups": 1,
+  "receivingNativeCards": 292,
+  "receivingReadingEntries": 286,
+  "definitionMappings": [
+    {
+      "sourceTuple": [
+        "Voltage",
+        "Electrical potential difference",
+        "Measured in volts (V)."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Current",
+        "Flow of electric charge",
+        "Measured in amperes (A)."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Resistance",
+        "Opposition to current",
+        "Measured in ohms (Ω)."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Power",
+        "Rate of energy transfer",
+        "Measured in watts (W)."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Energy",
+        "Capacity for work",
+        "Electrical energy is commonly expressed in Wh or J."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Ohm's Law",
+        "V = I × R",
+        "Relates voltage, current and resistance."
+      ],
+      "receiverId": "formula-ohm",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Power Law",
+        "P = V × I",
+        "Electrical power from voltage and current."
+      ],
+      "receiverId": "topic-power-law",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Series circuit",
+        "One current path",
+        "Series resistances add."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Parallel circuit",
+        "Multiple current paths",
+        "Parallel branches share voltage."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "AC",
+        "Alternating current",
+        "Current changes direction periodically."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "DC",
+        "Direct current",
+        "Current has a fixed polarity in the idealized case."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Frequency",
+        "Cycles per second",
+        "Measured in hertz (Hz)."
+      ],
+      "receiverId": "topic-frequency",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Capacitor",
+        "Stores electric energy in an electric field",
+        "Used for filtering, timing and coupling."
+      ],
+      "receiverId": "topic-capacitor",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Inductor",
+        "Stores energy in a magnetic field",
+        "Used in filtering, power conversion and resonance."
+      ],
+      "receiverId": "topic-inductor",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Diode",
+        "One-way semiconductor device",
+        "Commonly used for rectification and protection."
+      ],
+      "receiverId": "topic-diode",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "LED",
+        "Light-emitting diode",
+        "Produces light when forward biased."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Transistor",
+        "Semiconductor switching/amplifying device",
+        "Core component of digital electronics."
+      ],
+      "receiverId": "topic-transistor",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Relay",
+        "Electrically controlled switch",
+        "Provides isolation and control of larger loads."
+      ],
+      "receiverId": "topic-relay",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Fuse",
+        "Overcurrent protection device",
+        "Opens a circuit when current exceeds its rating."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Multimeter",
+        "Electrical measurement instrument",
+        "Measures voltage, current and resistance."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "Oscilloscope",
+        "Waveform measurement instrument",
+        "Displays voltage versus time."
+      ],
+      "receiverId": "glossary-electrical-foundations",
+      "kind": "owned-glossary-context"
+    },
+    {
+      "sourceTuple": [
+        "PLC",
+        "Programmable logic controller",
+        "Industrial controller used for automation."
+      ],
+      "receiverId": "topic-plc",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Sensor",
+        "Physical-to-electrical measurement device",
+        "Measures temperature, pressure, motion and other variables."
+      ],
+      "receiverId": "topic-sensor",
+      "kind": "existing-reference-enrichment"
+    },
+    {
+      "sourceTuple": [
+        "Actuator",
+        "Control output device",
+        "Converts a control signal into physical action."
+      ],
+      "receiverId": "topic-actuator",
+      "kind": "existing-reference-enrichment"
+    }
+  ],
+  "formulaContracts": [
+    {
+      "sourceId": "ohm",
+      "nativeToolId": "fundamentals-ohm-current",
+      "knownPairs": [
+        "VI",
+        "VR",
+        "IR"
+      ],
+      "scope": "Ideal steady-state passive DC magnitudes; zero results supported and undefined/open resistance explicit."
+    },
+    {
+      "sourceId": "power",
+      "nativeToolId": "fundamentals-ohm-resistance",
+      "knownPairs": [
+        "VI",
+        "VP",
+        "IP"
+      ],
+      "scope": "P in W,V in V,I in A; zero results supported with required positive divisors."
+    },
+    {
+      "sourceId": "energy",
+      "nativeToolId": "fundamentals-energy-cost",
+      "modelIds": [
+        "electrical-work",
+        "electrical-duration"
+      ],
+      "scope": "Source Wh/W/hour contract normalized to native work/seconds or explicit Wh/W duration inverse. Constant power, nonnegative energy, positive divisor."
+    }
+  ]
+}
