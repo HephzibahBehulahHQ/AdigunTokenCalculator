@@ -1,3 +1,4 @@
+import{formatUnitValue}from'./number-notation.js';
 import{appendClassificationMatrix}from'./classification-matrix.js';
 import{mountTextUtilities}from'./text-utility-ui.js';
 import {mountPairedData} from './paired-data-ui.js';
@@ -79,7 +80,7 @@ Religiously unaffiliated, 24.2`]],
  practice:[["minutes","number"],["sessions","number"],["years","number"]],
  zakat:[["cash","number"],["gold","number"],["silver","number"],["investments","number"],["rate","number",null,"2.5"]],
  qibla:[["lat","number"],["lon","number"]],
- units:[["value","number"],["group","select",UNIT_GROUPS.map(group=>[group,UNIT_COPY.en.groups[group]])],["from","select"],["to","select"]],
+ units:[["value","number"],["group","select",UNIT_GROUPS.map(group=>[group,UNIT_COPY.en.groups[group]])],["from","select"],["to","select"],["outputNotation","select",[["standard","Standard / automatic"],["scientific","Scientific notation"],["engineering","Engineering notation"]],"standard"],["significantDigits","number",null,6]],
  loan:[["principal","number"],["annualRate","number"],["term","number"]],
  dates:[["mode","select",[["difference","Date difference"],["annual","Annual event countdown"]]],["start","date"],["end","date"]],
  gpa:[["mode","select",[["scale4","4.0 grade scale"],["percentage","Percentage average"]]],["grades","textarea"]],
@@ -174,7 +175,7 @@ async function execute(k,d,isCurrent){
  case"practice":{const r=c.practice(d.minutes,d.sessions,d.years);rows=[["Daily average minutes",fmt(r.day)],["Weekly minutes",fmt(r.week)],["Annual hours",fmt(r.year/60)],["Lifetime hours",fmt(r.lifetime/60)]];note=T.practiceAssumption||"Annual projection assumes 52 weeks per year; daily value is a weekly average.";break;}
  case"zakat":{const r=c.zakat(d,d.rate),assetKeys=["cash","gold","silver","investments"];rows=[...assetKeys.map(key=>[T.fields[key],fmt(d[key],6,true)]),["Entered assets",fmt(r.assets)],["Applied rate",fmt(d.rate)+"%"],["Calculated amount",fmt(r.due)],[C.formula,assetKeys.map(key=>fmt(d[key],6,true)).join(" + ")+" = "+fmt(r.assets,6,true)+"; "+fmt(r.assets,6,true)+" × "+fmt(d.rate,6,true)+" / 100 = "+fmt(r.due,6,true)]];note=N.zakat;break;}
  case"qibla":{const b=c.bearing(d.lat,d.lon);rows=[["Initial bearing",fmt(b,1)+"°"],["Compass direction",c.compass(b)]];note=N.qibla;break;}
- case"units":rows=[["Converted value",fmt(c.unit(d.value,d.from,d.to,d.group),8,true)+" "+d.to]];break;
+ case"units":rows=[["Converted value",formatUnitValue(c.unit(d.value,d.from,d.to,d.group),d.outputNotation||"standard",Number(d.significantDigits??6),lang)+" "+d.to]];break;
  case"loan":{const r=c.loan(d.principal,d.annualRate,d.term);rows=[["Monthly payment",fmt(r.payment)],["Total repayment",fmt(r.total)],["Total interest",fmt(r.interest)],["NumberOfPayments",Number(d.term)*12],["LoanFormula",Number(d.annualRate)/1200===0?"M = P / n":"M = P × r / (1 − (1 + r)^(-n))"]];note=(N.loan||"")+" "+(T.loanAssumption||"Assumes 12 monthly payments per year and a nominal annual rate divided monthly.")+" "+resultText(lang,"loanVariables");break;}
  case"dates":{if(d.mode==="annual"){const r=c.recurringDate(d.end);rows=[["Next occurrence",r.date],["Days until event",r.days]];}else{const r=c.dateDifference(d.start,d.end);rows=[["Calendar days (exclusive)",Math.abs(r.days)],["Countdown status",resultText(lang,r.direction)],["Days from today",r.fromToday]];}break;}
  case"gpa":{const r=c.gradeBreakdown(d.grades,d.mode==="scale4"?"gpa":d.mode),percentage=d.mode==="percentage";rows=[[percentage?"Weighted percentage average":"Weighted GPA (4.0 scale)",fmt(r.average,percentage?2:3)+(percentage?"%":"")],...r.rows.map((row,index)=>[resultText(lang,"weightedCourse",{index:index+1}),row.grade+" → "+fmt(row.value,6,true)+" × "+fmt(row.credits,6,true)+" = "+fmt(row.weighted,6,true)]),["WeightedTotal",fmt(r.weightedTotal,6,true)],["TotalCredits",fmt(r.totalCredits,6,true)],["WeightedFormula",fmt(r.weightedTotal,6,true)+" / "+fmt(r.totalCredits,6,true)+" = "+fmt(r.average,percentage?2:3)+(percentage?"%":"")]];note=percentage?T.gpaPercentageAssumption:T.gpaAssumption;break;}
