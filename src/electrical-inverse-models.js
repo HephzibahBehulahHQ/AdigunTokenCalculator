@@ -19,6 +19,8 @@ const F=Object.freeze({
  eta:field('efficiency',label('Efficiency η (0–1)','Wirkungsgrad η (0–1)','Ìṣe tó pé η (0–1)'),'1',{max:1}),
  seconds:field('durationSeconds',label('Duration t (s)','Dauer t (s)','Àkókò t (s)'),'s'),
  secondsPositive:field('durationSeconds',label('Duration t (s, positive)','Dauer t (s, positiv)','Àkókò t (s, ju odo lọ)'),'s',{positive:true}),
+ energyWh:field('energyWattHours',label('Energy / work E (Wh)','Energie / Arbeit E (Wh)','Agbára / iṣẹ́ E (Wh)'),'Wh'),
+ powerPositive:field('activePower',label('Constant power P (W, positive)','Konstante Leistung P (W, positiv)','Agbára P tó dúró (W, ju odo lọ)'),'W',{positive:true}),
  energy:field('energyJoules',label('Energy / work E (J)','Energie / Arbeit E (J)','Agbára / iṣẹ́ E (J)'),'J'),
  current:field('currentAmps',label('Constant current I (A)','Konstanter Strom I (A)','Ìṣàn tó dúró I (A)'),'A'),
  chargeCurrent:field('currentAmps',label('Constant charging current I (A)','Konstanter Ladestrom I (A)','Ìṣàn gbigba tó dúró I (A)'),'A',{positive:true}),
@@ -43,6 +45,8 @@ const output={
  loss:out('lossPower',label('Conversion loss (W)','Umwandlungsverlust (W)','Agbára tó sọnù (W)'),'W'),
  energy:out('energyJoules',label('Energy / work (J)','Energie / Arbeit (J)','Agbára / iṣẹ́ (J)'),'J'),
  kwh:out('energyKWh',label('Energy (kWh)','Energie (kWh)','Agbára (kWh)'),'kWh'),
+ duration:out('durationHours',label('Duration t (h)','Dauer t (h)','Àkókò t (h)'),'h'),
+ durationSeconds:out('durationSeconds',label('Duration t (s)','Dauer t (s)','Àkókò t (s)'),'s'),
  power:out('powerWatts',label('Mean power (W)','Mittlere Leistung (W)','Agbára àárín (W)'),'W'),
  ah:out('capacityAh',label('Charge capacity (Ah)','Ladungsmenge (Ah)','Ìkójọ ìṣàn (Ah)'),'Ah'),
  coulombs:out('chargeCoulombs',label('Charge Q (C)','Ladung Q (C)','Ìkójọ iná Q (C)'),'C'),
@@ -52,6 +56,7 @@ const output={
  flow:out('flowM3S',label('Volumetric flow (m³/s)','Volumenstrom (m³/s)','Ìṣàn ìwọ̀n (m³/s)'),'m³/s')
 };
 const scope={
+ energyDuration:label('Duration from supplied nonnegative energy in Wh and positive constant power in W: 1 Wh = 3600 J. Zero energy gives zero duration. No variable-load, battery, efficiency, regeneration or tariff model.','Dauer aus nichtnegativer Energie in Wh und positiver konstanter Leistung in W: 1 Wh = 3600 J. Nullenergie ergibt Nulldauer. Kein variables Last-, Batterie-, Wirkungsgrad-, Rückspeise- oder Tarifmodell.','Àkókò láti energy Wh tí kò dín ju odo àti constant power W tó ju odo lọ: 1 Wh = 3600 J. Energy odo fúnni ní àkókò odo. Kì í ṣe variable-load, battery, efficiency, regeneration tàbí tariff model.'),
  transformer:label('Ideal transformer RMS magnitudes. No winding/core design, magnetising current, losses or equipment approval. Computed turns are unrounded; fractional turns are an ideal ratio, not a build instruction.','Ideale Transformator-Effektivwerte. Keine Wicklungs-/Kernauslegung, Magnetisierung, Verluste oder Gerätefreigabe. Berechnete Windungen sind ungerundet; Bruchteile sind ein ideales Verhältnis, keine Bauanleitung.','Àpẹẹrẹ transformer fún ìwọ̀n RMS. Kò ṣe àgbékalẹ̀ yípo/core tàbí ìṣàn magnetising, adánù tàbí ìfọwọ́sí ohun èlò. Yípo tí kì í ṣe odidi jẹ́ ìpín àpẹẹrẹ, kì í ṣe ìlànà kíkọ́.'),
  phase:label('Balanced sinusoidal three-phase magnitudes with positive displacement factor. Line-to-line RMS voltage, not phase voltage. No unbalanced or harmonic model.','Symmetrische sinusförmige Drehstrombeträge mit positivem Verschiebungsfaktor. Effektive Leiter-Leiter-Spannung, keine Strangspannung. Kein Unsymmetrie-/Oberschwingungsmodell.','Ìwọ̀n ẹ̀ka mẹ́ta sinusoidal tó dọ́gba pẹ̀lú PF rere. Foliteji RMS láàárín ìlà, kì í ṣe ti ẹ̀ka kan. Kò ṣe àpẹẹrẹ harmonics tàbí àìdọ́gba.'),
  efficiency:label('Steady power magnitudes; η is a fraction, not a percentage. Loss = input − output. No automatic motor selection or rating approval.','Stationäre Leistungsbeträge; η ist ein Anteil, kein Prozentwert. Verlust = Eingang − Ausgang. Keine automatische Motorauswahl oder Auslegungsfreigabe.','Ìwọ̀n agbára tó dúró; η jẹ́ ìpín, kì í ṣe percent. Adánù = ìwọlé − ìjáde. Kò yan mọ́tò tàbí fọwọ́ sí rating.'),
@@ -61,6 +66,7 @@ const scope={
  reactive:label('Sinusoidal apparent/active power magnitudes with 0 ≤ P ≤ S. This reactive magnitude does not represent harmonic distortion power or leading/lagging sign.','Sinusförmige Schein-/Wirkleistungsbeträge mit 0 ≤ P ≤ S. Der Blindleistungsbetrag beschreibt weder Verzerrungsleistung noch induktives/kapazitives Vorzeichen.','Ìwọ̀n apparent/active power sinusoidal pẹ̀lú 0 ≤ P ≤ S. Ìwọ̀n reactive yìí kì í ṣe harmonic distortion tàbí àmì leading/lagging.')
 };
 const scopePCM={
+ energyDuration:'Duration from energy in Wh wey no negative and positive constant power in W: 1 Wh = 3600 J. Zero energy give zero duration. No variable-load, battery, efficiency, regeneration or tariff model.',
  transformer:'Na ideal transformer RMS magnitudes. E no design winding/core, model magnetising current or losses, or approve equipment. Turns no round; fractional turns na ideal ratio, no be building instruction.',
  phase:'Na balanced sinusoidal three-phase magnitudes with positive PF. Use RMS voltage between lines, no be phase voltage. E no model imbalance or harmonics.',
  efficiency:'Na steady power magnitudes; η na fraction, no be percent. Loss = input minus output. E no choose motor or approve equipment rating.',
@@ -83,6 +89,7 @@ export const ELECTRICAL_INVERSE_MODELS=Object.freeze({
  'motor-input-power':model(label('Find input power','Eingangsleistung bestimmen','Wá agbára ìwọlé'),[F.output,F.etaPositive],[output.input,output.loss],'Pin = Pout / η','efficiency',{outputPower:800,efficiency:.8},v=>({inputPower:v.outputPower/v.efficiency,lossPower:v.outputPower*(1-v.efficiency)/v.efficiency})),
  'motor-output-power':model(label('Find output power','Ausgangsleistung bestimmen','Wá agbára ìjáde'),[F.input,F.eta],[output.output,output.loss],'Pout = Pin η','efficiency',{inputPower:1000,efficiency:.8},v=>({outputPower:v.inputPower*v.efficiency,lossPower:v.inputPower*(1-v.efficiency)})),
  'electrical-work':model(label('Work from power and seconds','Arbeit aus Leistung und Sekunden','Iṣẹ́ láti agbára àti seconds'),[F.p,F.seconds],[output.energy,output.kwh],'E = P t; E(kWh) = E(J) / 3600000','energy',{activePower:100,durationSeconds:60},v=>({energyJoules:v.activePower*v.durationSeconds,energyKWh:v.activePower*v.durationSeconds/3600000})),
+ 'electrical-duration':model(label('Duration from energy and constant power','Dauer aus Energie und konstanter Leistung','Àkókò láti energy àti constant power'),[F.energyWh,F.powerPositive],[output.duration,output.durationSeconds],'t(h) = E(Wh) / P(W); t(s) = 3600 t(h)','energyDuration',{energyWattHours:200,activePower:100},v=>({durationHours:v.energyWattHours/v.activePower,durationSeconds:3600*v.energyWattHours/v.activePower})),
  'electrical-power':model(label('Power from joules and seconds','Leistung aus Joule und Sekunden','Agbára láti joules àti seconds'),[F.energy,F.secondsPositive],[output.power],'P = E / t','energy',{energyJoules:6000,durationSeconds:60},v=>({powerWatts:v.energyJoules/v.durationSeconds})),
  'battery-capacity':model(label('Charge capacity from current','Ladungsmenge aus Strom','Ìkójọ láti ìṣàn'),[F.current,F.hours],[output.ah,output.coulombs],'Ah = I t(h); Q(C) = Ah × 3600','charge',{currentAmps:2,durationHours:3},v=>({capacityAh:v.currentAmps*v.durationHours,chargeCoulombs:v.currentAmps*v.durationHours*3600})),
  'battery-c-rate':model(label('Rated-capacity C-rate','C-Rate aus Nennkapazität','C-rate láti ìkójọ tí a sọ'),[F.current,F.capacityPositive],[output.rate],'C-rate = I(A) / capacity(Ah)','charge',{currentAmps:5,capacityAh:100},v=>({cRate:v.currentAmps/v.capacityAh})),
@@ -96,7 +103,7 @@ const originalRoutes=Object.freeze({
  'transformer-turns':['transformer-secondary-turns','transformer-secondary-current'],
  'fundamentals-three-phase-power':['three-phase-line-current'],
  'fundamentals-mechanical-efficiency':['motor-input-power','motor-output-power'],
- 'fundamentals-energy-cost':['electrical-work','electrical-power'],
+ 'fundamentals-energy-cost':['electrical-work','electrical-power','electrical-duration'],
  'engineering-plus-electric-charge':['battery-capacity'],
  'engineering-plus-current-runtime':['battery-c-rate','battery-charge-time'],
  'hydraulics-pipe-flow':['fluid-velocity','flow-rate'],

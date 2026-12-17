@@ -221,7 +221,22 @@
           "power"
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Power Law"
+        }
+      ],
+      "tool": "fundamentals-ohm-resistance",
+      "retainedMethods": [
+        {
+          "title": "Electrical power: choose the known quantities",
+          "formula": "P = VI; I = P/V; V = P/I",
+          "note": "Open the calculator, choose DC circuit solver, then VI, VP or IP as the known pair. Passive steady-state DC magnitudes only; a required divisor must be positive."
+        }
+      ]
     },
     {
       "id": "topic-energy-law",
@@ -265,13 +280,22 @@
         "formula": "Q = C × V",
         "related": [
           "reactance",
-          "energy"
+          "energy",
+          "Stores electric energy in an electric field",
+          "Used for filtering, timing and coupling."
         ],
         "aliases": [
           "cap"
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Capacitor"
+        }
+      ]
     },
     {
       "id": "topic-inductor",
@@ -288,10 +312,19 @@
         "desc": "Inductance stores energy in a magnetic field.",
         "formula": "V = L × di/dt",
         "related": [
-          "inductive-reactance"
+          "inductive-reactance",
+          "Stores energy in a magnetic field",
+          "Used in filtering, power conversion and resonance."
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Inductor"
+        }
+      ]
     },
     {
       "id": "topic-impedance",
@@ -996,10 +1029,18 @@
         "formula": "Forward/reverse behavior",
         "related": [
           "rectifier",
-          "zener"
+          "zener",
+          "Commonly used for rectification and protection."
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Diode"
+        }
+      ]
     },
     {
       "id": "topic-zener-diode",
@@ -1060,10 +1101,19 @@
         "formula": "Depends on device and bias",
         "related": [
           "bjt",
-          "mosfet"
+          "mosfet",
+          "Semiconductor switching/amplifying device",
+          "Core component of digital electronics."
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Transistor"
+        }
+      ]
     },
     {
       "id": "topic-bjt",
@@ -1122,10 +1172,18 @@
         "desc": "Electrically controlled switch.",
         "formula": "Coil energizes contacts",
         "related": [
-          "contactor"
+          "contactor",
+          "Provides isolation and control of larger loads."
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Relay"
+        }
+      ]
     },
     {
       "id": "topic-contactor",
@@ -1164,10 +1222,19 @@
         "desc": "Industrial controller executing logic against inputs/outputs.",
         "formula": "Scan = read → logic → write",
         "related": [
-          "ladder"
+          "ladder",
+          "Programmable logic controller",
+          "Industrial controller used for automation."
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "PLC"
+        }
+      ]
     },
     {
       "id": "topic-ladder-logic",
@@ -1207,10 +1274,19 @@
         "desc": "Device that measures a physical quantity.",
         "formula": "Input signal depends on sensor",
         "related": [
-          "actuator"
+          "actuator",
+          "Physical-to-electrical measurement device",
+          "Measures temperature, pressure, motion and other variables."
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Sensor"
+        }
+      ]
     },
     {
       "id": "topic-actuator",
@@ -1227,10 +1303,19 @@
         "desc": "Device that converts control into physical action.",
         "formula": "Output depends on actuator",
         "related": [
-          "sensor"
+          "sensor",
+          "Control output device",
+          "Converts a control signal into physical action."
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Actuator"
+        }
+      ]
     },
     {
       "id": "topic-pid",
@@ -1605,10 +1690,19 @@
         "desc": "Frequency conversion family.",
         "formula": "Hz,kHz,MHz,GHz",
         "related": [
-          "unit-conversion"
+          "unit-conversion",
+          "Cycles per second",
+          "Measured in hertz (Hz)."
         ]
       },
-      "source": "programming/legacy-source/terminal-expansion.js"
+      "source": "programming/legacy-source/terminal-expansion.js",
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Frequency"
+        }
+      ]
     },
     {
       "id": "topic-json",
@@ -3014,7 +3108,8 @@
           "power",
           "voltage",
           "current",
-          "resistance"
+          "resistance",
+          "Relates voltage, current and resistance."
         ],
         "aliases": [
           "ohm"
@@ -3025,6 +3120,20 @@
         "voltage",
         "current",
         "resistance"
+      ],
+      "retainedContextSources": [
+        {
+          "source": "engineering/legacy-source/engineering-reference.js",
+          "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+          "term": "Ohm's Law"
+        }
+      ],
+      "retainedMethods": [
+        {
+          "title": "Ohm relationships: choose the known quantities",
+          "formula": "V = IR; I = V/R; R = V/I",
+          "note": "Open the calculator, choose DC circuit solver, then VI, VR or IR as the known pair. Valid zero results and undefined resistance states are explicit."
+        }
       ]
     },
     {
@@ -3043,7 +3152,14 @@
       "summary": "Energy from power over time.",
       "formula": "E = P × t",
       "tool": "fundamentals-energy-cost",
-      "source": "engineering/formulas/engineering-formulas.json"
+      "source": "engineering/formulas/engineering-formulas.json",
+      "retainedMethods": [
+        {
+          "title": "Wh and hours relationship",
+          "formula": "E(Wh) = P(W)t(h); t(h) = E(Wh)/P(W)",
+          "note": "Open the calculator and select Duration from energy and constant power. Enter energy E in Wh and positive constant power P in W. Zero energy gives zero duration; not a battery or variable-load model."
+        }
+      ]
     },
     {
       "id": "formula-charge",
@@ -4417,6 +4533,41 @@
       "source": "cross-domain/legacy-source/mega-tools.js",
       "kind": "reference-only",
       "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf"
+    },
+    {
+      "id": "glossary-electrical-foundations",
+      "title": "Electrical and measurement foundations",
+      "category": "Electrical",
+      "summary": "Definitions of voltage, current, circuits, measurement instruments and related electrical fundamentals.",
+      "details": {
+        "related": [
+          "Voltage: Electrical potential difference. Measured in volts (V).",
+          "Current: Flow of electric charge. Measured in amperes (A).",
+          "Resistance: Opposition to current. Measured in ohms (Ω).",
+          "Power: Rate of energy transfer. Measured in watts (W).",
+          "Energy: Capacity for work. Electrical energy is commonly expressed in Wh or J.",
+          "Series circuit: One current path. Series resistances add.",
+          "Parallel circuit: Multiple current paths. Parallel branches share voltage.",
+          "AC: Alternating current. Current changes direction periodically.",
+          "DC: Direct current. Current has a fixed polarity in the idealized case.",
+          "LED: Light-emitting diode. Produces light when forward biased.",
+          "Fuse: Overcurrent protection device. Opens a circuit when current exceeds its rating.",
+          "Multimeter: Electrical measurement instrument. Measures voltage, current and resistance.",
+          "Oscilloscope: Waveform measurement instrument. Displays voltage versus time.",
+          "For Bit Rate and Throughput, open CyberSpace Tools and choose Measured average transfer rate. For Bandwidth-Delay Product, choose Bandwidth-delay product. For IPv4 Usable Hosts and IPv4 Addresses in Prefix, choose IPv4 subnet. Classic host counts do not apply unchanged to /31 and /32; the tool explains those cases."
+        ]
+      },
+      "source": "engineering/legacy-source/engineering-reference.js",
+      "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
+      "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
+      "kind": "reference-only",
+      "url": "https://adiguncyberspace.hephzibahbehulah.com/#studio/tools",
+      "linkLabel": {
+        "en": "Open networking tools in CyberSpace →",
+        "de": "Netzwerktools in CyberSpace öffnen →",
+        "yo": "Ṣí irinṣẹ́ networking ní CyberSpace →",
+        "pcm": "Open networking tools for CyberSpace →"
+      }
     }
   ]
 }

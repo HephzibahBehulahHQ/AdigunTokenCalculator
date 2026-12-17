@@ -33,5 +33,5 @@ test('manifest deduplicates device power and preserves both source reactance con
  const m=JSON.parse(await readFile(new URL('../docs/migrations/hallo/PHYSICAL_ELECTRONICS_MANIFEST.json',import.meta.url)));assert.equal(m.records.length,15);assert.equal(new Set(m.records.map(r=>r.sourceName)).size,14);assert.equal(Object.keys(models).length,14);
  for(const row of m.records){assert.ok(routes[row.nativeToolId].includes(row.modelId));assert.ok(models[row.modelId].outputs.some(x=>x.key===row.outputKey));}
  assert.equal(new Set(m.records.filter(r=>['LED Power','Diode Power'].includes(r.sourceName)).map(r=>r.modelId)).size,1);assert.equal(m.records.filter(r=>r.sourceName==='Reactance').length,2);
- assert.equal(routes['engineering-plus-voltage-ratio-db'].length,6);assert.equal(routes['engineering-plus-rlc-impedance'].length,3);assert.equal(new Set(Object.values(routes).flat()).size,62);
+ assert.equal(routes['engineering-plus-voltage-ratio-db'].length,6);assert.equal(routes['engineering-plus-rlc-impedance'].length,3);assert.equal(new Set(Object.values(routes).flat()).size,63);
 });

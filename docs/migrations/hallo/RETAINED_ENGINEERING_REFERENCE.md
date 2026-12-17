@@ -1,0 +1,19 @@
+# Retained engineering reference: native behavior and owned context
+
+The retained `engineering-reference.js` variant contains three formula families, 24 definition rows, a selector/edit/run wrapper and a 38-row formula-reference feed. This receiving change preserves the definitions and covers the nonnegative calculation branches without reinstating that wrapper or creating more calculator cards. The donor file remains pending after this release: its valid signed-value calculation branches still need native receivers.
+
+Ohm and electrical-power inverse branches reuse the existing passive steady-state DC solver and its named V/I/R/P quantities. Valid zero results, positive-divisor requirements and open/undetermined resistance states remain explicit instead of copying the source's truthiness bugs. Reference links point to existing native workbenches, with guidance on the appropriate known pairs.
+
+A missing duration inverse is added inside the existing energy workbench: t(h)=E(Wh)/P(W), t(s)=3600t(h). Energy is nonnegative, constant power is positive and zero energy yields zero duration. This does not model batteries, varying loads, efficiency or regeneration. The existing joule/second work calculation provides an independently normalized forward relationship.
+
+All 24 definition tuples receive local, readable context. Eleven existing concept records are enriched or reused; thirteen introductory electrical/measurement definitions share one owned glossary group. They are reading material, not thirteen executable tools. The source formula feed has 33 exact Token reference receivers and five existing CyberSpace calculations for rates, bandwidth-delay product and IPv4 counts. The networking operators are not copied into Token. A localized optional link identifies their independent CyberSpace Tools destination; no runtime or CI import of CyberSpace is added. Source content retains English while interface controls remain EN/DE/YO/PCM.
+
+The manifest and feed receipt retain source hashes, all definition tuples, source rows, native receivers and declared normalization/edge semantics. Classic IPv4 host-count extrapolation is not applied incorrectly to /31 or /32. An external model audit checked the five networking equations against the exact already live-verified CyberSpace tree; Token's tests use the documented receipt and do not require that repository or service to exist.
+
+Native card count remains 292. Reading entries increase from 285 to 286 through the single glossary group; original 94 method notes and 33 local formula references remain. No account, deployment setting, paid dependency, external computation API, telemetry or generic arithmetic runner is introduced.
+
+Acceptance includes model and source-data checks, zero/divisor cases, actual reference search/read/native navigation, Wh duration editing, the existing DC and reference regressions, four locales, desktop/320px fixed outer layout, and the unchanged strict production integrity/offline/privacy/account gates. Only after a signed-reference follow-up is verified live may hallo consider whole-source retirement and update its original-file disposition/proof. Other retained variants stay pending.
+
+## Whole-source retirement remains blocked
+
+The old callbacks accept useful signed reference values. For example, V = −24 V and I = −4 A yield R = 6 Ω; P = −96 W and V = 24 V yield I = −4 A; E = −200 Wh and P = −100 W yield t = 2 h. These are not reproduced by magnitude-only DC inputs or nonnegative energy modes. The manifest explicitly records eight pending examples and sets `sourceRetirementReady` to false. This partial release must not delete the original source. A signed-reference/net-energy follow-up must preserve those branches with real named quantities and appropriate scope before whole-source acceptance.

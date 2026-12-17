@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {calculatorSearchIndex,calculatorSearchScore,normalizeDirectorySearch} from '../src/calculator-directory.js';
 import test from 'node:test';import assert from 'node:assert/strict';import {ELECTRICAL_INVERSE_MODELS as models,ELECTRICAL_INVERSE_ROUTES as routes,calculateElectricalInverse as run} from '../src/electrical-inverse-models.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=Math.max(1e-12,Math.abs(b)*1e-12),`${a} != ${b}`);
-const goldens={"db-to-power-ratio":["powerRatio", 100],"db-to-voltage-ratio":["voltageRatio", 10],"dbm-to-milliwatts":["powerMilliwatts", 0.001],"milliwatts-to-dbm":["powerLevelDbm", -30],"pressure-to-spl":["soundLevelDbSpl", 93.97940008672037],"spl-to-pressure":["rmsPressurePa", 2e-05],
+const goldens={'electrical-duration':['durationHours',2],"db-to-power-ratio":["powerRatio", 100],"db-to-voltage-ratio":["voltageRatio", 10],"dbm-to-milliwatts":["powerMilliwatts", 0.001],"milliwatts-to-dbm":["powerLevelDbm", -30],"pressure-to-spl":["soundLevelDbSpl", 93.97940008672037],"spl-to-pressure":["rmsPressurePa", 2e-05],
  "adc-code-voltage":["lowerVolts",1.65],"logic-threshold-check":["isLow",false],"resistor-tolerance-range":["minimumOhms",950],"ntc-beta-resistance":["resistanceOhms",10000],"ntc-beta-temperature":["temperatureCelsius",25],"rectangular-pulse-energy":["energyJoules",.48],"rectangular-pulse-i2t":["ampereSquaredSeconds",10],
  "active-demand-factor":["demandFactor", 0.6],
  "absolute-tolerance-band":["lower", 95],
@@ -73,7 +73,7 @@ test('unit conversions and independent inverse relationships retain real quantit
 test('physical undefined cases and invalid model IDs cannot yield plausible answers',()=>{
  for(const[id,patch]of [['three-phase-line-current',{powerFactor:0}],['three-phase-line-current',{powerFactor:1.1}],['transformer-secondary-current',{secondaryVoltage:0}],['transformer-secondary-turns',{primaryTurns:.5}],['motor-input-power',{efficiency:0}],['motor-output-power',{efficiency:1.1}],['electrical-power',{durationSeconds:0}],['battery-c-rate',{capacityAh:0}],['battery-charge-time',{currentAmps:0}],['fluid-velocity',{areaM2:0}],['reactive-power',{activePower:1001}]])assert.throws(()=>run(id,{...models[id].example,...patch}));
  for(const id of['__proto__','constructor','unknown'])assert.throws(()=>run(id,{}),/inverse-model/);
- assert.equal(new Set(Object.values(routes).flat()).size,62);assert.equal(Object.keys(models).length,63);
+ assert.equal(new Set(Object.values(routes).flat()).size,63);assert.equal(Object.keys(models).length,64);
 });
 
 test('new model names and translated quantities discover their existing workbench without duplicate cards',()=>{

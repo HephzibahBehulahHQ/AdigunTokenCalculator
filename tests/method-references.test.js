@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {createHash} from 'node:crypto';
 const read=async p=>JSON.parse(await readFile(new URL(p,import.meta.url)));const data=await read('../src/retained-reference-data.json'),manifest=await read('../docs/migrations/hallo/METHOD_REFERENCE_MANIFEST.json');
 test('94 source-only method notes retain exact formula and guidance without fake calculation links',()=>{
- assert.equal(manifest.records.length,94);assert.equal(manifest.callableEntriesIncluded,0);assert.equal(data.records.length,285);assert.equal(new Set(manifest.records.map(r=>r.sourceName)).size,94);
+ assert.equal(manifest.records.length,94);assert.equal(manifest.callableEntriesIncluded,0);assert.equal(data.records.length,286);assert.equal(new Set(manifest.records.map(r=>r.sourceName)).size,94);
  for(const row of manifest.records){const target=data.records.find(r=>r.id===row.targetRecord);assert.ok(target,row.sourceName);assert.ok(!target.tool&&!target.nativeToolId,'Reading is not executable');
   if(row.mergedIntoExistingReference){const note=target.retainedMethods.find(r=>r.title===row.sourceName);assert.equal(note.formula,row.formula);assert.equal(note.note,row.note)}else{assert.equal(target.formula,row.formula);assert.equal(target.summary,row.note);assert.equal(target.kind,'reference-only')}
  }
