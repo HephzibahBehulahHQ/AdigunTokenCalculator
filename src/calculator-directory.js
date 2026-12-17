@@ -1,3 +1,4 @@
+import{PENDING_ELECTRICAL_ALIASES}from'./pending-electrical-aliases.js';
 import{TEXT_UTILITIES}from'./text-utility-models.js';
 import {ELECTRICAL_INVERSE_ROUTES,ELECTRICAL_INVERSE_MODELS} from './electrical-inverse-models.js';
 const languages = ["en", "de", "yo", "pcm"];
@@ -29,7 +30,7 @@ export const directoryTracks = [
   track("electronics","Electronics & Automation|Elektronik & Automatisierung|Ẹ̀rọ iná àti ìṣàkóso aládàáṣe|Electronics & Automation","⚡",[
     group("circuits","Circuit analysis|Schaltungsanalyse|Ìtúpalẹ̀ àyíká iná|Circuit analysis","ohms-law-series parallel-resistor-load loaded-voltage-divider led-series-resistor rc-charge-time capacitor-stored-energy inductor-current-ramp lc-resonance"),
     group("electrical-power","Electrical power & energy|Elektrische Leistung & Energie|Agbára àti iná|Electrical power & energy","electrical-load dc-cable-voltage-drop transformer-turns ac-power-triangle pwm-resistive-power thermal-resistance-rise ev-charging-session"),
-    group("signals","Sensors & digital signals|Sensoren & digitale Signale|Sensọ àti àmì onínọ́mbà|Sensors & digital signals","current-loop-scaling digital-sampling-rate adc-code-step uart-frame-transmission encoder-machine-speed"),
+    group("signals","Sensors & digital signals|Sensoren & digitale Signale|Sensọ àti àmì onínọ́mbà|Sensors & digital signals","component-thermistor-beta current-loop-scaling digital-sampling-rate adc-code-step uart-frame-transmission encoder-machine-speed"),
     group("industrial","Motors & manufacturing|Motoren & Fertigung|Mọ́tò àti ìṣelọpọ|Motors & manufacturing","shaft-torque stepper-travel-resolution gearbox-output vfd-synchronous-speed synchronous-belt-ratio conveyor-throughput process-cycle-takt oee-machine-effectiveness"),
     group("fluid","Pumps, water & irrigation|Pumpen, Wasser & Bewässerung|Fifa omi àti ìbomi rin|Pumps, water & irrigation","pump-energy hydraulic-cylinder-force tank-fill-duration rainwater-harvest drip-irrigation plant-spacing hydraulics-reynolds hydraulics-darcy-head-loss hydraulics-static-pressure hydraulics-pipe-flow"),
     group("construction","Construction & materials|Bau & Material|Ìkọ́lé àti ohun èlò|Construction & materials","paint-coverage concrete-slab tile-order fence-posts ramp-geometry"),
@@ -87,7 +88,7 @@ const aliases = {
   "dc-cable-voltage-drop":"wire resistance cable length volts",
   "ac-power-triangle":"power factor kVA kvar RMS apparent reactive",
   "vfd-synchronous-speed":"induction motor VFD rpm pole slip",
-  "adc-code-step":"ADC quantization LSB analog digital",
+  "adc-code-step":"ADC quantization LSB analog digital ADC Voltage Logic Level Check",
   "oee-machine-effectiveness":"OEE TPM uptime availability performance quality",
   "process-cycle-takt":"lean manufacturing cycle time production cadence",
   "current-loop-scaling":"4-20mA 4 20 mA transmitter PLC analog input",
@@ -147,7 +148,7 @@ export function calculatorSearchIndex({key,title,description,alternates,fields})
   const place=directoryLocation(key);
   const titles=normalizeDirectorySearch([title,...alternates].join(" "));
   const inverseTerms=(Object.hasOwn(ELECTRICAL_INVERSE_ROUTES,key)?ELECTRICAL_INVERSE_ROUTES[key]:[]).flatMap(id=>[id,ELECTRICAL_INVERSE_MODELS[id].title,...ELECTRICAL_INVERSE_MODELS[id].fields.map(field=>field.label)]);
-  const keywords=normalizeDirectorySearch([key,aliases[key]||"",...fields,...inverseTerms,...(key==='text'?Object.values(TEXT_UTILITIES).flatMap(m=>[m.title,...m.fields.map(f=>f.label)]):key==='ai-model-error-change'?['Coefficient of Variation Weighted Average Population Standard Deviation gewichteter Mittelwert']:[])].join(" "));
+  const keywords=normalizeDirectorySearch([key,aliases[key]||"",PENDING_ELECTRICAL_ALIASES[key]||'',...fields,...inverseTerms,...(key==='text'?Object.values(TEXT_UTILITIES).flatMap(m=>[m.title,...m.fields.map(f=>f.label)]):key==='ai-model-error-change'?['Coefficient of Variation Weighted Average Population Standard Deviation gewichteter Mittelwert']:[])].join(" "));
   const details=normalizeDirectorySearch([description,place.track.label,place.group.label].join(" "));
   return {title:normalizeDirectorySearch(title),titles:titles.split(" "),keywords:keywords.split(" "),details:details.split(" ")};
 }
