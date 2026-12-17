@@ -1,0 +1,72 @@
+{
+  "source": "remaining-work/legacy-toolbox-backlog.csv",
+  "sourceNature": "Eight name-only source rows resolve to two output-format modes and five verified existing statistical contracts, with no new cards.",
+  "sourceRows": 8,
+  "newCards": 0,
+  "records": [
+    {
+      "sourceName": "Scientific Notation",
+      "nativeToolId": "units",
+      "notation": "scientific",
+      "sourceCategories": [
+        "Units & Engineering"
+      ],
+      "scope": "Display a finite converted scalar using 1\u201315 significant digits. Scientific notation uses a single leading digit and decimal exponent. This changes representation, not the underlying calculation or physical measurement accuracy."
+    },
+    {
+      "sourceName": "Engineering Notation",
+      "nativeToolId": "units",
+      "notation": "engineering",
+      "sourceCategories": [
+        "Units & Engineering",
+        "Units & Engineering"
+      ],
+      "scope": "Display a finite converted scalar using 1\u201315 significant digits. Engineering notation uses an exponent divisible by three, including rounding across exponent boundaries. This changes representation, not the underlying calculation or physical measurement accuracy."
+    },
+    {
+      "sourceName": "True Positive Rate",
+      "nativeToolId": "classification-metrics",
+      "metric": "recallPercent",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "scope": "Binary TPR = 100 TP/(TP+FN), displayed by the existing recall metric. Undefined when there are no actual positives; not a zero score or an ROC curve."
+    },
+    {
+      "sourceName": "Precision Recall",
+      "nativeToolId": "classification-metrics",
+      "metric": "precisionPercent,recallPercent",
+      "sourceCategories": [
+        "Cybersecurity"
+      ],
+      "scope": "Existing binary classification counts mode displays precision 100 TP/(TP+FP) and recall 100 TP/(TP+FN), with independent undefined-denominator states. Not a multiclass aggregate or PR curve."
+    },
+    {
+      "sourceName": "Specificity",
+      "nativeToolId": "classification-metrics",
+      "metric": "specificityPercent",
+      "sourceCategories": [
+        "Data & Analytics"
+      ],
+      "scope": "Binary specificity = 100 TN/(TN+FP), with an explicit undefined state when no actual negatives exist."
+    },
+    {
+      "sourceName": "Sensitivity",
+      "nativeToolId": "classification-metrics",
+      "metric": "recallPercent",
+      "sourceCategories": [
+        "Data & Analytics"
+      ],
+      "scope": "Binary sensitivity is the same recall/TPR quantity 100 TP/(TP+FN), not a new calculator or sensor-accuracy estimate."
+    },
+    {
+      "sourceName": "Pearson Correlation",
+      "nativeToolId": "ai-model-error-change",
+      "metric": "correlation",
+      "sourceCategories": [
+        "Data & Analytics"
+      ],
+      "scope": "Existing paired-data mode computes centered Pearson r from two actual numeric series. Constant columns produce an undefined correlation, not zero. Correlation does not establish causation or model calibration."
+    }
+  ]
+}
