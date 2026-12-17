@@ -155,7 +155,7 @@ async function verifyBrowser(expectedAssets){
   if(optionalAccounts||requiredAccounts)await page.getByRole("button",{name:/Account · Signed out/}).waitFor();
   if(requiredAccounts)await page.waitForFunction(()=>!document.querySelector("#main").inert);
   const keys=await page.locator(".tool-card").evaluateAll(nodes=>nodes.map(node=>node.dataset.toolKey));
-  assert.equal(keys.length,291);assert.equal(new Set(keys).size,keys.length);
+  assert.equal(keys.length,292);assert.equal(new Set(keys).size,keys.length);
   assert.equal(await page.locator(".category-chip").count(),6);
   const grouped=[];
   for(const {id,groups} of directoryTracks){
