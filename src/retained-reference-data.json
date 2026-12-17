@@ -234,7 +234,7 @@
         {
           "title": "Electrical power: choose the known quantities",
           "formula": "P = VI; I = P/V; V = P/I",
-          "note": "Open the calculator, choose DC circuit solver, then VI, VP or IP as the known pair. Passive steady-state DC magnitudes only; a required divisor must be positive."
+          "note": "Open the calculator, choose DC circuit solver, then VI, VP or IP as the known pair. Signed reference values preserve signed V, I and P; negative P means delivered power using the passive sign convention. A required known divisor must be nonzero."
         }
       ]
     },
@@ -3132,7 +3132,7 @@
         {
           "title": "Ohm relationships: choose the known quantities",
           "formula": "V = IR; I = V/R; R = V/I",
-          "note": "Open the calculator, choose DC circuit solver, then VI, VR or IR as the known pair. Valid zero results and undefined resistance states are explicit."
+          "note": "Open the calculator, choose DC circuit solver, then VI, VR or IR as the known pair. Choose Signed reference values for signed voltage/current/resistance algebra. Passive magnitudes remain the default. Zero results and open or undetermined resistance are explicit."
         }
       ]
     },
@@ -3157,7 +3157,7 @@
         {
           "title": "Wh and hours relationship",
           "formula": "E(Wh) = P(W)t(h); t(h) = E(Wh)/P(W)",
-          "note": "Open the calculator and select Duration from energy and constant power. Enter energy E in Wh and positive constant power P in W. Zero energy gives zero duration; not a battery or variable-load model."
+          "note": "Choose Net energy from power and seconds for forward work: convert source hours to seconds (1 h = 3600 s), and joules to Wh with E(Wh) = E(J)/3600. Choose Duration from net energy and constant power for Wh/W inputs and an answer in hours. Signed energy and power retain net delivery; their signs must give nonnegative time. Zero energy gives zero time for nonzero power."
         }
       ]
     },

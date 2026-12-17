@@ -2,7 +2,7 @@
   "source": "engineering/legacy-source/engineering-reference.js",
   "sourceCommit": "bfad3633b8f2ffcbe14935f3d0f03343a086e9bf",
   "sourceSha256": "5bc9f84c9b4b0e6a4dfa6be7fa20606b665eea4687cac9dbd985b746f84a19a4",
-  "status": "partial-receiver-definitions-and-nonnegative-branches; source-retained-for-signed-parity",
+  "status": "receiving-signed-contracts-implemented; donor-retained-until-production-acceptance",
   "newNativeCards": 0,
   "newReferenceGroups": 1,
   "receivingNativeCards": 292,
@@ -234,7 +234,8 @@
         "VR",
         "IR"
       ],
-      "scope": "Ideal steady-state passive DC magnitudes; zero results supported and undefined/open resistance explicit."
+      "scope": "Default passive DC magnitudes or explicit Signed reference values for VI/VR/IR. Signed V/I/R are retained algebraically; required divisors are nonzero. Open/undetermined resistance is explicit at zero current.",
+      "referenceControl": "dc-reference-mode=signed"
     },
     {
       "sourceId": "power",
@@ -244,20 +245,23 @@
         "VP",
         "IP"
       ],
-      "scope": "P in W,V in V,I in A; zero results supported with required positive divisors."
+      "scope": "Default passive magnitudes or explicit signed VI/VP/IP algebra. P<0 denotes delivery using the passive sign convention. Zero results are supported with nonzero known divisors.",
+      "referenceControl": "dc-reference-mode=signed"
     },
     {
       "sourceId": "energy",
       "nativeToolId": "fundamentals-energy-cost",
       "modelIds": [
         "electrical-work",
+        "electrical-power",
         "electrical-duration"
       ],
-      "scope": "Source Wh/W/hour contract normalized to native work/seconds or explicit Wh/W duration inverse. Constant power, nonnegative energy, positive divisor."
+      "scope": "Signed net energy/power with nonnegative time. Source hours/Wh normalize to native seconds/J/kWh for work; duration accepts source Wh/W directly. Compatible signs and nonzero divisors are enforced."
     }
   ],
-  "sourceRetirementReady": false,
-  "pendingSignedCases": [
+  "sourceRetirementReady": true,
+  "pendingSignedCases": [],
+  "verifiedSignedCases": [
     {
       "sourceId": "ohm",
       "input": {
@@ -266,6 +270,11 @@
       },
       "expected": {
         "R": 6
+      },
+      "receiver": {
+        "kind": "signed-dc",
+        "pair": "VI",
+        "referenceMode": "signed"
       }
     },
     {
@@ -276,6 +285,11 @@
       },
       "expected": {
         "V": -24
+      },
+      "receiver": {
+        "kind": "signed-dc",
+        "pair": "IR",
+        "referenceMode": "signed"
       }
     },
     {
@@ -286,6 +300,11 @@
       },
       "expected": {
         "I": -4
+      },
+      "receiver": {
+        "kind": "signed-dc",
+        "pair": "VR",
+        "referenceMode": "signed"
       }
     },
     {
@@ -296,6 +315,11 @@
       },
       "expected": {
         "P": -96
+      },
+      "receiver": {
+        "kind": "signed-dc",
+        "pair": "VI",
+        "referenceMode": "signed"
       }
     },
     {
@@ -306,6 +330,11 @@
       },
       "expected": {
         "I": -4
+      },
+      "receiver": {
+        "kind": "signed-dc",
+        "pair": "VP",
+        "referenceMode": "signed"
       }
     },
     {
@@ -316,6 +345,11 @@
       },
       "expected": {
         "V": -24
+      },
+      "receiver": {
+        "kind": "signed-dc",
+        "pair": "IP",
+        "referenceMode": "signed"
       }
     },
     {
@@ -326,6 +360,12 @@
       },
       "expected": {
         "E": -200
+      },
+      "receiver": {
+        "kind": "energy",
+        "model": "electrical-work",
+        "inputNormalization": "durationSeconds = 3600 × source t(h)",
+        "outputNormalization": "source E(Wh) = energyJoules / 3600"
       }
     },
     {
@@ -336,7 +376,21 @@
       },
       "expected": {
         "t": 2
+      },
+      "receiver": {
+        "kind": "energy",
+        "model": "electrical-duration",
+        "inputNormalization": "source E(Wh), P(W) unchanged",
+        "outputNormalization": "source t(h) = durationHours"
       }
     }
+  ],
+  "signedVerificationStage": "Local real model and four-language desktop/mobile browser checks passed; production acceptance remains required.",
+  "declaredDomain": [
+    "Finite signed known values with nonzero absolute magnitude 1e-12 to 1e12; exact zero supported where determined.",
+    "Signed DC is an explicit algebraic reference convention. R may be negative; no passive device validation is inferred.",
+    "The passive-magnitude convention remains the default. Signed R/P alone cannot determine voltage/current orientation.",
+    "Energy calculations use constant signed or supplied mean power over a nonnegative duration. Negative net transfer means delivery under the passive sign convention.",
+    "Negative time and incompatible energy/power signs are rejected. Zero-energy duration is zero for nonzero power; zero-power inverse duration is undetermined."
   ]
 }
