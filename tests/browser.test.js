@@ -40,7 +40,7 @@ test("browser directory, filters, deep links and calculator workflow", {skip:!br
     });
     await t.test("Landing language/theme persist and Studio search opens a real native tool",async()=>{
       await page.locator('#studio-commandbar a[href="#landing"]').click();await page.locator('#landing-title').waitFor();
-      await page.locator('#language').selectOption('de');assert.match(await page.locator('#landing-preview-title').innerText(),/Hydrostatischer/);
+      await page.locator('#language').selectOption('de');await page.locator('[data-cinema-action=explore]').click();assert.match(await page.locator('#landing-preview-title').innerText(),/Hydrostatischer/);await page.locator('#token-explore .cinema-close').click();
       const light=await page.locator('#calculator-landing').evaluate(n=>getComputedStyle(n).backgroundColor);
       await page.locator('#theme').click();const dark=await page.locator('#calculator-landing').evaluate(n=>getComputedStyle(n).backgroundColor);assert.notEqual(light,dark);
       await page.reload();assert.equal(await page.locator('#language').inputValue(),'de');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');

@@ -1,0 +1,29 @@
+{
+  "sourcePage": "https://www.pexels.com/video/close-up-of-hands-typing-on-rgb-keyboard-41386994/",
+  "sourceId": 41386994,
+  "creator": "SHOX ART",
+  "license": "Pexels License (not Creative Commons and not open-source)",
+  "licenseURL": "https://www.pexels.com/license/",
+  "checkedAt": "2026-12-18T01:26:41.796913+00:00",
+  "sourceDownload": "https://videos.pexels.com/video-files/41386994/17746080_1280_720_60fps.mp4",
+  "sourceSHA256": "4f5a0b7a808adeaed5a68abed1cb5d1be1b90ad7f1088cfcc77cce664ae03db7",
+  "sourceBytes": 8083348,
+  "adaptation": "First12seconds;full1280x720framing;silent30fpsMP4andWebM;original60fpssource, no interpolation/upscale. Metadata stripped from MP4.",
+  "qualityEvidence": "12seconds,360containerframes,288materiallydistinct frames by ffmpeg mpdecimate (~24/s).",
+  "purpose": "Real human typing as optional computing/text-work cinema. Not a recording of this calculator, AI inference/training or endorsement.",
+  "rightsSummary": "Official Pexels licence permits free use and modification, including website/app context. No implied endorsement, unaltered stock redistribution/sale or offensive depiction. Source audio removed; no musicrights claimed.",
+  "files": {
+    "typing-cinema.mp4": {
+      "sha256": "cfbea303820af6d2628eaa94ef001c5915c75efbee47c2308f0c2a013f897608",
+      "bytes": 1503899
+    },
+    "typing-cinema.webm": {
+      "sha256": "7f1d8b25054b9c8187b5682602a20f6d12400067862a6d61b5d1777a2a4ab68e",
+      "bytes": 559365
+    },
+    "typing-cinema.jpg": {
+      "sha256": "e75bc86b077a66f064289366068bd02a29686e6cd44f43adcd74726b12d7e65d",
+      "bytes": 44295
+    }
+  }
+}

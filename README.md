@@ -4,9 +4,12 @@
 
 Live application: https://adiguntokencalculator.hephzibahbehulah.com/
 
-A static, browser-side suite of 291 calculators across five searchable tracks, including token, engineering, hydraulic, everyday, health-estimate and developer tools. The interface is available in English, German, Yoruba and Nigerian Pidgin. The visual system uses the approved corporate logo, corporate colours and a system-font fallback pending official typography.
+A static, browser-side suite of 292 calculators across five searchable tracks, including token, engineering, hydraulic, everyday, health-estimate and developer tools. The interface is available in English, German, Yoruba and Nigerian Pidgin. The visual system uses the approved corporate logo, corporate colours and a system-font fallback pending official typography.
 
 Adigun BOT has two separate paths: local calculator commands use the actual tool forms and results in this browser; optional online chat answers product-use questions after explicit consent. Try `calculate 12 / 3`, `convert 25 C to F`, `count tokens hello world`, `open token` or `read this result`. Local calculator commands and their results are not uploaded to the online chat. See [privacy and data handling](PRIVACY.md) and [current validation status](docs/PROJECT_STATUS.md).
+
+
+The full-screen entrance keeps controls in compact icon docks. Open Explore for the real local pressure control, Films for both preserved native walkthroughs, or Customize to choose the real typing movie and three explicitly abstract original animations. Enter Studio to use the unchanged calculator directory. All scene assets and code live in this repository; corporate brand links are optional navigation.
 
 ## Tool catalogue
 

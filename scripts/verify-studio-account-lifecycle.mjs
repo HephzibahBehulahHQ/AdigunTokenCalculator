@@ -15,9 +15,9 @@ for(const engine of engines)for(const width of [320,1440]){
   await page.goto(fixture.url);const dialog=page.locator('dialog.product-account'),main=page.locator('#main');
   assert.equal(await dialog.isVisible(),false,'Landing stays free');
   assert.equal((await context.cookies()).some(c=>c.name.includes('trial')),false,'Landing must not consume trial');
-  await page.locator('#landing-depth').focus();await page.keyboard.press('End');assert.match(await page.locator('#landing-pressure').innerText(),/196,133/);
+  await page.locator('[data-cinema-action=explore]').click();await page.locator('#landing-depth').focus();await page.keyboard.press('End');assert.match(await page.locator('#landing-pressure').innerText(),/196,133/);
   await page.locator('#landing-film-open').click();assert.equal(await dialog.isVisible(),false,'Native film view stays free');assert.equal((await context.cookies()).some(c=>c.name.includes('trial')),false,'Native preview and films must not consume trial');await page.locator('#landing-film-back').click();
-  await page.locator('header .open-studio').click();await page.waitForFunction(()=>document.body.classList.contains('calculator-studio')&&!document.querySelector('#main').inert);
+  await page.locator('#token-explore .cinema-close').click();await page.locator('header .open-studio').click();await page.waitForFunction(()=>document.body.classList.contains('calculator-studio')&&!document.querySelector('#main').inert);
   await page.locator('#studio-commandbar a[href="#/"]').click();await page.locator('.tool-card[data-tool-key="math"]').click();
   await page.waitForFunction(()=>document.body.classList.contains('calculator-studio')&&document.querySelector('.corporate-footer>.token-bot')&&!document.querySelector('#main').inert&&document.querySelector('.product-trial-status')?.textContent.includes('Guest'));
   await page.locator('#panel input[name="a"]').fill('21');await page.locator('#panel input[name="b"]').fill('2');await page.locator('#panel select[name="op"]').selectOption('multiply');await page.locator('#panel button[type="submit"]').click();await page.locator('.result').waitFor();assert.match(await page.locator('.result').innerText(),/42/);

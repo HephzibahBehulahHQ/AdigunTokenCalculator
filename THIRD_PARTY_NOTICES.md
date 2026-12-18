@@ -433,3 +433,21 @@ Currency table attribution: European Central Bank (ECB), euro foreign exchange r
 ## UN population source attribution
 
 United Nations, Department of Economic and Social Affairs, Population Division (2024). *World Population Prospects 2024, Online Edition.* CC BY 3.0 IGO. Source: https://population.un.org/wpp/ . The app converts two World/Medium July totals from thousands to people and applies a linear estimate; it does not represent a live UN count. Exact source rows and checksums are recorded in docs/POPULATION_AUDIT.md.
+
+## Optional real typing cinema
+
+`public/media/typing-cinema.mp4`, `.webm`, and `.jpg` are adapted from
+**Close-Up of Hands Typing on RGB Keyboard**, Pexels video **41386994**,
+by **SHOX ART**: https://www.pexels.com/video/close-up-of-hands-typing-on-rgb-keyboard-41386994/ .
+
+The **Pexels License** (https://www.pexels.com/license/) permits free use and
+modification, including in websites and apps. It is not a Creative Commons or
+open-source licence. Do not imply endorsement or redistribute/sell this as an
+unaltered standalone stock product. Source audio is removed; no music licence is
+claimed. Exact source/download SHA256, selected 720p source, silent 12-second
+adaptations and each output hash are recorded in
+`public/media/typing-cinema-provenance.json`.
+
+The film depicts real typing. It does not show this calculator, AI inference,
+model training or an endorsed device. Original abstract token/formula/pressure
+animations are separately identified as decorative original product artwork.

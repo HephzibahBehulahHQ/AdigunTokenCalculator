@@ -287,11 +287,11 @@ test("production offline manifest covers the actual app, tokenizer worker, WASM,
   const manifest=JSON.parse(script.source.match(/\)\((\{.*\})\);\s*$/)[1]);
   const versioned=output.find(asset=>asset.fileName===offlineWorkerFilename(manifest.version));
   assert.ok(versioned,"Vite must emit the document version worker");assert.equal(versioned.source,script.source,"compatibility and versioned endpoints contain the same validated manifest");
-  assert.deepEqual(manifest.assets.map(asset=>asset.path).sort(),[...output.map(asset=>asset.fileName).filter(name=>!OWN_OFFLINE_WORKER_PATTERN.test(name)),".well-known/hb-product.json","media/token-count-72805f7887f3.mp4","media/token-count-0c13823c1b1d.jpg","media/token-count-e8e2c7de7cf8.en.vtt","media/token-count-a87f3f73a844.en.vtt","media/hydrostatic-pressure-50fa2825eaca.mp4","media/hydrostatic-pressure-f7ee062c6d12.jpg","media/hydrostatic-pressure-31acd9be5541.en.vtt"].sort());
+  assert.deepEqual(manifest.assets.map(asset=>asset.path).sort(),[...output.map(asset=>asset.fileName).filter(name=>!OWN_OFFLINE_WORKER_PATTERN.test(name)),".well-known/hb-product.json","media/token-count-72805f7887f3.mp4","media/token-count-0c13823c1b1d.jpg","media/token-count-e8e2c7de7cf8.en.vtt","media/token-count-a87f3f73a844.en.vtt","media/hydrostatic-pressure-50fa2825eaca.mp4","media/hydrostatic-pressure-f7ee062c6d12.jpg","media/hydrostatic-pressure-31acd9be5541.en.vtt","media/typing-cinema.mp4","media/typing-cinema.webm","media/typing-cinema.jpg","media/typing-cinema-provenance.json"].sort());
   for(const asset of manifest.assets){
     assert.equal(digest(readFileSync(path.join(buildDirectory,asset.path))),asset.sha256,asset.path+" hash must match the published bytes");
   }
-  for(const pattern of [/index\.html/,/tokenizer-worker.*\.js$/,/\.wasm$/,/cl100k/,/o200k/,/password-strength/,/\.jpg$/,/THIRD_PARTY_NOTICES\.txt/]){
+  for(const pattern of [/index\.html/,/tokenizer-worker.*\.js$/,/\.wasm$/,/cl100k/,/o200k/,/password-strength/,/\.jpg$/,/THIRD_PARTY_NOTICES\.txt/,/typing-cinema\.mp4$/,/typing-cinema\.webm$/,/typing-cinema-provenance\.json$/]){
     assert.ok(manifest.assets.some(asset=>pattern.test(asset.path)),"missing offline asset: "+pattern);
   }
 });
