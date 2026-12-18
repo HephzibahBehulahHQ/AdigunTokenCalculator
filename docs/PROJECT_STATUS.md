@@ -66,3 +66,5 @@ The Pages verifier was checking its bundle against a Cloudflare-served domain an
 - A broader local browser run exceeded existing120/180-second budgets under contention. An observed native-header SVG overflow was fixed and direct320px native geometry rechecked; no assertions or test budgets were removed or widened. Exact PR CI is the required complete gate before merge.
 - Owner-private interactive preview was deployed and checked remotely at1440/390/320: four locales, real pressure result, moving silent typing film and native token result. This static preview does not certify production accounts, offline readiness or pending13 acceptance gates.
 - No account/provider/domain configuration or paid service was changed. Actual production verification and exact merged/published source must be recorded after successful CI and the existing publisher.
+
+- Bounded dependency correction: Vite6.4.5 dev-server advisory GHSA-p4f5-76q4-ffq7 was present on baseline. Pin6.4.6 fixes that development-server issue; no production-RCE claim, audit-force, unrelated upgrade, auth or provider change. Exact audit/build/CI receipts follow the patched candidate.
