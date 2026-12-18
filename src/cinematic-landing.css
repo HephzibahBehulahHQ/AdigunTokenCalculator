@@ -19,3 +19,6 @@ html[data-theme=light] .token-cinema-ready:not(.calculator-studio) #calculator-l
 @media(max-height:500px){.token-cinema-controls{bottom:65px}.token-cinema-ready:not(.calculator-studio) .token-bot-launch{bottom:120px}.token-cinema-dialog{max-height:88dvh}.cinema-product{top:43%}}
 .token-cinema-ready:not(.calculator-studio) .token-bot{bottom:145px;right:16px}
 @media(max-height:500px){.token-cinema-ready:not(.calculator-studio) .token-bot{bottom:120px}}
+.token-cinema-ready:not(.calculator-studio) .token-bot-panel{height:min(520px,calc(100dvh - 250px));overflow:auto}
+@media(max-height:500px){.token-cinema-ready:not(.calculator-studio) .token-bot{bottom:65px}.token-cinema-ready:not(.calculator-studio) .token-bot-panel{height:calc(100dvh - 160px)}}
+.corporate-help-dialog .cinema-system-info .offline-status{display:block;color:#e3ddf8;background:#131d32;border-color:#a78bfa55}.corporate-help-dialog .cinema-system-info .notice{color:#e3ddf8}.corporate-help-dialog .cinema-system-info a{color:#b9dfff}

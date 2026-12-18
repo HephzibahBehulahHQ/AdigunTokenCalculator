@@ -95,6 +95,8 @@ async function verifyBrowser(expectedAssets){
   page.on("pageerror",error=>errors.push(error.message));
   page.on("console",message=>{if(message.type()==="error"&&/service.?worker|certificate|SSL/i.test(message.text()))offlineConsole.push(message.text());});
   const offlineReady=async()=>{
+    const landing=await page.locator('body').evaluate(node=>!node.classList.contains('calculator-studio'));
+    if(landing)await page.locator('[data-cinema-action=info]').click();
     try{await page.locator('.offline-status[data-offline-state="ready"]').waitFor({timeout:90_000});}
     catch(error){
       const state=await page.evaluate(async()=>{
@@ -102,7 +104,7 @@ async function verifyBrowser(expectedAssets){
         return {build:document.querySelector('meta[name="adigun-offline-build"]')?.content,state:document.querySelector('.offline-status')?.dataset.offlineState,notice:document.querySelector('.offline-status .notice')?.textContent,active:registration?.active?.state,waiting:registration?.waiting?.state,installing:registration?.installing?.state};
       });
       throw new Error("Native offline preparation did not reach ready: "+JSON.stringify({...state,consoleErrors:offlineConsole,assetNetwork:await offlineNetwork.snapshot(),assetFailures:failed.slice(-20)}),{cause:error});
-    }
+    }finally{if(landing)await page.locator('.corporate-help-dialog').getByRole('button',{name:'Close',exact:true}).click();}
   };
   context.on("request",request=>{
     const url=new URL(request.url());
