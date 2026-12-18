@@ -57,3 +57,12 @@ Earlier checkpoints are preserved in [PROJECT_HISTORY.md](archive/PROJECT_HISTOR
 ## Single production publisher
 
 The Pages verifier was checking its bundle against a Cloudflare-served domain and failed on a missing hashed JavaScript file. The proposed release change retires that conflicting Pages publisher and automatically triggers the existing Cloudflare publisher after successful main CI. Exact source, current-main, fork/event and successful-CI guards run before building and again before publication. Four focused guard regressions pass. Full CI, merge and live verification for this workflow increment remain pending. The existing lockfile maintenance job is intentionally skipped on main.
+
+## Clean cinematic landing candidate — 18 December 2026
+
+- Preserves the existing Calculator Studio, local engines, account/trial guards, optional BOT and both native films. The verified native directory contains292 tools; README's former291 count was corrected.
+- New full-screen real typing cinema is local Pexels-licensed720p footage, with three selectable original abstract animations and compact on-demand Explore/Films/Customize/info/search controls. Abstract scenes are not inference or physical simulation. Four-language native pressure and actual tokenizer workflows remain.
+- Core browser/account25 checks, focused4-viewport cinematic/native test and67 targeted model checks passed. The wider native/model selection passed739 checks with the pre-existing local-Supabase delivery check skipped because its service is unavailable; this is not account/OTP certification.
+- A broader local browser run exceeded existing120/180-second budgets under contention. An observed native-header SVG overflow was fixed and direct320px native geometry rechecked; no assertions or test budgets were removed or widened. Exact PR CI is the required complete gate before merge.
+- Owner-private interactive preview was deployed and checked remotely at1440/390/320: four locales, real pressure result, moving silent typing film and native token result. This static preview does not certify production accounts, offline readiness or pending13 acceptance gates.
+- No account/provider/domain configuration or paid service was changed. Actual production verification and exact merged/published source must be recorded after successful CI and the existing publisher.
