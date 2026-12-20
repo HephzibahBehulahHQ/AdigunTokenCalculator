@@ -3,6 +3,7 @@ import { test, mock } from "node:test";
 import worker from "../cloudflare/account.mjs";
 
 const origin = "https://preview.example.com";
+const userId="11111111-1111-4111-8111-111111111111";
 const email = "reader@example.com";
 const password = "A TokenCalculator-only password";
 const env = {
@@ -38,7 +39,9 @@ test("product registration and every sign-in require email OTP before releasing 
   let account;
   let sent = 0;
   const mocked = mock.method(globalThis, "fetch", async (url, init) => {
+    if(url.pathname==='/auth/v1/user')return Response.json({id:userId,email,email_confirmed_at:'2026-11-22',is_anonymous:false});
     const payload = JSON.parse(init.body);
+    if(url.pathname.endsWith('_has_verified_product_session')||url.pathname.endsWith('_revoke_own_product_session'))return Response.json(true);
     if (url.pathname === "/auth/v1/otp") {
       assert.equal(url.searchParams.get("redirect_to"), origin);
       assert.equal(payload.email, email);
@@ -52,7 +55,7 @@ test("product registration and every sign-in require email OTP before releasing 
       return Response.json({
         access_token: "auth-access",
         refresh_token: "auth-refresh",
-        user: { id: "test", email, email_confirmed_at: "2026-11-22" },
+        user: { id: userId, email, email_confirmed_at: "2026-11-22" },
       });
     }
     assert.equal(init.headers["Content-Profile"], "public");
@@ -116,7 +119,7 @@ test("product registration and every sign-in require email OTP before releasing 
     assert.match(signedIn.headers.get("Set-Cookie"), /Max-Age=0/);
     const signedLease = await signedIn.json();
     assert.ok(Number.isSafeInteger(signedLease.serverNow));
-    assert.deepEqual(signedLease, {step:"signed-in",remainingMs:28_800_000,serverNow:signedLease.serverNow,expiresAt:signedLease.serverNow+28_800_000});
+    assert.deepEqual(signedLease, {step:"signed-in",userId,privateSessionReady:true,privateStorageReady:false,remainingMs:28_800_000,serverNow:signedLease.serverNow,expiresAt:signedLease.serverNow+28_800_000});
     const sessionCookie = signedIn.headers.getSetCookie()[1].split(";")[0];
     assert.match(sessionCookie, /^__Host-adiguntokencalculator-session=/);
     assert.equal((await (await post({ step: "guest" }, sessionCookie)).json()).step, "signed-in");
