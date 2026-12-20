@@ -1,4 +1,9 @@
 import './studio-shell.css';
+import {hydrostaticPressure} from './hydraulics.js';
+import {hydraulicsExpansion} from './hydraulicsExpansion.js';
+import {mountCinematicLanding} from './cinematic-landing.js';
+export function mountStudioShell(){
+mountCinematicLanding();
 const landing=document.getElementById('calculator-landing'),bar=document.getElementById('studio-commandbar'),main=document.getElementById('main');
 let lastStudioRoute=location.hash&&!['#landing','#main'].includes(location.hash)?location.hash:'#studio';
 function route(){const studio=!!location.hash&&!['#landing','#main'].includes(location.hash);if(studio){for(const video of landing.querySelectorAll('video'))video.pause();lastStudioRoute=location.hash;}for(const link of document.querySelectorAll('.open-studio'))link.setAttribute('href',lastStudioRoute);document.body.classList.toggle('calculator-studio',studio);landing.hidden=studio;bar.hidden=!studio;main.hidden=!studio;document.querySelector('.open-studio').textContent=studio?'All tools →':'Open Studio →';}
@@ -17,8 +22,6 @@ function localizeFilms(locale){const copies={"en":{"heading":"From a question to
 for(const video of landing.querySelectorAll("video"))video.addEventListener("play",()=>{for(const other of landing.querySelectorAll("video"))if(other!==video)other.pause();});
 
 // Free landing calculation uses the native SI engine and approved tool labels.
-import {hydrostaticPressure} from './hydraulics.js';
-import {hydraulicsExpansion} from './hydraulicsExpansion.js';
 const nativePressure=hydraulicsExpansion['hydraulics-static-pressure'];
 const depth=document.getElementById('landing-depth');
 const landingViews={home:document.getElementById('landing-home'),film:landing.querySelector('.landing-films')};
@@ -45,4 +48,4 @@ addEventListener('hashchange',()=>{if(nativeSearchRequested)requestAnimationFram
 
 addEventListener('calculator-language',()=>{localize();updateLanding();});
 
-import "./cinematic-landing.js";
+}
