@@ -6,16 +6,16 @@ import worker from '../../cloudflare/account.mjs';
 import {fork} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 async function serve(buildDirectory){
- const realNow=Date.now,realFetch=globalThis.fetch;let offset=0;const accounts=new Map(),events=[];let holdNextSession=false,releaseHeld=null;
+ const realNow=Date.now,realFetch=globalThis.fetch;let offset=0;const accounts=new Map(),events=[],providerSessions=new Map();let providerCounter=0;let holdNextSession=false,releaseHeld=null;
  const bindings={SUPABASE_URL:'https://account-fixture.invalid',SUPABASE_PUBLISHABLE_KEY:'fixture-only',ACCOUNT_SECRET:'loopback-fixture-not-valid-in-production',ACCOUNT_RPC_PROOF:'fixture-proof',ACCOUNT_LIMITER:{limit:async()=>({success:true})}};
  Date.now=()=>realNow()+offset;
  globalThis.fetch=async(url,init)=>{
   const u=new URL(url);if(u.origin!==bindings.SUPABASE_URL)return realFetch(url,init);
-  const data=init.body?JSON.parse(init.body):{};events.push(u.pathname);if(u.pathname==='/auth/v1/user')return Response.json({id:'11111111-1111-4111-8111-111111111111',email:'fixture@example.test',email_confirmed_at:'2026-01-01',is_anonymous:false});if(u.pathname.endsWith('_has_verified_product_session')||u.pathname.endsWith('_revoke_own_product_session'))return Response.json(true);
+  const data=init.body?JSON.parse(init.body):{};events.push(u.pathname);const providerSession=providerSessions.get(init.headers?.Authorization?.replace('Bearer ',''));if(u.pathname==='/auth/v1/user')return providerSession&&!providerSession.revoked?Response.json(providerSession.user):Response.json({},{status:401});if(u.pathname.endsWith('_has_verified_product_session'))return Response.json(Boolean(providerSession&&!providerSession.revoked));if(u.pathname.endsWith('_revoke_own_product_session')){if(providerSession)providerSession.revoked=true;return Response.json(Boolean(providerSession));}
   if(u.pathname==='/auth/v1/otp')return Response.json({});
-  if(u.pathname==='/auth/v1/verify')return data.token==='123456'?Response.json({access_token:'fixture-verified-token',refresh_token:'fixture-refresh',user:{id:'11111111-1111-4111-8111-111111111111',email:data.email,email_confirmed_at:'2026-01-01'}}):Response.json({},{status:403});
+  if(u.pathname==='/auth/v1/verify'){if(data.token!=='123456')return Response.json({},{status:403});const user={id:data.email.startsWith('b@')?'22222222-2222-4222-8222-222222222222':'11111111-1111-4111-8111-111111111111',email:data.email,email_confirmed_at:'2026-01-01',is_anonymous:false},token='fixture-verified-token-'+(++providerCounter);providerSessions.set(token,{user,revoked:false});return Response.json({access_token:token,refresh_token:'fixture-refresh',user});}
   if(data.worker_proof!==bindings.ACCOUNT_RPC_PROOF)return Response.json(false,{status:403});
-  if(u.pathname.endsWith('_activate_product_account')){if(init.headers.Authorization!=='Bearer fixture-verified-token')return Response.json(false);accounts.set(data.email_address,data.password_proof);return Response.json(true);}
+  if(u.pathname.endsWith('_activate_product_account')){if(!init.headers.Authorization?.startsWith('Bearer fixture-verified-token-'))return Response.json(false);accounts.set(data.email_address,data.password_proof);return Response.json(true);}
   if(u.pathname.endsWith('_check_product_password')||u.pathname.endsWith('_verify_product_session'))return Response.json(accounts.get(data.email_address)===data.password_proof);
   return Response.json(false,{status:404});
  };

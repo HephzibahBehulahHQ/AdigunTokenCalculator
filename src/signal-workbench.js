@@ -20,8 +20,8 @@ export function mountSignalWorkbench(panel,{language,form,inputs}){
   const label=make('label',t[index]),input=make('input');input.type='number';input.name='signal-'+key;input.step='any';input.min=String(limits[key][0]);input.max=String(limits[key][1]);input.value=String(value);input.required=true;label.append(input);(index>7?settings:controls).append(label);fields[key]=input;
  }
  const cursorLabel=make('label',t[11]),cursor=make('input');cursor.type='range';cursor.min='0';cursor.max='1000';cursor.value='250';cursor.name='signalCursor';const cursorValue=make('output');cursorValue.setAttribute('aria-live','polite');cursorLabel.append(cursor,cursorValue);root.insertBefore(cursorLabel,readouts);
- let trace=null,disposed=false,raf=0,mode=false,lastWidth=0;
- function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(paint)}
+ let trace=null,disposed=false,suspended=false,raf=0,mode=false,lastWidth=0;
+ function schedule(){if(disposed||suspended)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(paint)}
  function current(){const p={waveform:wave.value};for(const key of Object.keys(limits)){const el=fields[key];if(!el.checkValidity()||el.value==='')throw Error('signal');p[key]=Number(el.value)}return signalParameters(p)}
  function sourceSync(){for(const [key,name]of [['frequency','waveFrequency'],['sampleRate','waveSampleRate']]){if(inputs[name].value!=='')fields[key].value=inputs[name].value;else inputs[name].value=fields[key].value;}}
  function activate(show){mode=show;root.hidden=!show;form.hidden=show;form.classList.toggle('signal-calculator-hidden',show);calculator.setAttribute('aria-pressed',String(!show));workbench.setAttribute('aria-pressed',String(show));const result=panel.querySelector('.result');if(result){result.hidden=show;result.classList.toggle('signal-calculator-hidden',show);}if(show){sourceSync();schedule()}}
@@ -31,7 +31,7 @@ export function mountSignalWorkbench(panel,{language,form,inputs}){
  const bounds=()=>{const width=Math.max(250,Math.min(1000,Math.floor(frame.clientWidth))),height=innerWidth<600?180:220;return {width,height,left:48,right:width-12,top:15,bottom:height-28}};
  const fmt=(n,d=3)=>formatNumber(n,language,d,true);
  function cursorPaint(){if(!trace)return;const b=bounds(),time=Number(cursor.value)/1000*trace.seconds,x=b.left+(b.right-b.left)*time/trace.seconds;svg.querySelector('[data-cursor]')?.remove();svg.append(svgNode('line',{x1:x,x2:x,y1:b.top,y2:b.bottom,stroke:'#e0aa29','stroke-width':1,'data-cursor':''}));cursorValue.textContent=' '+fmt(time*1000)+' ms · '+fmt(signalAt(trace.parameters,time))+' V';}
- function paint(){if(disposed||!mode||frame.clientWidth===0)return;svg.replaceChildren();readouts.replaceChildren();trace=null;delete root.dataset.rms;delete root.dataset.samples;delete root.dataset.stride;csv.disabled=image.disabled=true;
+ function paint(){if(disposed||suspended||!mode||frame.clientWidth===0)return;svg.replaceChildren();readouts.replaceChildren();trace=null;delete root.dataset.rms;delete root.dataset.samples;delete root.dataset.stride;csv.disabled=image.disabled=true;
   try{trace=signalTrace(current())}catch(e){status.textContent=e.message==='resolution'?t[21]:t[20];return}
   const b=bounds();lastWidth=frame.clientWidth;svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);svg.setAttribute('height',b.height);svg.append(svgNode('title',{},t[24]));const dark=document.documentElement.dataset.theme==='dark',ink=dark?'#e7edf7':'#24354c',grid=dark?'#344459':'#cbd5e1',line=dark?'#c6a9ff':'#6740a2';svg.append(svgNode('rect',{x:0,y:0,width:b.width,height:b.height,fill:dark?'#101b2c':'#f8fafc'}));
   const y=value=>b.top+(trace.parameters.verticalRange-value)/(2*trace.parameters.verticalRange)*(b.bottom-b.top),x=time=>b.left+time/trace.seconds*(b.right-b.left);
@@ -44,5 +44,5 @@ export function mountSignalWorkbench(panel,{language,form,inputs}){
  cursor.oninput=cursorPaint;let dragging=false;const point=e=>{if(!trace)return;const b=bounds(),rect=svg.getBoundingClientRect(),at=(e.clientX-rect.left)/rect.width*b.width;cursor.value=String(Math.round(Math.max(0,Math.min(1,(at-b.left)/(b.right-b.left)))*1000));cursorPaint()};svg.onpointerdown=e=>{if(e.button!==0)return;dragging=true;svg.setPointerCapture(e.pointerId);point(e)};svg.onpointermove=e=>{if(dragging)point(e)};svg.onpointerup=svg.onpointercancel=()=>{dragging=false};
  csv.onclick=()=>{if(trace)download('hb-signal-displayed-samples.csv',signalCSV(trace),'text/csv')};image.onclick=()=>{if(trace)download('hb-signal-model.svg',new XMLSerializer().serializeToString(svg),'image/svg+xml')};
  const resize=new ResizeObserver(()=>{if(mode&&frame.clientWidth!==lastWidth)schedule()});resize.observe(frame);const theme=new MutationObserver(schedule);theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- return ()=>{disposed=true;cancelAnimationFrame(raf);resize.disconnect();theme.disconnect()};
+ const dispose=()=>{disposed=true;cancelAnimationFrame(raf);resize.disconnect();theme.disconnect()};dispose.pause=()=>{suspended=true;dragging=false;cancelAnimationFrame(raf);resize.disconnect();theme.disconnect()};dispose.resume=()=>{if(disposed)return;suspended=false;resize.observe(frame);theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});schedule()};return dispose;
 }

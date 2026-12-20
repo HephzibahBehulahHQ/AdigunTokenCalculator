@@ -20,6 +20,7 @@ export function mountProductBot({runLocal}={}) {
   placeLauncher();
 
   const launcher=root.querySelector(".token-bot-launch"),panel=root.querySelector(".token-bot-panel"),select=root.querySelector("[data-language]"),log=root.querySelector(".token-bot-log"),input=root.querySelector("textarea"),form=root.querySelector("form"),consent=root.querySelector("[data-consent]"),sendButton=root.querySelector("[data-send]");
+  let turn=0;window.addEventListener('hb-workspace-suspend',()=>{turn++;busy=false;sendButton.disabled=false;});
   let language=document.querySelector("#language")?.value||"en",messages=[],busy=false;
   const copy=()=>COPY[language]||COPY.en;
   function updateCopy(){const words=copy();launcher.textContent=words.title;launcher.setAttribute("aria-label",panel.hidden?words.open:words.close);launcher.title=panel.hidden?words.open:words.close;root.querySelector("[data-title]").textContent=words.title;root.querySelector("[data-intro]").textContent=words.intro;root.querySelector("[data-privacy]").textContent=words.privacy;root.querySelector("[data-consent-copy]").textContent=words.consent;root.querySelector("[data-language-label]").textContent=words.language;root.querySelector("[data-input-label]").textContent=words.message;root.querySelector("[data-send]").textContent=words.send;root.querySelector("[data-clear]").textContent=words.clear;input.placeholder=words.placeholder;select.value=language;}
@@ -34,13 +35,13 @@ export function mountProductBot({runLocal}={}) {
   updateCopy();
 
   async function send(){
-    const text=input.value.trim();if(!text||busy)return;
-    if(runLocal){busy=true;sendButton.disabled=true;try{const receipt=await runLocal(text);if(receipt){bubble("user",text);bubble("assistant",receipt.answer);input.value="";return;}}finally{busy=false;sendButton.disabled=false;}}
+    const text=input.value.trim();if(!text||busy||root.inert)return;const requestTurn=turn;
+    if(runLocal){busy=true;sendButton.disabled=true;try{const receipt=await runLocal(text);if(requestTurn!==turn)return;if(receipt){bubble("user",text);bubble("assistant",receipt.answer);input.value="";return;}}finally{busy=false;sendButton.disabled=false;}}
     if(!consent.checked){bubble("assistant",copy().unavailable);return;}
     busy=true;input.value="";messages.push({role:"user",content:text});bubble("user",text);const answer=bubble("assistant",copy().thinking);sendButton.disabled=true;
-    try{const response=await fetch("/api/bot",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:messages.slice(-8),language})});if(!response.ok)throw new Error("unavailable");const payload=await response.json();if(typeof payload.answer!=="string"||!payload.answer.trim())throw new Error("empty-response");answer.textContent=payload.answer;messages.push({role:"assistant",content:payload.answer});messages=messages.slice(-8);}
-    catch{answer.textContent=copy().error;messages.pop();}
-    finally{busy=false;sendButton.disabled=false;input.focus();}
+    try{const response=await fetch("/api/bot",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:messages.slice(-8),language})});if(!response.ok)throw new Error("unavailable");const payload=await response.json();if(requestTurn!==turn)return;if(typeof payload.answer!=="string"||!payload.answer.trim())throw new Error("empty-response");answer.textContent=payload.answer;messages.push({role:"assistant",content:payload.answer});messages=messages.slice(-8);}
+    catch{if(requestTurn===turn){answer.textContent=copy().error;messages.pop();}}
+    finally{if(requestTurn===turn){busy=false;sendButton.disabled=false;input.focus();}}
   }
   sendButton.addEventListener("click",send);
   input.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key==="Enter"){event.preventDefault();send();}});

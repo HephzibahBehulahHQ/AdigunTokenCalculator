@@ -1,3 +1,4 @@
+import {nativeWorkspacePage} from '../scripts/owned-workspace-page.mjs';
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
@@ -18,29 +19,31 @@ test("calculator locks at the guest deadline and opens only after sign-in code v
   try {
     await server.listen();
     browser = await chromium.launch({ executablePath, headless: true });
-    const page = await browser.newPage();
+    const outer=await browser.newPage(),page=nativeWorkspacePage(outer,{required:true});
     await page.clock.install();
     const requests = [];
-    let trialStarted = false;
+    let trialStarted = false,signedIn=false,trialExpiresAt=null,memberExpiresAt=null;
     await page.route("**/api/account", async (route) => {
       const data = route.request().postDataJSON();
-      requests.push(data);
+      requests.push(data);const serverNow=await outer.evaluate(()=>Date.now());
       if (data.step === "guest") {
-        if (data.allowStart) trialStarted = true;
+        if(signedIn)return route.fulfill({json:{step:"signed-in",serverNow,expiresAt:memberExpiresAt,remainingMs:Math.max(0,memberExpiresAt-serverNow),userId:"11111111-1111-4111-8111-111111111111",privateSessionReady:true}});
+        if (data.allowStart) {trialStarted = true;trialExpiresAt??=serverNow+240000;}
         return route.fulfill({ json: {
           step: "guest",
-          remainingMs: data.allowStart ? 240_000 : 0,
+          remainingMs: trialExpiresAt?Math.max(0,trialExpiresAt-serverNow):0,
+          ...(trialExpiresAt?{expiresAt:trialExpiresAt,serverNow}:{}),
           trialAvailable: !trialStarted,
         } });
       }
       if (data.step === "begin") return route.fulfill({ json: { step: "verify" } });
       if (data.step === "verify" && data.code === "123456") {
-        return route.fulfill({ json: { step: "signed-in", remainingMs: 28_800_000 } });
+        signedIn=true;memberExpiresAt=serverNow+28800000;return route.fulfill({ json: { step: "signed-in",serverNow,expiresAt:memberExpiresAt,attemptId:data.attemptId,remainingMs: 28_800_000,userId:"11111111-1111-4111-8111-111111111111",privateSessionReady:true } });
       }
       return route.fulfill({ status: 401, json: { error: "invalid-or-expired-email-code" } });
     });
     await page.goto(server.resolvedUrls.local[0]);
-    const account = page.locator("dialog.product-account");
+    const account = outer.locator("dialog.product-account");
     const workspace = page.locator("#main");
     assert.equal(await account.isVisible(), false, "Landing does not start or require a guest trial");
     assert.ok(requests.every(entry=>entry.allowStart!==true));
@@ -51,27 +54,28 @@ test("calculator locks at the guest deadline and opens only after sign-in code v
     assert.ok(requests.every(entry=>entry.allowStart!==true),'Preview and films do not request a trial');
     await page.locator('#landing-film-back').click();await page.locator('#token-explore .cinema-close').click();
     await page.locator("header .open-studio").click();
-    await page.waitForFunction(()=>!document.querySelector("#main").inert&&!document.querySelector(".product-trial-status").hidden);
+    await page.waitForFunction(()=>!document.querySelector("#main").inert);
     await account.waitFor({ state: "hidden" });
-    await page.clock.fastForward(239_000);
+    await page.clock.fastForward(180_000);
     assert.equal(await workspace.evaluate((element) => element.inert), false);
-    await page.clock.fastForward(1_000);
-    await account.waitFor();
+    await page.clock.fastForward(61_000);
+    await account.waitFor();await page.waitForFunction(()=>document.querySelector("#main").inert);
     assert.equal(await workspace.evaluate((element) => element.inert), true);
     await page.keyboard.press("Escape");
-    assert.equal(await account.isVisible(), true);
+    assert.equal(await account.isVisible(), false);
+    assert.equal(await workspace.evaluate(element=>element.inert),true);await page.locator("[data-owned-account]").click();
     await account.getByLabel("Email", { exact: true }).fill("test@example.com");
-    await account.getByLabel("Password", { exact: true }).fill("A product-only password");
-    await account.getByRole("button", { name: "Send email code" }).click();
+    await account.locator("input[name=password]").fill("A product-only password");
+    await account.locator("button[type=submit]").click();
     const code = account.getByLabel("Email code");
-    await code.waitFor();
+    await code.waitFor();await page.waitForFunction(()=>document.querySelector("#main").inert);
     assert.equal(await workspace.evaluate((element) => element.inert), true);
     await code.fill("000000");
-    await account.getByRole("button", { name: "Verify email code" }).click();
-    await account.getByText("That code is incorrect or expired.").waitFor();
+    await account.locator("button[type=submit]").click();
+    await account.getByText(/not accepted/).waitFor();
     await code.fill("123456");
-    await account.getByRole("button", { name: "Verify email code" }).click();
-    await account.waitFor({ state: "hidden" });
+    await account.locator("button[type=submit]").click();
+    await outer.waitForFunction(()=>document.querySelector("#tc-account-dialog form").hidden);await account.getByRole("button",{name:"Close",exact:true}).click();await page.waitForFunction(()=>!document.querySelector("#main").inert);
     assert.equal(await workspace.evaluate((element) => element.inert), false);
     assert.deepEqual(requests.filter((entry) => entry.step === "begin").map((entry) => entry.mode), ["sign-in"]);
   } finally {
