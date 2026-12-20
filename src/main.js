@@ -1,3 +1,4 @@
+import {isOwnedWorkspace,mountOwnedWorkspaceControls} from './account-workspace-bridge.js';
 import{formatUnitValue}from'./number-notation.js';
 import{appendClassificationMatrix}from'./classification-matrix.js';
 import{mountTextUtilities}from'./text-utility-ui.js';
@@ -44,7 +45,7 @@ import {calculatorTask} from "./calculator-copilot.js";
 import { mountCompanyFooter } from "./company-footer.js";
 
 const accountMode = import.meta.env.VITE_PRODUCT_ACCOUNTS;
-if (accountMode === "true" || accountMode === "optional") {
+if (!isOwnedWorkspace() && (accountMode === "true" || accountMode === "optional")) {
   mountProductAccount({ requireAccess: accountMode === "true" });
 }
 
@@ -387,3 +388,7 @@ let initialLanguage="en";try{const saved=localStorage.getItem("hb-calculator-lan
 active=routeIndex();setLang(initialLanguage);mountCompanyFooter();mountProductBot({runLocal:runCalculatorTask});
 
 import "./studio-shell.js";
+
+mountOwnedWorkspaceControls();
+window.addEventListener('hb-workspace-suspend',()=>{calculationRequest++;cancelTokenization();cancelJsonWork();disposeSignal.pause?.();for(const form of document.querySelectorAll('form[aria-busy=true]')){form.setAttribute('aria-busy','false');const status=form.querySelector('.processing-status');if(status){status.hidden=true;status.textContent='';}}});
+window.addEventListener('hb-workspace-resume',()=>disposeSignal.resume?.());
