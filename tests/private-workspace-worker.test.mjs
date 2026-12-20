@@ -47,3 +47,49 @@ test('conflicts, bad result IDs, rate limits and outages are distinct',async t=>
   for(const error of ['conflict','invalid-stored-document','wait-and-retry','unavailable'])
     assert.equal((await privateWorkspace(env,ticket,save)).error,error);
 });
+
+test('Worker binds the account cookie to one provider session and one client login',async t=>{
+  const {default:worker}=await import('../cloudflare/account.mjs');
+  const config={...env,ACCOUNT_LIMITER:{limit:async()=>({success:true})},
+    ACCOUNT_SECRET:crypto.randomUUID(),ACCOUNT_RPC_PROOF:crypto.randomUUID(),
+    PRODUCT_ACCOUNT_PREFIX:'adiguntokencalculator',PRIVATE_LOAD_STORAGE:'enabled'};
+  const origin='https://fixture.invalid';
+  const email='reader@example.test';
+  const user={id:userId,email,email_confirmed_at:'confirmed'};
+  let reads=0;
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    if(url.pathname==='/auth/v1/user')return Response.json(user);
+    if(url.pathname==='/auth/v1/otp')return Response.json({});
+    if(url.pathname==='/auth/v1/verify')return Response.json({user,expires_in:90,access_token:ticket.providerToken,refresh_token:'fixture'});
+    if(url.pathname.endsWith('_workspace')){
+      reads++;
+      const body=JSON.parse(init.body);
+      assert.equal(body.expected_owner,userId);
+      assert.equal(body.expected_session,session_id);
+      return Response.json({ok:true,projects:[]});
+    }
+    assert.match(url.pathname,/_(check_product_password|verify_product_session|has_verified_product_session)$/);
+    return Response.json(true);
+  });
+  const post=(body,cookie='')=>worker.fetch(new Request(origin+'/api/account',{
+    method:'POST',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify(body)
+  }),config);
+  const challenge=await post({step:'begin',mode:'sign-in',email,password:'fixture-only-12345'});
+  const verified=await post({step:'verify',code:'123456'},challenge.headers.getSetCookie()[0].split(';')[0]);
+  const cookie=verified.headers.getSetCookie()[1].split(';')[0];
+  const lease=await verified.json();
+  assert.equal(lease.remainingMs,90000);
+  assert.equal(lease.privateStorageReady,true);
+  assert.equal(JSON.stringify(lease).includes(ticket.providerToken),false);
+  assert.equal((await (await post({step:'guest'},cookie)).json()).loginNonce,lease.loginNonce);
+  const list={step:'workspace',operation:'project-list',userId,loginNonce:lease.loginNonce};
+  assert.equal((await post(list)).status,403);
+  assert.equal((await post({...list,loginNonce:crypto.randomUUID()},cookie)).status,401);
+  assert.equal((await post({...list,userId:crypto.randomUUID()},cookie)).status,401);
+  assert.equal(reads,0);
+  assert.deepEqual(await (await post(list,cookie)).json(),{ok:true,projects:[]});
+  assert.equal(reads,1);
+  delete config.PRIVATE_LOAD_STORAGE;
+  assert.equal((await post(list,cookie)).status,403);
+  assert.equal(reads,1);
+});

@@ -1,3 +1,4 @@
+import {nativeWorkspacePage} from './owned-workspace-page.mjs';
 import {offlineNetworkDiagnostics} from './offline-network-diagnostics.mjs';
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -90,7 +91,7 @@ async function verifyBrowser(expectedAssets){
   const offlineNetwork=offlineNetworkDiagnostics(site.origin,expectedAssets);
   context.on("response",response=>offlineNetwork.response(response));
   context.on("requestfailed",request=>offlineNetwork.requestFailed(request));
-  const page=await context.newPage(),errors=[],external=[],failed=[],completed=[],offlineConsole=[];
+  const outerPage=await context.newPage(),page=nativeWorkspacePage(outerPage,{required:requiredAccounts}),errors=[],external=[],failed=[],completed=[],offlineConsole=[];
   page.setDefaultTimeout(8_000);page.setDefaultNavigationTimeout(20_000);
   page.on("pageerror",error=>errors.push(error.message));
   page.on("console",message=>{if(message.type()==="error"&&/service.?worker|certificate|SSL/i.test(message.text()))offlineConsole.push(message.text());});
@@ -316,7 +317,7 @@ async function verifyBrowser(expectedAssets){
   await page.locator('.offline-status[data-offline-state="ready"]').waitFor({timeout:30_000});
   if(requiredAccounts){
     const gate=page.locator('dialog.product-account');await gate.waitFor();
-    await gate.getByText('Reconnect to verify access.',{exact:false}).waitFor();
+    await gate.getByText(/connection|Reconnect/i).waitFor();
     assert.equal(await page.locator('#main').evaluate(e=>e.inert),true,'Offline reload cannot invent an authoritative server lease');
     await context.setOffline(false);await page.reload();
     await page.waitForFunction(()=>!document.querySelector('#main').inert);

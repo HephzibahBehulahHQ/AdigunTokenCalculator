@@ -5,8 +5,10 @@ import {spawn} from "node:child_process";
 import {setTimeout as delay} from "node:timers/promises";
 import {chromium} from "playwright-core";
 
+const executablePath=process.env.PRODUCT_TEST_CHROMIUM||chromium.executablePath();
+
 test("JSON worker keeps the browser responsive and discards cancelled/queued work",{
-  skip:!existsSync(chromium.executablePath()),timeout:60000
+  skip:!existsSync(executablePath),timeout:60000
 },async()=>{
   const origin="http://127.0.0.1:4197";
   const appUrl=new URL("/",origin).href;
@@ -19,7 +21,7 @@ test("JSON worker keeps the browser responsive and discards cancelled/queued wor
       await delay(200);
     }
     assert.ok(ready,"Vite server must become available");
-    browser=await chromium.launch({headless:true});
+    browser=await chromium.launch({executablePath,headless:true});
     const page=await browser.newPage();
     await page.goto(appUrl);
     const result=await page.evaluate(async moduleUrl=>{

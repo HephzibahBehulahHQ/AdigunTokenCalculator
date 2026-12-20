@@ -1,3 +1,25 @@
+import {privateWorkspace} from './private-workspace.mjs';
+function storageCapability(env,ticket){
+  if(env.PRIVATE_LOAD_STORAGE!=='enabled'||env.PRODUCT_ACCOUNT_PREFIX!=='adiguntokencalculator'||
+    !validIdentity(ticket?.loginNonce)) return {privateStorageReady:false};
+  return {privateStorageReady:true,loginNonce:ticket.loginNonce};
+}
+async function boundedJSON(request){
+  const reader=request.body?.getReader();
+  if(!reader)return null;
+  let length=0,raw='';
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  try {
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      length+=value.byteLength;
+      if(length>5242880){await reader.cancel();return null;}
+      raw+=decoder.decode(value,{stream:true});
+    }
+    return JSON.parse(raw+decoder.decode());
+  }catch{return null;}
+}
 import {confirmedIdentity,revokeOwnProductSession,validIdentity} from './account-identity.mjs';
 const cookieName = "__Host-adiguntokencalculator-account";
 const guestCookieName = "__Host-adiguntokencalculator-trial";
@@ -22,6 +44,9 @@ export default {
 };
 
 async function handleRequest(request, env, origin) {
+  if (!request.headers.get("Content-Type")?.startsWith("application/json"))return reply(415,{error:"json-required"});
+  const body=await boundedJSON(request);
+  const signedOut=revoked=>reply(200,{step:"signed-out",serverSessionRevoked:revoked},[cookie("",0,sessionCookieName),cookie("",0)]);
   if (
     !env.SUPABASE_URL ||
     !env.SUPABASE_PUBLISHABLE_KEY ||
@@ -29,21 +54,33 @@ async function handleRequest(request, env, origin) {
     !env.ACCOUNT_RPC_PROOF ||
     !env.ACCOUNT_LIMITER
   ) {
+    if(body?.step==='sign-out')return signedOut(false);
     return reply(503, { error: "account-unavailable" });
   }
   try {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    if (!request.headers.get("Content-Type")?.startsWith("application/json"))
-      return reply(415, { error: "json-required" });
-    const body = await request.json().catch(() => null);
+    if(body?.step==='sign-out'){
+      let allowed;try{allowed=await env.ACCOUNT_LIMITER.limit({key:'sign-out:'+ip});}catch{return signedOut(false);}if(!allowed.success)return signedOut(false);
+      const ticket=await open(env,readCookie(request,sessionCookieName));let revoked=false,retryAfter;
+      try{revoked=await revokeOwnProductSession(env,ticket);}catch(error){retryAfter=error?.retryAfter;}
+      return reply(200,{step:'signed-out',serverSessionRevoked:revoked},[cookie('',0,sessionCookieName),cookie('',0)],retryAfter);
+    }
     const bucket = body?.step === "guest" ? "guest:" : "ip:";
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
-    if (body?.step === "guest") return await guestTrial(body, request, env);
-    if (body?.step === "sign-out") {
-      const ticket=await open(env,readCookie(request,sessionCookieName));let revoked=false;
-      try{revoked=await revokeOwnProductSession(env,ticket);}catch{}
-      return reply(200,{step:"signed-out",serverSessionRevoked:revoked},[cookie("",0,sessionCookieName),cookie("",0)]);
+    if(body?.step==='workspace'){
+      const ticket=await open(env,readCookie(request,sessionCookieName));
+      if(!storageCapability(env,ticket).privateStorageReady)return reply(403,{error:'storage-unavailable'});
+      const result=await privateWorkspace(env,ticket,body);
+      const status={unauthorized:401,invalid:400,'not-found':404,conflict:409,limit:409,'wait-and-retry':429};
+      return reply(result.ok?200:(status[result.error]??503),result);
+    }
+    if (body?.step === "cancel") {const challenge=await open(env,readCookie(request,cookieName));if(challenge?.attemptId!==body.attemptId)return reply(409,{error:'account-challenge-changed'});return reply(200,{step:'challenge-cleared'},cookie('',0));}
+    if (body?.step === "guest") {
+      const response=await guestTrial(body,request,env);if(!response.ok)return response;
+      const challenge=await open(env,readCookie(request,cookieName));
+      const pending=Boolean(challenge?.origin===origin&&challenge.expiresAt>Date.now());
+      return reply(response.status,{...await response.json(),...(pending?{clientChallengePending:true,...(challenge.attemptId?{attemptId:challenge.attemptId}:{})}:{})},response.headers.get("Set-Cookie"));
     }
     if (body?.step === "begin") {
       return await begin(body, env, origin);
@@ -51,8 +88,8 @@ async function handleRequest(request, env, origin) {
     if (body?.step === "verify")
       return await verify(body, request, env, origin);
     return reply(400, { error: "invalid-request" });
-  } catch {
-    return reply(503, { error: "account-unavailable" });
+  } catch(error) {
+    return reply(error?.status===429?429:503, { error:error?.status===429?"wait-and-retry":"account-unavailable" },undefined,error?.retryAfter);
   }
 }
 
@@ -71,7 +108,7 @@ async function guestTrial(body, request, env) {
     if(!session.userId)return reply(200,{step:"signed-in",remainingMs:session.expiresAt-Date.now(),expiresAt:session.expiresAt,serverNow:Date.now(),privateSessionReady:false});
     const userId=await confirmedIdentity(env,session);
     if(!userId)return reply(401,{error:"session-expired"},cookie("",0,sessionCookieName));
-    return reply(200,{step:"signed-in",userId,privateSessionReady:true,privateStorageReady:false,remainingMs:session.expiresAt-Date.now(),expiresAt:session.expiresAt,serverNow:Date.now()});
+    return reply(200,{step:"signed-in",userId,privateSessionReady:true,...storageCapability(env,session),remainingMs:session.expiresAt-Date.now(),expiresAt:session.expiresAt,serverNow:Date.now()});
   }
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
@@ -101,6 +138,7 @@ async function begin(body, env, origin) {
   const email =
     typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const { mode, password } = body;
+  if(body.attemptId!==undefined&&!validIdentity(body.attemptId))return reply(400,{error:'invalid-account-attempt'});
   if (
     !["register", "sign-in", "reset-password"].includes(mode) ||
     email.length > 254 ||
@@ -140,7 +178,7 @@ async function begin(body, env, origin) {
     email,
     create_user: mode === "register",
   });
-  if (sent.status === 429) return reply(429, { error: "wait-and-retry" });
+  if (sent.status === 429) return reply(429, { error: "wait-and-retry" },undefined,sent.headers.get("Retry-After"));
   if (!sent.ok) {
     const detail = await sent.json().catch(() => null);
     const code = detail?.error_code ?? detail?.code;
@@ -153,6 +191,7 @@ async function begin(body, env, origin) {
   }
 
   const challenge = await seal(env, {
+    ...(body.attemptId?{attemptId:body.attemptId}:{}),
     mode,
     email,
     passwordProof,
@@ -161,8 +200,8 @@ async function begin(body, env, origin) {
   });
   return reply(
     200,
-    { step: "verify" },
-    cookie(challenge, challengeTime / 1000),
+    { step: "verify",...(body.attemptId?{attemptId:body.attemptId}:{}) },
+    [cookie(challenge, challengeTime / 1000),cookie("",0,sessionCookieName)],
   );
 }
 
@@ -177,12 +216,13 @@ async function verify(body, request, env, origin) {
     return reply(400, { error: "email-code-request-required" });
   if (typeof body.code !== "string" || !/^\d{6,10}$/.test(body.code))
     return reply(400, { error: "invalid-email-code" });
+  if(challenge.attemptId!==body.attemptId)return reply(409,{error:'account-challenge-changed'});
   const checked = await provider(env, "/auth/v1/verify", {
     email: challenge.email,
     token: body.code,
     type: "email",
   });
-  if (checked.status === 429) return reply(429, { error: "wait-and-retry" });
+  if (checked.status === 429) return reply(429, { error: "wait-and-retry" },undefined,checked.headers.get("Retry-After"));
   if (checked.status >= 500)
     return reply(503, { error: "account-unavailable" });
   if (!checked.ok)
@@ -223,17 +263,22 @@ async function verify(body, request, env, origin) {
     );
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  const serverNow = Date.now(), expiresAt = serverNow + sessionAge * 1000;
+  const serverNow = Date.now();
+  const expiresAt = Math.min(serverNow+sessionAge*1000,
+    Number.isFinite(session.expires_at)?session.expires_at*1000:Infinity,
+    Number.isFinite(session.expires_in)?serverNow+session.expires_in*1000:Infinity);
+  if(!Number.isSafeInteger(expiresAt)||expiresAt<=serverNow)
+    return reply(401,{error:'session-expired'},cleared);
   if(!validIdentity(session.user.id))return reply(503,{error:"account-unavailable"},cleared);
-  const identityTicket={kind:"session",expiresAt,userId:session.user.id,providerToken:session.access_token};
+  const identityTicket={kind:"session",loginNonce:crypto.randomUUID(),expiresAt,userId:session.user.id,providerToken:session.access_token};
   const userId=await confirmedIdentity(env,identityTicket);
   if(!userId)return reply(401,{error:"session-expired"},cleared);
   const sessionValue=await seal(env,identityTicket);
   // RFC cookie capacity is bounded; never issue a silently truncated identity envelope.
   if(sessionValue.length>3800)return reply(503,{error:"account-session-too-large"},cleared);
-  return reply(200, { step: "signed-in", userId,privateSessionReady:true,privateStorageReady:false,remainingMs: sessionAge * 1000, expiresAt, serverNow }, [
+  return reply(200, { step: "signed-in", userId,...(challenge.attemptId?{attemptId:challenge.attemptId}:{}),privateSessionReady:true,...storageCapability(env,identityTicket),remainingMs: expiresAt-serverNow, expiresAt, serverNow }, [
     cleared,
-    cookie(sessionValue, sessionAge, sessionCookieName),
+    cookie(sessionValue, Math.floor((expiresAt-serverNow)/1000), sessionCookieName),
   ]);
 }
 
@@ -263,18 +308,19 @@ async function rpc(env, name, data, token) {
     token,
     "public",
   );
-  if (!response.ok) throw new Error("Account authorization unavailable");
+  if (!response.ok) {const error=new Error("Account authorization unavailable");error.status=response.status;error.retryAfter=response.headers.get("Retry-After");throw error;}
   const allowed = await response.json();
   if (typeof allowed !== "boolean")
     throw new Error("Invalid account authorization result");
   return allowed;
 }
 
-function reply(status, payload, setCookie) {
+function reply(status, payload, setCookie, retryAfter) {
   const headers = new Headers({
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
   });
+  if(typeof retryAfter==="string"&&retryAfter.length<=128)headers.set("Retry-After",retryAfter);
   for (const value of [setCookie].flat().filter(Boolean))
     headers.append("Set-Cookie", value);
   return Response.json(payload, { status, headers });

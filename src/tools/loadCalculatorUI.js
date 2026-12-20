@@ -1,3 +1,4 @@
+import {ownedDeviceStorage} from '../account-workspace-bridge.js';
 import {I} from "../i18n.js";
 import {LOAD_PRESETS, RENEWABLE_PRESETS} from "../data/loadPresets.js";
 import {calculateLoadSummary, calculateLoadV2Summary, normalizeLoadV2Settings,
@@ -911,16 +912,17 @@ export function mountLoadCalculator(container, {lang = "en", state = sessionStat
     profileStatus.textContent=t(key);profileStatus.className=key.startsWith("warning.")?"load-error":"load-help";
   }
   function profileFailure(error) {
+    if(error?.message==='VERIFIED_OWNER_REQUIRED_FOR_BROWSER_SAVE'){profileStatus.textContent=({en:'Sign in to save this browser profile. You can export a profile file to keep a copy.',de:'Zum Speichern dieses Browserprofils anmelden. Eine Profildatei kann exportiert werden.',yo:'Wọlé láti fi ètò browser pamọ́. O lè gba fáìlì ètò fún ẹ̀dà.',pcm:'Sign in to save browser profile. Export profile file if you need copy.'})[lang]||'Sign in to save this browser profile.';profileStatus.className='load-error';return;}
     profileMessage(error?.code==="profileInvalid"?"warning.profileInvalid":"warning.storageFailed");
   }
   saveProfileButton.addEventListener("click",()=>{
     const result=recalculate();if(!result)return;
-    try{saveLoadV2Profile(view.localStorage,state.devices,result.settings,result.extensions);profileMessage("message.profileSaved");}
+    try{saveLoadV2Profile(ownedDeviceStorage(view.localStorage),state.devices,result.settings,result.extensions);profileMessage("message.profileSaved");}
     catch(error){profileFailure(error);}
   });
   loadProfileButton.addEventListener("click",()=>{
     try{
-      const saved=readLoadV2Profile(view.localStorage);
+      const saved=readLoadV2Profile(ownedDeviceStorage(view.localStorage));
       if(!saved){profileMessage("message.noSavedProfile");return;}
       // Validate the entire stored profile before replacing current work.
       const defaults=createLoadState(), schedule=saved.settings.occupancySchedule;
@@ -940,7 +942,7 @@ export function mountLoadCalculator(container, {lang = "en", state = sessionStat
     }catch(error){profileFailure(error);}
   });
   deleteProfileButton.addEventListener("click",()=>{
-    try{deleteLoadProfile(view.localStorage);profileMessage("message.profileDeleted");}
+    try{deleteLoadProfile(ownedDeviceStorage(view.localStorage));profileMessage("message.profileDeleted");}
     catch(error){profileFailure(error);}
   });
   exportButton.addEventListener("click",()=>{

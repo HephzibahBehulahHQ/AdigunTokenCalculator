@@ -1,3 +1,6 @@
+import {isOwnedWorkspace,mountOwnedWorkspaceControls,connectOwnedWorkspace} from './account-workspace-bridge.js';
+import {mountAccountWorkspaceShell} from './account-workspace-shell.js';
+import {mountStudioShell} from './studio-shell.js';
 import{formatUnitValue}from'./number-notation.js';
 import{appendClassificationMatrix}from'./classification-matrix.js';
 import{mountTextUtilities}from'./text-utility-ui.js';
@@ -44,7 +47,10 @@ import {calculatorTask} from "./calculator-copilot.js";
 import { mountCompanyFooter } from "./company-footer.js";
 
 const accountMode = import.meta.env.VITE_PRODUCT_ACCOUNTS;
-if (accountMode === "true" || accountMode === "optional") {
+if(accountMode==='true'&&!new URL(location.href).searchParams.has('hb-workspace'))mountAccountWorkspaceShell();
+else if(accountMode!=='true'||!connectOwnedWorkspace()){
+mountStudioShell();
+if (!isOwnedWorkspace() && (accountMode === "true" || accountMode === "optional")) {
   mountProductAccount({ requireAccess: accountMode === "true" });
 }
 
@@ -386,4 +392,10 @@ async function runCalculatorTask(text){
 let initialLanguage="en";try{const saved=localStorage.getItem("hb-calculator-language");if(["en","de","yo","pcm"].includes(saved))initialLanguage=saved;}catch{}$("#language").value=initialLanguage;
 active=routeIndex();setLang(initialLanguage);mountCompanyFooter();mountProductBot({runLocal:runCalculatorTask});
 
-import "./studio-shell.js";
+
+
+mountOwnedWorkspaceControls();
+window.addEventListener('hb-workspace-suspend',()=>{calculationRequest++;cancelTokenization();cancelJsonWork();disposeSignal.pause?.();for(const form of document.querySelectorAll('form[aria-busy=true]')){form.setAttribute('aria-busy','false');const status=form.querySelector('.processing-status');if(status){status.hidden=true;status.textContent='';}}});
+window.addEventListener('hb-workspace-resume',()=>disposeSignal.resume?.());
+
+}
