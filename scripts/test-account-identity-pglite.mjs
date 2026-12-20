@@ -1,5 +1,5 @@
 // Disposable PostgreSQL WASM fixture. Never connects to a production database.
 import {readFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-const runtime=process.env.PGLITE_RUNTIME;if(!runtime)throw Error('Set PGLITE_RUNTIME to the installed PGlite index.js');
-const{PGlite}=await import(pathToFileURL(runtime).href);const db=new PGlite();
+const runtime=process.env.PGLITE_RUNTIME;
+const{PGlite}=runtime?await import(pathToFileURL(runtime).href):await import('@electric-sql/pglite');const db=new PGlite();
 try{let fixture=await readFile(new URL('../tests/account-identity-isolation.sql',import.meta.url),'utf8');fixture=fixture.replace('create extension pgcrypto schema extensions;','');const lines=fixture.split('\n'),expanded=[];for(const line of lines){if(line.startsWith('\\i /work/'))expanded.push(await readFile(new URL('../'+line.slice(9),import.meta.url),'utf8'));else expanded.push(line)}const result=await db.exec(expanded.join('\n'));console.log(JSON.stringify({engine:'PGlite PostgreSQL',result:result.at(-1).rows,noProductionConnection:true}));}catch(error){console.error(JSON.stringify({error:error.message,code:error.code}));process.exitCode=1;}finally{await db.close()}
