@@ -53,7 +53,7 @@ test("product registration and every sign-in require email OTP before releasing 
       assert.equal(payload.email, email);
       if (payload.token !== "123456") return Response.json({}, { status: 403 });
       return Response.json({
-        access_token: "auth-access",
+        access_token: "auth-access", expires_in: 36000,
         refresh_token: "auth-refresh",
         user: { id: userId, email, email_confirmed_at: "2026-11-22" },
       });

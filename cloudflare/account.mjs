@@ -1,3 +1,25 @@
+import {privateWorkspace} from './private-workspace.mjs';
+function storageCapability(env,ticket){
+  if(env.PRIVATE_LOAD_STORAGE!=='enabled'||env.PRODUCT_ACCOUNT_PREFIX!=='adiguntokencalculator'||
+    !validIdentity(ticket?.loginNonce)) return {privateStorageReady:false};
+  return {privateStorageReady:true,loginNonce:ticket.loginNonce};
+}
+async function boundedJSON(request){
+  const reader=request.body?.getReader();
+  if(!reader)return null;
+  let length=0,raw='';
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  try {
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      length+=value.byteLength;
+      if(length>5242880){await reader.cancel();return null;}
+      raw+=decoder.decode(value,{stream:true});
+    }
+    return JSON.parse(raw+decoder.decode());
+  }catch{return null;}
+}
 import {confirmedIdentity,revokeOwnProductSession,validIdentity} from './account-identity.mjs';
 const cookieName = "__Host-adiguntokencalculator-account";
 const guestCookieName = "__Host-adiguntokencalculator-trial";
@@ -23,7 +45,7 @@ export default {
 
 async function handleRequest(request, env, origin) {
   if (!request.headers.get("Content-Type")?.startsWith("application/json"))return reply(415,{error:"json-required"});
-  const body=await request.json().catch(()=>null);
+  const body=await boundedJSON(request);
   const signedOut=revoked=>reply(200,{step:"signed-out",serverSessionRevoked:revoked},[cookie("",0,sessionCookieName),cookie("",0)]);
   if (
     !env.SUPABASE_URL ||
@@ -46,6 +68,13 @@ async function handleRequest(request, env, origin) {
     const bucket = body?.step === "guest" ? "guest:" : "ip:";
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
+    if(body?.step==='workspace'){
+      const ticket=await open(env,readCookie(request,sessionCookieName));
+      if(!storageCapability(env,ticket).privateStorageReady)return reply(403,{error:'storage-unavailable'});
+      const result=await privateWorkspace(env,ticket,body);
+      const status={unauthorized:401,invalid:400,'not-found':404,conflict:409,limit:409,'wait-and-retry':429};
+      return reply(result.ok?200:(status[result.error]??503),result);
+    }
     if (body?.step === "cancel") {const challenge=await open(env,readCookie(request,cookieName));if(challenge?.attemptId!==body.attemptId)return reply(409,{error:'account-challenge-changed'});return reply(200,{step:'challenge-cleared'},cookie('',0));}
     if (body?.step === "guest") {
       const response=await guestTrial(body,request,env);if(!response.ok)return response;
@@ -79,7 +108,7 @@ async function guestTrial(body, request, env) {
     if(!session.userId)return reply(200,{step:"signed-in",remainingMs:session.expiresAt-Date.now(),expiresAt:session.expiresAt,serverNow:Date.now(),privateSessionReady:false});
     const userId=await confirmedIdentity(env,session);
     if(!userId)return reply(401,{error:"session-expired"},cookie("",0,sessionCookieName));
-    return reply(200,{step:"signed-in",userId,privateSessionReady:true,privateStorageReady:false,remainingMs:session.expiresAt-Date.now(),expiresAt:session.expiresAt,serverNow:Date.now()});
+    return reply(200,{step:"signed-in",userId,privateSessionReady:true,...storageCapability(env,session),remainingMs:session.expiresAt-Date.now(),expiresAt:session.expiresAt,serverNow:Date.now()});
   }
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
@@ -234,17 +263,24 @@ async function verify(body, request, env, origin) {
     );
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  const serverNow = Date.now(), expiresAt = serverNow + sessionAge * 1000;
+  const serverNow = Date.now();
+  if(!Number.isFinite(session.expires_at)&&!Number.isFinite(session.expires_in))
+    return reply(503,{error:"account-expiry-unavailable"},cleared);
+  const expiresAt = Math.min(serverNow+sessionAge*1000,
+    Number.isFinite(session.expires_at)?session.expires_at*1000:Infinity,
+    Number.isFinite(session.expires_in)?serverNow+session.expires_in*1000:Infinity);
+  if(!Number.isSafeInteger(expiresAt)||expiresAt<=serverNow)
+    return reply(401,{error:'session-expired'},cleared);
   if(!validIdentity(session.user.id))return reply(503,{error:"account-unavailable"},cleared);
-  const identityTicket={kind:"session",expiresAt,userId:session.user.id,providerToken:session.access_token};
+  const identityTicket={kind:"session",loginNonce:crypto.randomUUID(),expiresAt,userId:session.user.id,providerToken:session.access_token};
   const userId=await confirmedIdentity(env,identityTicket);
   if(!userId)return reply(401,{error:"session-expired"},cleared);
   const sessionValue=await seal(env,identityTicket);
   // RFC cookie capacity is bounded; never issue a silently truncated identity envelope.
   if(sessionValue.length>3800)return reply(503,{error:"account-session-too-large"},cleared);
-  return reply(200, { step: "signed-in", userId,...(challenge.attemptId?{attemptId:challenge.attemptId}:{}),privateSessionReady:true,privateStorageReady:false,remainingMs: sessionAge * 1000, expiresAt, serverNow }, [
+  return reply(200, { step: "signed-in", userId,...(challenge.attemptId?{attemptId:challenge.attemptId}:{}),privateSessionReady:true,...storageCapability(env,identityTicket),remainingMs: expiresAt-serverNow, expiresAt, serverNow }, [
     cleared,
-    cookie(sessionValue, sessionAge, sessionCookieName),
+    cookie(sessionValue, Math.floor((expiresAt-serverNow)/1000), sessionCookieName),
   ]);
 }
 

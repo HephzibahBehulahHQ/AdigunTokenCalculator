@@ -1,3 +1,5 @@
+import {mountCloudLoads} from './loadCloud.js';
+import {serializeLoadV2Profile} from './loadProfileStorage.js';
 import {ownedDeviceStorage} from '../account-workspace-bridge.js';
 import {I} from "../i18n.js";
 import {LOAD_PRESETS, RENEWABLE_PRESETS} from "../data/loadPresets.js";
@@ -333,7 +335,8 @@ export function mountLoadCalculator(container, {lang = "en", state = sessionStat
   const profileStatus = node("p", "", "load-help");profileStatus.dataset.profileStatus = "";profileStatus.setAttribute("role", "status");
   profileActions.append(saveProfileButton, loadProfileButton, deleteProfileButton);
   profileControls.append(node("p", t("help.savedProfile"), "load-help"), node("p", t("help.profileActions"), "load-help"), profileActions, profileStatus);
-  root.append(node("p", t("message.estimates"), "notice"), node("p", t("help.localOnly"), "load-help"), form, status, invalid, profileControls, exportActions, results);
+  const localHelp=node("p", t("help.localOnly"), "load-help");
+  root.append(node("p", t("message.estimates"), "notice"), localHelp, form, status, invalid, profileControls, exportActions, results);
   container.append(root);
   let timer, disposed = false, current = null, billStyle = null, printSequence = 0, billingAttempted = false;
   const billSection=node("section",undefined,"load-screen-only load-bill-form");billSection.dataset.customerEstimate="";
@@ -924,6 +927,10 @@ export function mountLoadCalculator(container, {lang = "en", state = sessionStat
     try{
       const saved=readLoadV2Profile(ownedDeviceStorage(view.localStorage));
       if(!saved){profileMessage("message.noSavedProfile");return;}
+      restoreLoad(saved);
+    }catch(error){profileFailure(error);}
+  });
+  function restoreLoad(saved){
       // Validate the entire stored profile before replacing current work.
       const defaults=createLoadState(), schedule=saved.settings.occupancySchedule;
       clearBill();state.devices=saved.devices;state.editing=null;
@@ -939,7 +946,14 @@ export function mountLoadCalculator(container, {lang = "en", state = sessionStat
       }
       previousUnit="W";previousPhase=state.settings.phase;
       refreshSchedule();refreshV2Fields();refreshEditing();renderDevices();recalculate();profileMessage("message.profileLoaded");
-    }catch(error){profileFailure(error);}
+  }
+  const unmountCloud=mountCloudLoads({
+    bridge:view.__HB_TOKEN_WORKSPACE__,root,target:profileControls,lang,node,help:localHelp,
+    read(){
+      const result=recalculate();
+      return result&&JSON.parse(serializeLoadV2Profile(state.devices,result.settings,result.extensions));
+    },
+    restore:restoreLoad
   });
   deleteProfileButton.addEventListener("click",()=>{
     try{deleteLoadProfile(ownedDeviceStorage(view.localStorage));profileMessage("message.profileDeleted");}
@@ -984,7 +998,7 @@ export function mountLoadCalculator(container, {lang = "en", state = sessionStat
   const observer=new view.MutationObserver(()=>{if(!root.isConnected)dispose(false);});
   observer.observe(container,{childList:true});
   function dispose(remove=true){
-    if(disposed)return;disposed=true;clearTimeout(timer);observer.disconnect();
+    if(disposed)return;disposed=true;unmountCloud();clearTimeout(timer);observer.disconnect();
     view.removeEventListener("beforeprint",beforePrint);view.removeEventListener("afterprint",afterPrint);
     clearBill(false);if(remove)root.remove();
   }
