@@ -56,11 +56,11 @@ test('Worker binds the account cookie to one provider session and one client log
   const origin='https://fixture.invalid';
   const email='reader@example.test';
   const user={id:userId,email,email_confirmed_at:'confirmed'};
-  let reads=0;
+  let reads=0,expiry={expires_in:90};
   t.mock.method(globalThis,'fetch',async(url,init)=>{
     if(url.pathname==='/auth/v1/user')return Response.json(user);
     if(url.pathname==='/auth/v1/otp')return Response.json({});
-    if(url.pathname==='/auth/v1/verify')return Response.json({user,expires_in:90,access_token:ticket.providerToken,refresh_token:'fixture'});
+    if(url.pathname==='/auth/v1/verify')return Response.json({user,...expiry,access_token:ticket.providerToken,refresh_token:'fixture'});
     if(url.pathname.endsWith('_workspace')){
       reads++;
       const body=JSON.parse(init.body);
@@ -89,6 +89,13 @@ test('Worker binds the account cookie to one provider session and one client log
   assert.equal(reads,0);
   assert.deepEqual(await (await post(list,cookie)).json(),{ok:true,projects:[]});
   assert.equal(reads,1);
+  for(const [timing,status] of [[{},503],[{expires_at:1},401]]){
+    expiry=timing;
+    const start=await post({step:'begin',mode:'sign-in',email,password:'fixture-only-12345'});
+    const denied=await post({step:'verify',code:'123456'},start.headers.getSetCookie()[0].split(';')[0]);
+    assert.equal(denied.status,status);
+    assert.equal((await denied.json()).privateSessionReady,undefined);
+  }
   delete config.PRIVATE_LOAD_STORAGE;
   assert.equal((await post(list,cookie)).status,403);
   assert.equal(reads,1);

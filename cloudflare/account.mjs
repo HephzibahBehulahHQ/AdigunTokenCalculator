@@ -264,6 +264,8 @@ async function verify(body, request, env, origin) {
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
   const serverNow = Date.now();
+  if(!Number.isFinite(session.expires_at)&&!Number.isFinite(session.expires_in))
+    return reply(503,{error:"account-expiry-unavailable"},cleared);
   const expiresAt = Math.min(serverNow+sessionAge*1000,
     Number.isFinite(session.expires_at)?session.expires_at*1000:Infinity,
     Number.isFinite(session.expires_in)?serverNow+session.expires_in*1000:Infinity);
