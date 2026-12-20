@@ -11,9 +11,9 @@ async function serve(buildDirectory){
  Date.now=()=>realNow()+offset;
  globalThis.fetch=async(url,init)=>{
   const u=new URL(url);if(u.origin!==bindings.SUPABASE_URL)return realFetch(url,init);
-  const data=JSON.parse(init.body);events.push(u.pathname);
+  const data=init.body?JSON.parse(init.body):{};events.push(u.pathname);if(u.pathname==='/auth/v1/user')return Response.json({id:'11111111-1111-4111-8111-111111111111',email:'fixture@example.test',email_confirmed_at:'2026-01-01',is_anonymous:false});if(u.pathname.endsWith('_has_verified_product_session')||u.pathname.endsWith('_revoke_own_product_session'))return Response.json(true);
   if(u.pathname==='/auth/v1/otp')return Response.json({});
-  if(u.pathname==='/auth/v1/verify')return data.token==='123456'?Response.json({access_token:'fixture-verified-token',refresh_token:'fixture-refresh',user:{id:'fixture-user',email:data.email,email_confirmed_at:'2026-01-01'}}):Response.json({},{status:403});
+  if(u.pathname==='/auth/v1/verify')return data.token==='123456'?Response.json({access_token:'fixture-verified-token',refresh_token:'fixture-refresh',user:{id:'11111111-1111-4111-8111-111111111111',email:data.email,email_confirmed_at:'2026-01-01'}}):Response.json({},{status:403});
   if(data.worker_proof!==bindings.ACCOUNT_RPC_PROOF)return Response.json(false,{status:403});
   if(u.pathname.endsWith('_activate_product_account')){if(init.headers.Authorization!=='Bearer fixture-verified-token')return Response.json(false);accounts.set(data.email_address,data.password_proof);return Response.json(true);}
   if(u.pathname.endsWith('_check_product_password')||u.pathname.endsWith('_verify_product_session'))return Response.json(accounts.get(data.email_address)===data.password_proof);

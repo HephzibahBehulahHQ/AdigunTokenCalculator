@@ -1,3 +1,4 @@
+import {confirmedIdentity,revokeOwnProductSession,validIdentity} from './account-identity.mjs';
 const cookieName = "__Host-adiguntokencalculator-account";
 const guestCookieName = "__Host-adiguntokencalculator-trial";
 const sessionCookieName = "__Host-adiguntokencalculator-session";
@@ -39,8 +40,11 @@ async function handleRequest(request, env, origin) {
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
     if (body?.step === "guest") return await guestTrial(body, request, env);
-    if (body?.step === "sign-out")
-      return reply(200, { step: "signed-out" }, cookie("", 0, sessionCookieName));
+    if (body?.step === "sign-out") {
+      const ticket=await open(env,readCookie(request,sessionCookieName));let revoked=false;
+      try{revoked=await revokeOwnProductSession(env,ticket);}catch{}
+      return reply(200,{step:"signed-out",serverSessionRevoked:revoked},[cookie("",0,sessionCookieName),cookie("",0)]);
+    }
     if (body?.step === "begin") {
       return await begin(body, env, origin);
     }
@@ -63,8 +67,12 @@ function readCookie(request, name) {
 
 async function guestTrial(body, request, env) {
   const session = await open(env, readCookie(request, sessionCookieName));
-  if (session?.kind === "session" && session.expiresAt > Date.now())
-    return reply(200, { step: "signed-in", remainingMs: session.expiresAt - Date.now(), expiresAt: session.expiresAt, serverNow: Date.now() });
+  if (session?.kind === "session" && session.expiresAt > Date.now()) {
+    if(!session.userId)return reply(200,{step:"signed-in",remainingMs:session.expiresAt-Date.now(),expiresAt:session.expiresAt,serverNow:Date.now(),privateSessionReady:false});
+    const userId=await confirmedIdentity(env,session);
+    if(!userId)return reply(401,{error:"session-expired"},cookie("",0,sessionCookieName));
+    return reply(200,{step:"signed-in",userId,privateSessionReady:true,privateStorageReady:false,remainingMs:session.expiresAt-Date.now(),expiresAt:session.expiresAt,serverNow:Date.now()});
+  }
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
   const now = Date.now();
@@ -216,11 +224,14 @@ async function verify(body, request, env, origin) {
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
   const serverNow = Date.now(), expiresAt = serverNow + sessionAge * 1000;
-  const sessionValue = await seal(env, {
-    kind: "session",
-    expiresAt,
-  });
-  return reply(200, { step: "signed-in", remainingMs: sessionAge * 1000, expiresAt, serverNow }, [
+  if(!validIdentity(session.user.id))return reply(503,{error:"account-unavailable"},cleared);
+  const identityTicket={kind:"session",expiresAt,userId:session.user.id,providerToken:session.access_token};
+  const userId=await confirmedIdentity(env,identityTicket);
+  if(!userId)return reply(401,{error:"session-expired"},cleared);
+  const sessionValue=await seal(env,identityTicket);
+  // RFC cookie capacity is bounded; never issue a silently truncated identity envelope.
+  if(sessionValue.length>3800)return reply(503,{error:"account-session-too-large"},cleared);
+  return reply(200, { step: "signed-in", userId,privateSessionReady:true,privateStorageReady:false,remainingMs: sessionAge * 1000, expiresAt, serverNow }, [
     cleared,
     cookie(sessionValue, sessionAge, sessionCookieName),
   ]);
@@ -316,7 +327,7 @@ async function seal(env, data) {
 }
 
 async function open(env, value) {
-  if (!value || !/^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1024}$/.test(value))
+  if (!value || !/^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1900}$/.test(value))
     return null;
   try {
     const [iv, ciphertext] = value.split(".");
